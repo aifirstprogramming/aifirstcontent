@@ -85,8 +85,8 @@ describe("loading the real books", () => {
   it("loads every published example and step", () => {
     // Published only: drafts awaiting an explanation and a proving run, and
     // retired examples the books no longer contain, are filtered out.
-    expect(content.examples).toHaveLength(154);
-    expect(content.steps).toHaveLength(163);
+    expect(content.examples).toHaveLength(156);
+    expect(content.steps).toHaveLength(165);
   });
 
   it("hides drafts and retired examples unless asked", () => {
