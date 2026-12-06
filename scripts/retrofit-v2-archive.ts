@@ -97,6 +97,16 @@ interface ExerciseInput {
   bundle: string;
   explanation: Explanation;
   presentation?: ReplayPresentation;
+  /**
+   * Literal edits to captured prose (assistant text, plans, questions) that
+   * names the author's environment rather than the reader's workspace.
+   */
+  textEdits?: TextEditInput[];
+}
+
+interface TextEditInput {
+  find: string;
+  replace: string;
 }
 
 interface ChapterInput {
@@ -114,6 +124,10 @@ interface NormalizationInput {
   skipIfContains?: string;
   oldText: string;
   newText: string;
+  /** Replay message for the synthetic correction that applies this normalization. */
+  message?: string;
+  /** Exercises whose final source receives this normalization (default: all). */
+  exercises?: string[];
 }
 
 interface Manifest {
@@ -239,13 +253,18 @@ function reportEvents(report: ShowtailReport, exercise: ExerciseInput): Showtail
   const primaryIndex = exercise.segments.findIndex(
     (segment) => segment.turn === exercise.primaryTurn && segment.mode === "full",
   );
-  if (primaryIndex <= 0) return exercise.segments.flatMap((segment) => selectedEvents(report, segment));
+  // The authored book prompt replaces the opening turn's own prompt. Prompts of
+  // later turns stay: they are the follow-up requests that explain why the
+  // build moves on from the approved plan.
+  if (primaryIndex <= 0)
+    return exercise.segments.flatMap((segment, index) =>
+      selectedEvents(report, segment).filter((event) => index > 0 || event.type !== "user_text"));
   const primary = report.turns[exercise.primaryTurn]?.events;
   if (!primary) throw new Error(`${exercise.id} primary turn has no events`);
   const approval = primary.find((event) => event.type === "plan_approved");
   if (!approval) return exercise.segments.flatMap((segment) => selectedEvents(report, segment));
   return [
-    ...primary.filter((event) => event.sequence <= approval.sequence),
+    ...primary.filter((event) => event.sequence <= approval.sequence && event.type !== "user_text"),
     ...exercise.segments
       .slice(0, primaryIndex)
       .flatMap((segment) => selectedEvents(report, segment))
@@ -405,7 +424,7 @@ function withoutRedundantEdits(
   }
   let compatible = events
     .filter((event) => !event.toolUseId || !dropped.has(event.toolUseId))
-    .map((event) => event.toolUseId ? adjusted.get(event.toolUseId) ?? event : event);
+    .map((event) => event.type === "tool_use" && event.toolUseId ? adjusted.get(event.toolUseId) ?? event : event);
   // Adjusting an earlier whole-file edit can make a later captured retry already
   // satisfied. Prune those idempotent retries using the exact events to be stored.
   for (let pass = 0; pass < 2; pass++) {
@@ -544,6 +563,7 @@ function sanitizeEvents(
   prompt: string,
   events: ShowtailV2Event[],
   corrections: Array<{ path: string; content: string; message: string }>,
+  textEdits: TextEditInput[] = [],
 ): ShowtailV2Event[] {
   const successful = successfulEvents(events);
   const keptToolIds = new Set<string>();
@@ -551,7 +571,10 @@ function sanitizeEvents(
     { sequence: 0, type: "user_text", text: prompt },
   ];
   for (const event of successful) {
-    if (event.type === "user_text") continue;
+    if (event.type === "user_text") {
+      if (event.text) provisional.push({ ...event, text: sanitizeString(event.text) });
+      continue;
+    }
     if (event.type === "tool_use") {
       const cleaned = sanitizeToolUse(event);
       if (!cleaned) continue;
@@ -606,6 +629,46 @@ function sanitizeEvents(
       content: "Reconstructed from the authoritative final source checkpoint",
     });
   }
+
+  const used = new Set<TextEditInput>();
+  const edit = <T>(value: T): T => {
+    if (typeof value === "string") {
+      let edited: string = value;
+      for (const textEdit of textEdits)
+        if (edited.includes(textEdit.find)) {
+          edited = edited.split(textEdit.find).join(textEdit.replace);
+          used.add(textEdit);
+        }
+      return edited as T;
+    }
+    if (Array.isArray(value)) return value.map(edit) as T;
+    if (value && typeof value === "object")
+      return Object.fromEntries(Object.entries(value).map(([key, item]) => [edit(key), edit(item)])) as T;
+    return value;
+  };
+  const prose = new Set(["askuserquestion", "exitplanmode"]);
+  const proseToolIds = new Set(
+    provisional
+      .filter((event) => event.type === "tool_use" && prose.has(event.toolName?.toLowerCase() ?? ""))
+      .map((event) => event.toolUseId),
+  );
+  for (const [index, event] of provisional.entries()) {
+    if (index === 0) continue;
+    if (event.type === "assistant_text" || event.type === "plan_snapshot") {
+      provisional[index] = {
+        ...event,
+        ...(event.text === undefined ? {} : { text: edit(event.text) }),
+        ...(event.plan === undefined ? {} : { plan: edit(event.plan) }),
+      };
+    } else if (event.type === "tool_use" && prose.has(event.toolName?.toLowerCase() ?? "")) {
+      provisional[index] = { ...event, input: edit(event.input) };
+    } else if (event.type === "tool_result" && proseToolIds.has(event.toolUseId)) {
+      // AskUserQuestion answers echo the question text as their keys.
+      provisional[index] = { ...event, content: edit(event.content) };
+    }
+  }
+  for (const textEdit of textEdits)
+    if (!used.has(textEdit)) throw new Error(`${exerciseId} text edit no longer applies: ${textEdit.find.slice(0, 60)}`);
 
   const toolIds = new Map<string, string>();
   let nextTool = 0;
@@ -778,7 +841,12 @@ for (const chapterInput of config.chapters) {
     }
 
     const snapshot = new Map([...state].sort(([left], [right]) => left.localeCompare(right)));
-    const normalizations = applyNormalizations(snapshot, config.normalizations ?? []);
+    const normalizations = applyNormalizations(
+      snapshot,
+      (config.normalizations ?? []).filter(
+        (normalization) => !normalization.exercises || normalization.exercises.includes(exercise.id),
+      ),
+    );
     const finalNormalizationByPath = new Map(
       normalizations.map((normalization) => [normalization.path, normalization]),
     );
@@ -794,6 +862,7 @@ for (const chapterInput of config.chapters) {
           path: normalization.path,
           content: normalization.content,
           message:
+            normalization.message ??
             "The captured allocation used the authoring date. Applying the later month-aware implementation so this checkpoint remains deterministic.",
         })),
     ];
@@ -805,6 +874,7 @@ for (const chapterInput of config.chapters) {
       authored.prompt,
       withoutRedundantEdits(rawEvents, initialFiles, config.normalizations ?? []),
       syntheticCorrections,
+      exercise.textEdits,
     );
     const scopedReport = {
       schemaVersion: 2,
