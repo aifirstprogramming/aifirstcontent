@@ -1,0 +1,33 @@
+{
+  "summary": "This is the farmers' market app with two stream pipelines upgraded: the vendor list is now deduplicated and sorted alphabetically, and a vendor's menu is capped at three entries. Running it with the book's product data prints the organic summer items, the seven unique vendors in order, the first three Baker's Lane items with prices, and those prices with 10% off.",
+  "lines": [
+    {
+      "code": "    public static List<String> getVendorSet(List<MarketProduct> products) {",
+      "text": "The method keeps its old name but now returns a List rather than a Set, because a plain Set has no guaranteed order and the request was for alphabetical results."
+    },
+    {
+      "code": "                .filter(v -> v != null && !v.isBlank())",
+      "text": "Because map has already turned products into vendor names, this filter guards the strings themselves, dropping missing or empty vendor entries before they reach the printed list."
+    },
+    {
+      "code": "                .distinct()",
+      "text": "This does the job a Set used to do, removing repeated vendor names by comparing them with equals, so Sunny Fields Farm appears once even though three products come from it."
+    },
+    {
+      "code": "                .sorted()",
+      "text": "With no comparator supplied, sorted uses the natural ordering of the elements, which for String is alphabetical — exactly what the prompt asked for."
+    },
+    {
+      "code": "                // .sorted(Comparator.comparing(MarketProduct::getName))",
+      "text": "The AI left this sort commented out, so the menu stays in the order the products were added; uncomment it and the three items shown would change, since you would be limiting a different sequence."
+    },
+    {
+      "code": "                .limit(3)",
+      "text": "limit is a short-circuiting operation: it stops the pipeline once three elements have passed, which is why Baker's Lane shows three of its items and no more."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "FarmersMarketBookRun.java",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

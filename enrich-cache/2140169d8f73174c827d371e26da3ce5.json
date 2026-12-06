@@ -1,0 +1,29 @@
+{
+  "summary": "This program stores a flock of sheep as a list of dictionaries and uses map with a lambda to turn each sheep into a personalised thank you card, then prints every card.",
+  "lines": [
+    {
+      "code": "    {\"name\": \"Fluffington\", \"fluff\": 10, \"contribution\": \"the most fluffiness\"},",
+      "text": "Each sheep is a dictionary, so adding a \"contribution\" description is just a matter of adding another key; every sheep in the list must have it, or the lambda will fail when it reaches the one that does not."
+    },
+    {
+      "code": "thank_you_cards = list(map(lambda s: f\"Thank you {s['name']} for contributing {s['contribution']}!\", sheep))",
+      "text": "map applies the lambda to every sheep in turn and hands back the results. Where filter kept or discarded items, map transforms each one, so four sheep always produce four cards."
+    },
+    {
+      "code": "thank_you_cards = list(map(lambda s: f\"Thank you {s['name']} for contributing {s['contribution']}!\", sheep))",
+      "text": "The list() wrapper is essential: map returns a lazy iterator that produces nothing until something asks for the values, and list() forces all four cards into a real list you can loop over or reuse."
+    },
+    {
+      "code": "thank_you_cards = list(map(lambda s: f\"Thank you {s['name']} for contributing {s['contribution']}!\", sheep))",
+      "text": "Inside an f-string delimited by double quotes, the dictionary keys are written with single quotes; reusing double quotes there would end the string early and cause a syntax error."
+    },
+    {
+      "code": "for card in thank_you_cards:",
+      "text": "Building the cards and displaying them are kept as separate steps, which means the list of cards could later be saved or emailed instead of printed."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

@@ -1,0 +1,29 @@
+{
+  "summary": "This is the robot pet family after a new feature is added: every pet type now has its own way of speaking that depends on how charged it is and what mood it is in. The file only defines the classes, so running it produces no output — it is the code the next exercise's unit tests will exercise.",
+  "lines": [
+    {
+      "code": "    @battery.setter",
+      "text": "The setter guards every assignment to battery, whether it comes from __init__, from charge, or from outside code, so a pet's charge can never stray below 0 or above 100."
+    },
+    {
+      "code": "    def speak(self):",
+      "text": "This is the new feature being added to an already-tested foundation; the base class gives a generic version that each pet type will replace with its own."
+    },
+    {
+      "code": "        if self.battery < 30:",
+      "text": "Battery is checked before mood, so a happy pet that is nearly flat still complains about needing a charge. The same test opens the speak method of all three subclasses."
+    },
+    {
+      "code": "        return f\"{self.name} says: 'Hello!'\"",
+      "text": "Because each earlier branch returns immediately, this final line is the fallback for a charged pet that is not happy — no else is needed."
+    },
+    {
+      "code": "class RobotCat(RobotPet):",
+      "text": "The cat overrides show_talent and speak but inherits __init__ and the battery clamping unchanged, which is why only the new behaviour needs fresh tests."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

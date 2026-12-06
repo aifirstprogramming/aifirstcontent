@@ -1,0 +1,21 @@
+{
+  "summary": "This program uses a for loop to count three laps around a track, printing each lap number, then prints a message once the loop finishes.",
+  "lines": [
+    {
+      "code": "        for (int lap = 1; lap <= 3; lap++) {",
+      "text": "All three pieces of the loop's control code sit inside the parentheses, separated by semicolons: the counter starts at 1, the loop keeps going while lap is 3 or less, and lap++ adds one after each pass. Use this form when you already know how many iterations you need, rather than re-checking a separate condition yourself."
+    },
+    {
+      "code": "            System.out.println(\"Lap \" + lap);",
+      "text": "The body runs once per iteration with the current value of lap, so the single line produces three different messages."
+    },
+    {
+      "code": "        System.out.println(\"All laps complete.\");",
+      "text": "This sits outside the braces of the loop, so it runs once after the condition finally fails and the loop exits."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

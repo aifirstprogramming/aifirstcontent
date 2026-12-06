@@ -1,0 +1,23 @@
+{
+  "summary": "This snippet builds a new, flat dictionary from the nested magic_academy_scorecard, keeping each student's name but pulling out only their Air grade.",
+  "lines": [
+    {
+      "code": "air_grades = {name: grades[\"Air\"] for name, grades in magic_academy_scorecard.items()}",
+      "text": "This is a dictionary comprehension: the part before the `for` says what each new key and value should be, and `.items()` hands back each student's name together with their inner dictionary of elemental grades, so `grades[\"Air\"]` reaches one level down and takes just the Air score."
+    },
+    {
+      "code": "print(air_grades)",
+      "text": "Because the nesting has been flattened away, the printed result is a single readable line of names and Air grades, which is exactly what Sally needs to pick a study partner."
+    }
+  ],
+  "scaffoldFiles": [
+    {
+      "path": "sitecustomize.py",
+      "content": "# Provides the nested scorecard the snippet works with.\nimport builtins\n\nbuiltins.magic_academy_scorecard = {\n    \"Sally\": {\"Fire\": 92, \"Water\": 88, \"Earth\": 75, \"Air\": 61},\n    \"Marcus\": {\"Fire\": 70, \"Water\": 95, \"Earth\": 82, \"Air\": 90},\n    \"Priya\": {\"Fire\": 85, \"Water\": 79, \"Earth\": 91, \"Air\": 77},\n}\n",
+      "fromExercise": ""
+    }
+  ],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

@@ -1,0 +1,21 @@
+{
+  "summary": "This program counts laps backward, printing \"Lap 3\" down to \"Lap 1\" before announcing that all laps are complete. It shows the same for loop as before with its three control pieces rewritten to count down instead of up.",
+  "lines": [
+    {
+      "code": "        for (int lap = 3; lap >= 1; lap--) {",
+      "text": "All three control pieces changed together to reverse the count: the counter starts at the highest lap, the condition keeps going while lap is still at least one, and -- subtracts one each time around. Changing only one of the three is the usual mistake, and leaves a loop that runs zero times or never stops."
+    },
+    {
+      "code": "            System.out.println(\"Lap \" + lap);",
+      "text": "The body runs once per iteration with the current value of lap, so the same single line produces three different messages."
+    },
+    {
+      "code": "        System.out.println(\"All laps complete.\");",
+      "text": "This sits outside the loop's braces, so it runs once after the condition finally fails rather than on every lap."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

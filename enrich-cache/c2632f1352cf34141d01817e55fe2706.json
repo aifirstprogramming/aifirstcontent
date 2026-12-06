@@ -1,0 +1,13 @@
+{
+  "summary": "This program displays the text \"Hello, World!\" on the screen. It is the traditional first program in any language, and it confirms that Python is installed and running correctly.",
+  "lines": [
+    {
+      "code": "print(\"Hello, World!\")",
+      "text": "print is a built-in function that sends whatever you give it to the screen, and the parentheses hold what is being sent. The quotation marks mark Hello, World! as text rather than as Python instructions, so every character between them is shown exactly as written while the quotes themselves are not."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

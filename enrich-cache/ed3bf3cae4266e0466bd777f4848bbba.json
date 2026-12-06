@@ -1,0 +1,25 @@
+{
+  "summary": "This program stores Mary's sheep as a list of dictionaries and sorts them by fluff level using a lambda function, printing the fluffiest sheep first so she knows which one to shear for the baby hat.",
+  "lines": [
+    {
+      "code": "    {\"name\": \"Woolly\", \"fluff\": 9},",
+      "text": "Each sheep is its own small dictionary, so a single animal can carry several attributes at once; adding another sheep later, or another attribute such as age, costs nothing more than another line."
+    },
+    {
+      "code": "sorted_sheep = sorted(sheep, key=lambda s: s[\"fluff\"], reverse=True)",
+      "text": "A dictionary is a complex value that Python cannot compare directly, so the lambda acts as a one-line, throwaway function that pulls out the single number to sort on. The key argument receives that function, and reverse=True flips the order so the fluffiest sheep lands at the top."
+    },
+    {
+      "code": "for sheep_dict in sorted_sheep:",
+      "text": "sorted builds a brand-new list rather than rearranging the original, which is why the loop walks over sorted_sheep; the sheep list itself is still in the order it was written."
+    },
+    {
+      "code": "    print(f\"{sheep_dict['name']}: {sheep_dict['fluff']} fluff\")",
+      "text": "Inside an f-string that is already wrapped in double quotes, the dictionary keys have to use single quotes, otherwise Python would read the string as ending early."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

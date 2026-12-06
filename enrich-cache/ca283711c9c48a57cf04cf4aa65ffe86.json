@@ -1,0 +1,33 @@
+{
+  "summary": "This program builds two sets of song titles -- yours and a friend's -- and uses Java's Set operations to find which songs you both have, the combined list of all songs, and the ones only you have.",
+  "lines": [
+    {
+      "code": "        Set<String> myTitles = new HashSet<>();",
+      "text": "A HashSet stores each title at most once and keeps no particular order, which suits a collection whose job is answering whether a song is present rather than remembering positions."
+    },
+    {
+      "code": "        Set<String> intersection = new HashSet<>(myTitles);",
+      "text": "Passing a set to the HashSet constructor makes a copy. This matters because the set operations that follow modify the set they are called on, and you do not want to damage your original playlist."
+    },
+    {
+      "code": "        intersection.retainAll(friendTitles);",
+      "text": "retainAll keeps only the elements that also appear in the other set, so the copy shrinks down to the songs you both own."
+    },
+    {
+      "code": "        union.addAll(friendTitles);",
+      "text": "addAll merges the friend's titles in, and because a set rejects duplicates, \"Respect\" still appears only once in the result."
+    },
+    {
+      "code": "        difference.removeAll(friendTitles);",
+      "text": "removeAll strips out everything the friend has, leaving the songs that are yours alone. This operation is one-sided: swapping the two sets would give a different answer."
+    },
+    {
+      "code": "        System.out.println(\"Union: \" + union);",
+      "text": "Printing a HashSet shows the titles in whatever order the hashing happened to produce, not the order you added them. Use a TreeSet instead if you need the output sorted."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

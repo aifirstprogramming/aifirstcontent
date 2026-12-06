@@ -1,0 +1,33 @@
+{
+  "summary": "This program asks for a temperature in Celsius, converts it to Fahrenheit with a helper function, and prints a clear message when the text typed in isn't a number at all. It adds a specific catch for NumberFormatException ahead of the general catch-all.",
+  "lines": [
+    {
+      "code": "        try (java.util.Scanner scanner = new java.util.Scanner(System.in)) {",
+      "text": "Everything that might fail sits inside the try block, and declaring the Scanner in the parentheses means Java closes it automatically when the block ends, whether the conversion succeeded or not."
+    },
+    {
+      "code": "            double celsius = Double.parseDouble(scanner.nextLine().trim());",
+      "text": "This is the line that can throw a NumberFormatException: parseDouble takes the typed text and demands it look like a number. The trim() call removes stray spaces so a tidy entry like \" 20 \" still works."
+    },
+    {
+      "code": "        } catch (NumberFormatException e) {",
+      "text": "The specific exception must be caught before the general one. Java tries the catch blocks in order and uses the first one that matches, so putting this after the Exception block would mean it never runs."
+    },
+    {
+      "code": "            System.out.println(\"Invalid input. Please enter a numeric temperature value.\");",
+      "text": "Because we know exactly what went wrong here, the message can tell the user how to fix it instead of showing them raw Java error text."
+    },
+    {
+      "code": "        } catch (Exception e) {",
+      "text": "The general catch stays as a safety net for anything else that could go wrong, such as the input stream closing unexpectedly."
+    },
+    {
+      "code": "        return (celsius * 9/5) + 32;",
+      "text": "The conversion formula lives in its own function so main stays focused on talking to the user. Since celsius is a double, the multiplication and division are done in decimals rather than being truncated as whole numbers."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "twenty\n",
+  "expectsUncaughtException": false
+}

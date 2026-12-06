@@ -1,0 +1,27 @@
+{
+  "summary": "This snippet looks up a single value in a dictionary: it asks the `shop` dictionary for the value stored under the key `\"potion\"` and prints that price.",
+  "lines": [
+    {
+      "code": "print(shop[\"potion\"])",
+      "text": "The square brackets after a dictionary name hold a key, not a position number, so this asks the shop for whatever value was filed under \"potion\" -- the price."
+    },
+    {
+      "code": "print(shop[\"potion\"])",
+      "text": "The quotes matter: shop[\"potion\"] looks up the string \"potion\", while shop[potion] would look for a variable named potion and fail."
+    },
+    {
+      "code": "print(shop[\"potion\"])",
+      "text": "If the shop has no \"potion\" key, Python raises a KeyError and the program stops, which is exactly the situation that try/except is for."
+    }
+  ],
+  "scaffoldFiles": [
+    {
+      "path": "main.py",
+      "content": "shop = {\n    \"sword\": 150,\n    \"shield\": 120,\n    \"potion\": 30\n}\n\nprint(shop[\"potion\"])\n",
+      "fromExercise": ""
+    }
+  ],
+  "entrypoint": "main.py",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

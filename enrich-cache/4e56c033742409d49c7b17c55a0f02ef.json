@@ -1,0 +1,23 @@
+{
+  "summary": "This snippet looks up one value in a dictionary: it asks the `shop` dictionary what is stored under the key `\"potion\"` and prints that price.",
+  "lines": [
+    {
+      "code": "shop = {\"sword\": 50, \"shield\": 35, \"potion\": 10}",
+      "text": "A dictionary pairs each key with a value, so the shop's stock is stored as item names pointing at their prices rather than as a list you would have to search through."
+    },
+    {
+      "code": "print(shop[\"potion\"])",
+      "text": "Square brackets with a key fetch the matching value straight out of the dictionary, which is why dictionaries are the right structure for a price lookup. If the key were misspelled or missing, Python would raise a KeyError instead of returning nothing."
+    }
+  ],
+  "scaffoldFiles": [
+    {
+      "path": "main.py",
+      "content": "import glob\nimport os\n\n# The shop's stock: each item name is a key, each price is its value.\nshop = {\"sword\": 50, \"shield\": 35, \"potion\": 10}\n\n# Run the snippet from the book with the shop dictionary already in place.\nfor path in sorted(glob.glob(\"*.py\")):\n    if os.path.basename(path) != \"main.py\":\n        exec(open(path).read())\n",
+      "fromExercise": ""
+    }
+  ],
+  "entrypoint": "main.py",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

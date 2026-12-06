@@ -1,0 +1,33 @@
+{
+  "summary": "This snippet adds two more stream calculations to the farmers' market app: one totals the price of every product, and one averages the price of only the organic ones. Both work by turning the stream of products into a stream of numbers so Java's built-in math operations can finish the job.",
+  "lines": [
+    {
+      "code": "        double totalSum = getTotalPriceSum(products);",
+      "text": "The main method simply calls the two new helper methods and prints their results, keeping the stream logic itself tucked away in named methods that describe what they compute."
+    },
+    {
+      "code": "        System.out.println(\"\\nTotal inventory value: $\" + String.format(\"%.2f\", totalSum));",
+      "text": "A double such as 73.74000000000001 is not what a shopper wants to see, so String.format with \"%.2f\" rounds the value to two decimal places for display; the average line below formats its result the same way."
+    },
+    {
+      "code": "                .mapToDouble(MarketProduct::getPrice)",
+      "text": "This is the heart of the exercise: mapToDouble pulls the price out of each product and produces a DoubleStream, a stream of plain numbers that knows how to do arithmetic. A regular map would give you a Stream<Double>, which has no sum() method."
+    },
+    {
+      "code": "                .sum();",
+      "text": "Because the pipeline is now a DoubleStream, sum() is available as a terminal operation and adds every price in one call, with no loop and no running total variable."
+    },
+    {
+      "code": "                .filter(MarketProduct::isOrganic)",
+      "text": "Filtering before mapToDouble is what makes this an organic average rather than an average of everything; order matters in a pipeline, since each step only sees what the previous step passed along."
+    },
+    {
+      "code": "                .orElse(0.0);",
+      "text": "average() returns an OptionalDouble because an empty stream has no average to report, and orElse supplies 0.0 as the fallback so the method always hands back a usable number."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "FarmersMarketBookRun.java",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

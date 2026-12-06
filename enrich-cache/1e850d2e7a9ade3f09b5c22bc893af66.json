@@ -1,0 +1,35 @@
+{
+  "summary": "This is the test file for the mood-aware speak() feature: for each robot pet class it forces a particular battery level and mood, then checks that the returned message contains the words that branch is supposed to produce.",
+  "lines": [
+    {
+      "code": "        self.pet.battery = 100",
+      "text": "The test sets the battery directly instead of charging the pet step by step, so the full-battery branch of speak() is reached in one line with no setup noise."
+    },
+    {
+      "code": "        self.assertIn(\"Fully charged\", self.pet.speak())",
+      "text": "assertIn checks that the message contains this phrase rather than matching it exactly, so the test still passes if the wording around it is reworded later. Note that the check is case-sensitive, so \"Fully charged\" must appear with that capitalisation."
+    },
+    {
+      "code": "        self.pet.mood = \"excited\"",
+      "text": "Mood is a plain attribute, so a test can put the pet into any mood it wants to examine without going through the methods that normally change it."
+    },
+    {
+      "code": "        self.pet.battery = 50",
+      "text": "Battery is set alongside the mood because the full-battery message takes priority; without dropping it to 50 the mood branch would never run and the test would fail for the wrong reason."
+    },
+    {
+      "code": "        self.assertIn(\"AMAZING\", self.dog.speak())",
+      "text": "Each subclass gets its own test class checking its own distinctive word, which is how the tests prove that overriding speak() really did give every pet a different voice."
+    }
+  ],
+  "scaffoldFiles": [
+    {
+      "path": "pet_talents.py",
+      "content": "",
+      "fromExercise": "py-7-12"
+    }
+  ],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

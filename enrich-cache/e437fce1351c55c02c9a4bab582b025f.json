@@ -1,0 +1,25 @@
+{
+  "summary": "This program defines a function named hammy_day that prints three things Hammy does in a day, then runs that function twice. It shows how writing a block of instructions once lets you reuse it as many times as you like.",
+  "lines": [
+    {
+      "code": "def hammy_day():",
+      "text": "The def keyword gives a name to a block of code without running it yet. The empty parentheses mean this function needs no information from the caller, and the colon opens the indented block that belongs to it."
+    },
+    {
+      "code": "    print(\"Hammy is playing on a wheel\")",
+      "text": "Everything indented under the def line is the function's body. Python knows the function has ended when the indentation stops, so forgetting to indent is the most common way a new function breaks."
+    },
+    {
+      "code": "hammy_day()",
+      "text": "Defining a function and calling it are two separate steps. The parentheses here are what actually makes the three lines run; writing hammy_day without them would just refer to the function and print nothing."
+    },
+    {
+      "code": "hammy_day()",
+      "text": "The second call runs the exact same three print statements again, which is the whole point of a function: six lines of output from one description of Hammy's day."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

@@ -1,0 +1,21 @@
+{
+  "summary": "This program counts from 1 to 5 using a while loop, printing each number before moving on to the next. It shows the three pieces every while loop needs: a starting value, a condition to keep going, and a change that moves toward stopping.",
+  "lines": [
+    {
+      "code": "count = 1",
+      "text": "The counter has to exist before the loop can test it. Starting at 1 rather than 0 is what makes the first printed number a 1."
+    },
+    {
+      "code": "while count <= 5:",
+      "text": "Python checks this condition before every pass through the loop, and the moment it is false the loop ends. Using <= rather than < is what includes 5 in the count."
+    },
+    {
+      "code": "    count += 1",
+      "text": "This is the line that eventually stops the loop. Leave it out and count stays 1 forever, the condition stays true, and the program prints 1 until you interrupt it."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

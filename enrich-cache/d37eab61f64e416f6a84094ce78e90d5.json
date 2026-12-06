@@ -1,0 +1,19 @@
+{
+  "summary": "This snippet looks up a single value in a dictionary: it asks the shop dictionary for the entry filed under the key \"potion\" and prints its price.",
+  "lines": [
+    {
+      "code": "print(shop[\"potion\"])",
+      "text": "Square brackets on a dictionary mean \"look up this key,\" not \"go to this position\" as they do with a list, so the key \"potion\" has to be spelled and capitalized exactly as it was stored. If the shop had no \"potion\" entry, Python would stop with a KeyError rather than return nothing."
+    }
+  ],
+  "scaffoldFiles": [
+    {
+      "path": "sitecustomize.py",
+      "content": "import builtins\n\n# The shop inventory the snippet looks items up in.\nbuiltins.shop = {\"sword\": 50, \"shield\": 35, \"potion\": 10}\n",
+      "fromExercise": ""
+    }
+  ],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

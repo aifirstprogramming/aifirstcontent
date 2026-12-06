@@ -1,0 +1,25 @@
+{
+  "summary": "This version of the farmers' market app runs the same filter-sort-map pipeline across multiple threads by swapping stream() for parallelStream(), and still prints the organic summer products in price order.",
+  "lines": [
+    {
+      "code": "        return products.parallelStream()",
+      "text": "This single word is the whole change: the pipeline now splits the product list into chunks that the common ForkJoinPool works on at the same time. For eleven products the extra coordination costs more than it saves, so parallel pays off only on large datasets or genuinely expensive per-element work."
+    },
+    {
+      "code": "                .filter(p -> p.isOrganic() && p.getSeason() != null && p.getSeason().toLowerCase().contains(\"summer\"))",
+      "text": "This is why the conversion is safe: the lambda only reads each product and returns a boolean, touching no variable shared between threads. Thread safety problems appear when a lambda mutates something outside itself, such as adding to a list declared in the enclosing method."
+    },
+    {
+      "code": "                .sorted(Comparator.comparingDouble(MarketProduct::getPrice))",
+      "text": "Sorting still produces one correctly ordered result because the stream is ordered and the parallel implementation merges the sorted chunks back together. That merge is real work, which is another reason a parallel sort is not automatically faster."
+    },
+    {
+      "code": "                .collect(Collectors.toList())",
+      "text": "Collectors.toList() is built for parallel use: each thread accumulates into its own container and the results are combined at the end, so no synchronization is needed on your part. Hand-rolling this with a shared ArrayList and forEach is exactly the race condition the collector exists to avoid."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "FarmersMarketBookRun.java",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

@@ -1,0 +1,25 @@
+{
+  "summary": "This is the property setter for a robot pet's battery level, after asking the AI to raise the maximum charge from 100 to 110. It clamps any assigned value into the allowed range before storing it in the private `_battery` attribute.",
+  "lines": [
+    {
+      "code": "    @battery.setter",
+      "text": "The setter decorator means this code runs on every plain assignment like `pet.battery = 150`, so the clamping rules cannot be skipped by accident."
+    },
+    {
+      "code": "        elif value > 100:",
+      "text": "Here is the flaw in the AI's edit: the cut-off that decides whether a value is too large was left at the old 100 rather than raised to 110."
+    },
+    {
+      "code": "            self._battery = 110",
+      "text": "The AI changed the stored result but not the test above it, so a perfectly legal charge of 105 is quietly bumped up to 110 instead of being kept."
+    },
+    {
+      "code": "            self._battery = value",
+      "text": "Values that pass both checks are stored unchanged in the private attribute, which is what makes the two branches above the only places a limit can go wrong."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

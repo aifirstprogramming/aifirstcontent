@@ -1,0 +1,29 @@
+{
+  "summary": "This program builds a full 52-card deck, shuffles it, and hands out the cards one at a time using a generator function. Running it prints all 52 cards in random order, with no card repeated.",
+  "lines": [
+    {
+      "code": "    deck = [f'{rank} of {suit}' for suit in suits for rank in ranks]",
+      "text": "A nested list comprehension pairs every suit with every rank, producing all 52 card names in one line. The outer loop comes first, so the deck is built suit by suit — Hearts first, then Diamonds, and so on."
+    },
+    {
+      "code": "    random.shuffle(deck)",
+      "text": "Shuffling happens in place: the list itself is rearranged and nothing is returned, so writing `deck = random.shuffle(deck)` would leave you holding `None`."
+    },
+    {
+      "code": "        yield card",
+      "text": "The presence of `yield` is what turns this into a generator rather than an ordinary function. Each card is handed back one at a time, and the function pauses right here until the caller asks for the next one."
+    },
+    {
+      "code": "deck = card_generator()",
+      "text": "Calling the function does not run its body yet; it creates a generator object that is ready to start. The cards are only created and shuffled once you begin looping over it."
+    },
+    {
+      "code": "for card in deck:",
+      "text": "This loop drives the generator to exhaustion. A generator can be consumed only once, so looping over `deck` a second time would print nothing — you would need to call `card_generator()` again for a fresh shuffled deck."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

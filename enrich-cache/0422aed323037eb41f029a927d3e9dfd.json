@@ -1,0 +1,39 @@
+{
+  "summary": "This program stores a playlist in a Deque (a double-ended queue), adding songs at both the front and the back, peeking at each end, and then playing songs alternately from the front and the back until the playlist is empty.",
+  "lines": [
+    {
+      "code": "        Deque<Song> songQueue = new ArrayDeque<>();",
+      "text": "Deque is the interface and ArrayDeque is the implementation, following the same declare-by-interface habit used for List and Map. A Deque lets you add and remove at either end, which a plain Queue cannot do."
+    },
+    {
+      "code": "        songQueue.addFirst(new Song(\"One More Time\", \"Daft Punk\", \"Electronic\", 10)); // Add to front",
+      "text": "This is the ability a Deque adds: the Daft Punk track jumps the line and becomes the head, even though two songs were queued before it."
+    },
+    {
+      "code": "        System.out.println(songQueue.peekFirst());",
+      "text": "Peeking looks at an end without removing anything, so the deque still holds all four songs afterwards. Use peek when you want to know what's next, poll when you actually want to take it."
+    },
+    {
+      "code": "            if (songQueue.size() % 2 == 0) {",
+      "text": "The size shrinks by one on every pass, so this test flips between even and odd and the loop alternates ends. The condition is checked before the removal, so the first pass sees a size of four."
+    },
+    {
+      "code": "                Song playing = songQueue.pollFirst();",
+      "text": "pollFirst removes and returns the head in one step, and returns null rather than throwing if the deque is empty — which is why the loop guards with isEmpty()."
+    },
+    {
+      "code": "        System.out.println(\"\\nDeque after processing all songs: \" + songQueue);",
+      "text": "Printing the collection itself confirms the loop drained it; an empty deque prints as []."
+    }
+  ],
+  "scaffoldFiles": [
+    {
+      "path": "Song.java",
+      "content": "",
+      "fromExercise": "java-8-01"
+    }
+  ],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

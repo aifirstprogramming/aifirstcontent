@@ -1,0 +1,17 @@
+{
+  "summary": "This program prints \"Hello\" three times by using a for loop instead of writing three separate print statements.",
+  "lines": [
+    {
+      "code": "for i in range(3):",
+      "text": "The number in parentheses sets how many times the loop repeats, so changing the 3 to 100 would print \"Hello\" a hundred times without adding a single extra line."
+    },
+    {
+      "code": "    print(\"Hello\")",
+      "text": "The indentation is what marks this line as the body of the loop; Python runs it once per pass, and anything not indented here would run only once, after the loop finishes."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

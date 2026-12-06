@@ -1,0 +1,25 @@
+{
+  "summary": "This program stores each of Mary's goats as a dictionary holding a name and a calm level, then uses the filter function to keep only the goats calm enough to bring to the baby shower. The surviving goats are printed one per line.",
+  "lines": [
+    {
+      "code": "    {\"name\": \"Billy\", \"calm_level\": 8},",
+      "text": "Every goat is its own small dictionary, so one list entry carries both the goat's name and the number that decides whether it comes along. The other six entries follow the same shape."
+    },
+    {
+      "code": "calm_goats = list(filter(lambda goat: goat[\"calm_level\"] >= 7, goats))",
+      "text": "filter takes a function and a list, just as map did, and keeps only the items for which the lambda is True — here, goats with a calm level of 7 or above. filter hands back a filter object rather than a list, so wrapping it in list() gives you something you can loop over and print."
+    },
+    {
+      "code": "print(\"\\nCalmest goats (calm level >= 7):\")",
+      "text": "The \\n at the front prints a blank line before the heading, which separates this output from whatever came before it in the terminal."
+    },
+    {
+      "code": "    print(f\"  {goat['name']} (calm level: {goat['calm_level']})\")",
+      "text": "Inside an f-string that is already wrapped in double quotes, the dictionary keys have to use single quotes; mixing the same quote character would end the string early."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

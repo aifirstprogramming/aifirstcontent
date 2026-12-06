@@ -1,0 +1,33 @@
+{
+  "summary": "This program takes the farmers' market product list and shows five different ways to collect a stream into a finished result: a lookup map, a grouping, a joined string, a count per group, and a true/false split.",
+  "lines": [
+    {
+      "code": "                .collect(Collectors.toMap(\n                        MarketProduct::getName,\n                        MarketProduct::getPrice\n                ));",
+      "text": "Collectors.toMap takes two functions — one that produces each key and one that produces each value — so the stream of products becomes a name-to-price lookup. Be careful: if two products shared a name, toMap would throw an IllegalStateException for the duplicate key."
+    },
+    {
+      "code": "                .collect(Collectors.groupingBy(MarketProduct::getCategory));",
+      "text": "groupingBy sorts every product into a bucket named by its category, and the result is a Map whose values are Lists. The key order in the output is the HashMap's own order, not the order the products were added."
+    },
+    {
+      "code": "                .sorted()",
+      "text": "Sorting the names before they are joined is what makes the organic list come out alphabetically; without it the names would appear in the order they sit in the product list."
+    },
+    {
+      "code": "                .collect(Collectors.joining(\", \"));",
+      "text": "joining stitches a stream of strings into one string with the given separator between items, which is far cleaner than looping and trimming a trailing comma."
+    },
+    {
+      "code": "                    Collectors.counting()",
+      "text": "This is a downstream collector: instead of keeping the list of products in each group, groupingBy hands each group to counting() and stores the size. That is how one pipeline produces a count per category."
+    },
+    {
+      "code": "                .collect(Collectors.partitioningBy(MarketProduct::isOrganic));",
+      "text": "partitioningBy is groupingBy's specialist for a yes/no test — it always returns a map with exactly the keys true and false, so partitioned.get(false) is safe even when nothing fails the test."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "FarmersMarketBookRun.java",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

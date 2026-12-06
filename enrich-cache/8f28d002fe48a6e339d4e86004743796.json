@@ -1,0 +1,39 @@
+{
+  "summary": "This program adds a set of collector-based stream pipelines to the farmers' market app: it turns the product list into a name-to-price map, groups and counts products by category, joins organic names into one string, and splits the list into organic and non-organic halves.",
+  "lines": [
+    {
+      "code": "        List<MarketProduct> products = new ArrayList<>();",
+      "text": "The comments below this line stand in for the product-loading code you wrote in the earlier farmers' market exercises; until you paste those products back in, every pipeline here correctly reports an empty market."
+    },
+    {
+      "code": "                .collect(Collectors.toMap(",
+      "text": "Collectors.toMap takes two functions, one that produces each key and one that produces each value. Be careful: if two products share a name, toMap throws IllegalStateException rather than silently keeping one, which is why names are filtered for null first."
+    },
+    {
+      "code": "                .collect(Collectors.groupingBy(MarketProduct::getCategory));",
+      "text": "groupingBy sorts every element into a bucket keyed by whatever the function returns, creating each List for you. This replaces the loop-with-a-map-and-an-if that the same job would need by hand."
+    },
+    {
+      "code": "                    Collectors.counting()",
+      "text": "A second collector passed to groupingBy is called a downstream collector: instead of collecting each group into a list, counting() reduces each group to how many items it holds, giving a Map of category to Long."
+    },
+    {
+      "code": "                .collect(Collectors.joining(\", \"));",
+      "text": "joining stitches a stream of strings into one string with the separator between them, so you never have to strip a trailing comma."
+    },
+    {
+      "code": "                .collect(Collectors.partitioningBy(MarketProduct::isOrganic));",
+      "text": "partitioningBy is groupingBy specialised to a true/false test, and it always returns both keys. That guarantee is why the calls to partitioned.get(true) and partitioned.get(false) can be chained with .size() without a null check."
+    }
+  ],
+  "scaffoldFiles": [
+    {
+      "path": "MarketProduct.java",
+      "content": "",
+      "fromExercise": "java-9-01"
+    }
+  ],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

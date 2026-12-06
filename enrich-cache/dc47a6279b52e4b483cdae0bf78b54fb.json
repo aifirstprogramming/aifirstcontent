@@ -1,0 +1,21 @@
+{
+  "summary": "This three-line program asks for the current temperature and tells you to wear a hat when it is below 10°C. It is a first taste of a program that makes its own decision, the way a thermostat decides when to switch the heater on.",
+  "lines": [
+    {
+      "code": "temp = float(input(\"Temperature (°C): \"))",
+      "text": "Input always arrives as text, so float() converts the typed characters into a number that can be compared. Without it, Python could not tell whether \"5\" is smaller than 10."
+    },
+    {
+      "code": "if temp < 10:",
+      "text": "This is the decision itself: the comparison produces either true or false, and the colon marks the start of the block that only runs when it is true."
+    },
+    {
+      "code": "    print(\"Wear a hat!\")",
+      "text": "The indentation is what ties this line to the if above it, so the advice only appears on a cold day. Enter a value of 10 or more and the program finishes silently, which is confusing enough that the next step adds an else to cover that case."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "5\n",
+  "expectsUncaughtException": false
+}

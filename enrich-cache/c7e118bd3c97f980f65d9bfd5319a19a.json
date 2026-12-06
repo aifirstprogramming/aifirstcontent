@@ -1,0 +1,29 @@
+{
+  "summary": "This program stores each goat as a dictionary with a name and a calm level, then uses filter with a lambda to keep only the goats calm enough to bring to the baby shower, and prints the survivors.",
+  "lines": [
+    {
+      "code": "    {\"name\": \"Billy\", \"calm_level\": 8},",
+      "text": "Each goat is its own small dictionary inside the list, so one goat carries both its name and its calm level together. The calm level is the value filter will test."
+    },
+    {
+      "code": "calm_goats = list(filter(lambda goat: goat[\"calm_level\"] >= 7, goats))",
+      "text": "filter takes a function and a list, just as map did, but instead of changing each item it asks the lambda a yes-or-no question about it. Goats whose calm level is 7 or above answer True and stay; the rest are dropped."
+    },
+    {
+      "code": "calm_goats = list(filter(lambda goat: goat[\"calm_level\"] >= 7, goats))",
+      "text": "The list() wrapper is what turns filter's result into a real list you can loop over and print more than once. Without it you would get a filter object instead of the goats."
+    },
+    {
+      "code": "print(\"\\nCalmest goats (calm level >= 7):\")",
+      "text": "The \\n at the front prints a blank line first, giving the results a little breathing room in the terminal."
+    },
+    {
+      "code": "    print(f\"  {goat['name']} (calm level: {goat['calm_level']})\")",
+      "text": "Inside an f-string that is wrapped in double quotes, the dictionary keys use single quotes so Python does not read the quote as the end of the string."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

@@ -1,0 +1,29 @@
+{
+  "summary": "This program counts from 1 to 10 with a while loop and prints every number except the multiples of 3, so the output is 1, 2, 4, 5, 7, 8, 10. It uses `continue` to jump back to the top of the loop early.",
+  "lines": [
+    {
+      "code": "    if i % 3 == 0:",
+      "text": "The remainder operator `%` gives what is left over after division, so a remainder of zero means `i` divides evenly by 3 and is one of the numbers we want to skip."
+    },
+    {
+      "code": "        i += 1",
+      "text": "This increment inside the `if` is the easy one to forget. `continue` skips the rest of the loop body, including the increment at the bottom, so without this line `i` would stay at 3 forever and the program would never stop."
+    },
+    {
+      "code": "        continue",
+      "text": "`continue` abandons the current trip through the loop and goes straight back to the `while` test, which is how the number gets skipped without printing."
+    },
+    {
+      "code": "    print(i)",
+      "text": "Only numbers that survived the skip test reach this line, because `continue` jumped over it for the multiples of 3."
+    },
+    {
+      "code": "    i += 1",
+      "text": "This is the normal increment for every number that was printed; a while loop never advances its counter on its own, so each path through the body has to move `i` along."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

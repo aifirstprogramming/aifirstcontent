@@ -1,0 +1,21 @@
+{
+  "summary": "This program takes a price of $100.30 and converts it to a whole number so an advertisement can show $100 instead. It demonstrates narrowing type casting from double to int, which drops the decimal part.",
+  "lines": [
+    {
+      "code": "        double price = 100.30;",
+      "text": "The real selling price is stored as a double because it has a decimal part; the advertisement version is derived from it rather than replacing it."
+    },
+    {
+      "code": "        int adPrice = (int) price; // narrow casting from double to int",
+      "text": "Writing the target type in parentheses before the value is the explicit conversion Java requires here, and it is your way of saying you accept losing the decimals. The result is 100, truncated rather than rounded, so 100.99 would also become 100."
+    },
+    {
+      "code": "        System.out.println(\"Advertisement price: $\" + adPrice);",
+      "text": "The + joins the text and the number into one line of output, which is why the dollar sign sits inside the quotes and not in the variable."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

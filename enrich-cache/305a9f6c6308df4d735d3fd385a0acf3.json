@@ -1,0 +1,21 @@
+{
+  "summary": "This program stores three order statuses in an array and prints each one using a for-each loop, which walks through every item without any counter.",
+  "lines": [
+    {
+      "code": "        String[] statuses = {\"Starting\", \"Processing\", \"Finished\"};",
+      "text": "An array holds a fixed group of values of the same type, and the braces fill it in one step so the loop has something to walk through."
+    },
+    {
+      "code": "        for (String status : statuses) {",
+      "text": "This is the for-each form: read it as \"for each String called status in statuses.\" There is no counter and no index, because the loop simply keeps going until the array runs out, the way you fill one cup after another without counting them."
+    },
+    {
+      "code": "            System.out.println(status);",
+      "text": "Inside the loop, status already holds the current item itself, so there is no statuses[i] to write — a common slip when moving over from a counted for loop."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

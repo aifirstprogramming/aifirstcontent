@@ -1,0 +1,25 @@
+{
+  "summary": "This program stores three book titles in a List and prints each one on its own line. It's the first look at a collection that can grow as you add items, unlike a fixed-size array.",
+  "lines": [
+    {
+      "code": "        List<String> bookTitles = new ArrayList<>();",
+      "text": "The variable is declared with the List interface but created as an ArrayList: you program to the general idea of a list, and ArrayList is the concrete implementation that does the work. The <String> says this list holds strings and nothing else, so the compiler catches a mistake before the program ever runs."
+    },
+    {
+      "code": "        bookTitles.add(\"The Adventures of Sherlock Holmes\");",
+      "text": "Items go in with add, and the list grows to fit them — there is no size to declare up front and no index to manage. Each new title lands at the end, so the list keeps the order you added them in."
+    },
+    {
+      "code": "        for (String title : bookTitles) {",
+      "text": "This enhanced for loop reads as \"for each title in bookTitles\" and hands you one element at a time. It needs no counter and cannot run off the end of the list, which is the usual way an index-based loop goes wrong."
+    },
+    {
+      "code": "            System.out.println(title);",
+      "text": "Because the list is typed as List<String>, title is already a String and can be printed directly with no cast."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

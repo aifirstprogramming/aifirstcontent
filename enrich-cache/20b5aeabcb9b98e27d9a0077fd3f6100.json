@@ -1,0 +1,39 @@
+{
+  "summary": "This test file checks the new mood- and battery-aware speak() messages for the robot pet and each of its three subclasses. Every test sets the pet into a known state and then asserts that a distinctive word appears in whatever speak() returns.",
+  "lines": [
+    {
+      "code": "from pet_talents import RobotPet, RobotCat, RobotBird, RobotDog",
+      "text": "The tests live in their own file and import the four classes from the module that holds them, so the code under test stays separate from the code that checks it."
+    },
+    {
+      "code": "        self.pet.battery = 100",
+      "text": "Each test puts the pet into exactly the state it wants to examine before calling speak(), rather than hoping the pet happens to start out that way."
+    },
+    {
+      "code": "        self.assertIn(\"Fully charged\", self.pet.speak())",
+      "text": "assertIn checks that a phrase appears somewhere inside the returned string, which lets the test confirm the right message was chosen without pinning down its exact wording."
+    },
+    {
+      "code": "        self.pet.mood = \"excited\"",
+      "text": "Mood and battery are set together because speak() looks at both; with battery at 50 the full-battery message cannot fire, so the mood branch is the one being exercised."
+    },
+    {
+      "code": "        self.assertIn(\"Whimper\", self.dog.speak())",
+      "text": "Each subclass gets its own test class with its own expected word, so an overridden speak() that forgets to stay in character fails loudly."
+    },
+    {
+      "code": "if __name__ == \"__main__\":",
+      "text": "This guard means the tests run when you execute this file directly, but importing it elsewhere does not set them off."
+    }
+  ],
+  "scaffoldFiles": [
+    {
+      "path": "pet_talents.py",
+      "content": "",
+      "fromExercise": "py-7-12"
+    }
+  ],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

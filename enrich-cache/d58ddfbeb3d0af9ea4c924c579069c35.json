@@ -1,0 +1,25 @@
+{
+  "summary": "This program asks for three counts of balls — those the dog brought back, those the cat brought back, and those still lying in the grass — and adds them up to report how many were thrown in total.",
+  "lines": [
+    {
+      "code": "dog = int(input(\"Enter number of balls dog retrieved: \"))",
+      "text": "input always hands back text, even when the reader types 7, so int() wraps it to convert that text into a number you can add. Without the conversion, the three answers would be glued together as strings instead of summed."
+    },
+    {
+      "code": "lost = int(input(\"Enter number of balls never retrieved: \"))",
+      "text": "The prompt string inside input is what the reader sees before typing, so it is worth making it say exactly which count you want; the trailing space keeps their typing from butting against the colon."
+    },
+    {
+      "code": "total = dog + cat + lost",
+      "text": "Each input was stored in its own clearly named variable, which lets this line read almost like the sentence describing the problem."
+    },
+    {
+      "code": "print(\"Total balls thrown:\", total)",
+      "text": "Passing two arguments to print, separated by a comma, lets Python join a label and a number with a space automatically — no conversion back to text required."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "5\n3\n2\n",
+  "expectsUncaughtException": false
+}

@@ -1,0 +1,21 @@
+{
+  "summary": "This is the RobotPet class with a deliberate break in it: show_talent no longer mentions the pet's name. Running your unit test against this version is how you see a test fail on purpose, which proves the test is actually checking something.",
+  "lines": [
+    {
+      "code": "        self.name = name",
+      "text": "The name is still stored on the object, so nothing about the pet is lost — the mistake lives only in what show_talent chooses to report, which is exactly the kind of quiet bug a test is meant to catch."
+    },
+    {
+      "code": "    def show_talent(self):",
+      "text": "This is the method the test calls, and because it returns its message instead of printing it, the test can compare the returned string against what it expects."
+    },
+    {
+      "code": "        return f\"performs a generic trick!\"",
+      "text": "With {self.name} deleted, every robot pet now returns the same anonymous sentence; the f prefix is left over and harmless, since an f-string with no placeholders is just an ordinary string. A test asserting that the output contains the pet's name will now fail, and the failure message will show you the expected and actual text side by side."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

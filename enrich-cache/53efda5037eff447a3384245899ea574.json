@@ -1,0 +1,29 @@
+{
+  "summary": "This is the Thermostat class updated with an eco mode feature. When eco mode is on, the heating and cooling thresholds widen so the system runs less often and uses less energy.",
+  "lines": [
+    {
+      "code": "    private final boolean ecoMode;",
+      "text": "Eco mode is stored alongside the temperature as a second piece of state for each thermostat. Marking it final means it is set once when the object is built and never changes afterward."
+    },
+    {
+      "code": "    public Thermostat(int currentTemp, boolean ecoMode) {",
+      "text": "The constructor now takes two arguments instead of one, so every place that created a Thermostat before has to be updated. This is exactly the kind of change where the tests you already wrote earn their keep."
+    },
+    {
+      "code": "        int heatingThreshold = ecoMode ? 65 : 68;",
+      "text": "The ? : conditional operator is shorthand for an if/else that produces a value: when ecoMode is true the heating threshold is 65, otherwise it stays at the original 68."
+    },
+    {
+      "code": "        int coolingThreshold = ecoMode ? 78 : 75;",
+      "text": "The cooling threshold moves the other way, up to 78, so the two thresholds together create a wider comfort band in which the thermostat does nothing at all — that gap is where the energy saving comes from."
+    },
+    {
+      "code": "        return \"Idle\";",
+      "text": "If neither threshold was crossed, the method falls through to Idle. Because the earlier branches return immediately, no else is needed here."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

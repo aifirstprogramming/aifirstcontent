@@ -1,0 +1,35 @@
+{
+  "summary": "This version of the Library stores full Book objects instead of plain title strings, so each entry carries a title, author, and genre together. It prints the collection, counts it, fetches the first entry by position, and then adds a duplicate to show that a List happily keeps both copies.",
+  "lines": [
+    {
+      "code": "        List<Book> books = new ArrayList<>();",
+      "text": "The type inside the angle brackets is what changed: the list now holds Book objects rather than Strings, so the compiler will reject anything else you try to add. The variable is declared as List but created as ArrayList, which keeps the code tied to the general idea of a list rather than one particular implementation."
+    },
+    {
+      "code": "        books.add(new Book(\"The Adventures of Sherlock Holmes\", \"Arthur Conan Doyle\", \"Mystery\"));",
+      "text": "Each add call builds a brand new Book from its three fields and hands it to the list in one step, so the book's data stays bundled together instead of being scattered across parallel lists."
+    },
+    {
+      "code": "            System.out.println(book);",
+      "text": "Printing an object calls its toString method behind the scenes, which is why each Book comes out as readable text rather than something like Book@4f3f5b24."
+    },
+    {
+      "code": "        System.out.println(\"First book: \" + books.get(0));",
+      "text": "Lists are ordered and indexed from zero, so get(0) returns the first book added. Asking for an index that does not exist throws an exception, so always check against size() first."
+    },
+    {
+      "code": "        books.add(new Book(\"The Hobbit\", \"J.R.R. Tolkien\", \"Fantasy\"));",
+      "text": "This is a second, separate Book object that happens to carry the same data as an earlier one. A List never checks for duplicates, so the count climbs to four and The Hobbit appears twice — the behaviour a Set would prevent."
+    }
+  ],
+  "scaffoldFiles": [
+    {
+      "path": "Book.java",
+      "content": "",
+      "fromExercise": "java-7-13"
+    }
+  ],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}
