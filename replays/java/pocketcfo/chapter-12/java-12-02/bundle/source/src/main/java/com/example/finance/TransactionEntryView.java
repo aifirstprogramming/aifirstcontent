@@ -201,7 +201,12 @@ public class TransactionEntryView {
     }
 
     private void refreshTransactions() {
-        YearMonth currentMonth = YearMonth.now();
+        // There is no month selector yet, so show the month of the most recently
+        // added transaction: freshly imported history is visible right away.
+        YearMonth currentMonth = transactionRepository.findAll().stream()
+                .max(Comparator.comparingLong(Transaction::getId))
+                .map(t -> YearMonth.from(t.getDate()))
+                .orElse(YearMonth.now());
         monthTransactions.setAll(transactionRepository.findAll().stream()
                 .filter(t -> YearMonth.from(t.getDate()).equals(currentMonth))
                 .sorted(Comparator.comparing(Transaction::getDate))

@@ -171,7 +171,7 @@
           "sequence": 14,
           "type": "assistant_text",
           "timestamp": "2026-08-23T13:52:58.335Z",
-          "text": "This is a small pygame game (not Godot — that memory was unrelated) with 3 hand-coded `LevelDef` dataclasses in `level.py` on a 24×16 grid: obstacle tuples, sibling spawn points, mother position, player start, and fox patrol lines. There's no existing level-loading abstraction beyond a hardcoded `LEVELS` list, and no editor tooling of any kind. Let me clarify a couple of architectural choices before designing the plan."
+          "text": "This is a small pygame game with 3 hand-coded `LevelDef` dataclasses in `level.py` on a 24×16 grid: obstacle tuples, sibling spawn points, mother position, player start, and fox patrol lines. There's no existing level-loading abstraction beyond a hardcoded `LEVELS` list, and no editor tooling of any kind. Let me clarify a couple of architectural choices before designing the plan."
         },
         {
           "sequence": 15,
@@ -1192,7 +1192,7 @@
           "timestamp": "2026-08-23T13:51:54.507Z"
         },
         {
-          "text": "This is a small pygame game (not Godot — that memory was unrelated) with 3 hand-coded `LevelDef` dataclasses in `level.py` on a 24×16 grid: obstacle tuples, sibling spawn points, mother position, player start, and fox patrol lines. There's no existing level-loading abstraction beyond a hardcoded `LEVELS` list, and no editor tooling of any kind. Let me clarify a couple of architectural choices before designing the plan.",
+          "text": "This is a small pygame game with 3 hand-coded `LevelDef` dataclasses in `level.py` on a 24×16 grid: obstacle tuples, sibling spawn points, mother position, player start, and fox patrol lines. There's no existing level-loading abstraction beyond a hardcoded `LEVELS` list, and no editor tooling of any kind. Let me clarify a couple of architectural choices before designing the plan.",
           "timestamp": "2026-08-23T13:52:58.335Z"
         },
         {

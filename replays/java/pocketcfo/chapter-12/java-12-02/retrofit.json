@@ -33,6 +33,24 @@
       "skipIfContains": "    private LocalDate dateWithinMonth(YearMonth month) {",
       "beforeSha256": "66d096088a774e68ae64e2bce5c2cb847928d1ab70898ae822876130f0bf8148",
       "afterSha256": "a17f828e7bc5c8ebb2d2cd6033bb5ffc041c4b1a1c1a0698c23d5e07b0ffbfc7"
+    },
+    {
+      "id": "read-first-version-obligations",
+      "path": "src/main/java/com/example/finance/RecurringObligationRepository.java",
+      "optional": true,
+      "message": "Obligations saved by the first version of the app still have a category name in their second column. Reading those lines as the older layout too, so they are shifted rather than skipped and lost on the next save.",
+      "beforeSha256": "572bb21aff0f7c922d81136483082d8a59c4de26ad57ee2f26cd613fb3ef12a9",
+      "afterSha256": "33205952cab4d79031d0fa570bdef0df66acea559d256054013876b7f1c9038d"
+    },
+    {
+      "id": "show-imported-month-before-month-selector",
+      "path": "src/main/java/com/example/finance/TransactionEntryView.java",
+      "exercises": [
+        "java-12-02"
+      ],
+      "message": "The table only shows the current month, so imported rows from an earlier month would be invisible. Until there is a month selector, the table follows the month of the most recently added transaction.",
+      "beforeSha256": "f104f59bf675b1fbd1b506d137080409be98f18855685c793b0616b3b41b357f",
+      "afterSha256": "be98bab96a4957a3c97dbaa00b145bcd950b1fd72355d5fbec951f4b3ec50e87"
     }
   ],
   "privacy": {
@@ -41,7 +59,7 @@
     "workspacePathsNormalized": true
   },
   "outputs": {
-    "reportSha256": "6aaaaa4a9dd774fe87b952c4c1bef75743289196420b4b3d49ef2c8fef0ebc8f",
-    "sourceTreeSha256": "050e5575927adb435d21483353b8f331d8e2eab59f185bffc29f1d473d76301f"
+    "reportSha256": "784bc368875effa58367dfd701c853c8006f41d34a92d4d1e36279be9d22fc51",
+    "sourceTreeSha256": "3ce4caa4ee885aca5fa8790ae30e2233eb5b1998ef7fd607c5a6fcb64f653215"
   }
 }

@@ -68,7 +68,7 @@
           "sequence": 5,
           "type": "assistant_text",
           "timestamp": "2026-08-29T15:06:25.794Z",
-          "text": "This is a new, self-contained feature (the undo/redo plan is done and no longer relevant), so I'll replace the plan file. Two design decisions materially affect scope, so let me confirm them first."
+          "text": "This is a new, self-contained feature, so I'll replace the plan file. Two design decisions materially affect scope, so let me confirm them first."
         },
         {
           "sequence": 6,
@@ -1188,7 +1188,7 @@
       ],
       "aiOutputs": [
         {
-          "text": "This is a new, self-contained feature (the undo/redo plan is done and no longer relevant), so I'll replace the plan file. Two design decisions materially affect scope, so let me confirm them first.",
+          "text": "This is a new, self-contained feature, so I'll replace the plan file. Two design decisions materially affect scope, so let me confirm them first.",
           "timestamp": "2026-08-29T15:06:25.794Z"
         },
         {

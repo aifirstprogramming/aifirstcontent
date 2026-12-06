@@ -10,6 +10,7 @@ import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.control.Tab;
 import javafx.scene.layout.VBox;
@@ -47,7 +48,9 @@ public class MonthSummaryView {
     }
 
     public Tab asTab() {
-        Tab tab = new Tab("Month Summary", root);
+        ScrollPane scrollPane = new ScrollPane(root);
+        scrollPane.setFitToWidth(true);
+        Tab tab = new Tab("Month Summary", scrollPane);
         tab.setClosable(false);
         return tab;
     }

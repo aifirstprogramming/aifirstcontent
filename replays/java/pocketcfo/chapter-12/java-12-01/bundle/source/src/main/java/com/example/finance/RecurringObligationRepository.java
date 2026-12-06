@@ -50,7 +50,9 @@ public class RecurringObligationRepository {
                 // The categoryName column was dropped once obligations became
                 // their own category; lines written before that still have
                 // it in position 1, so they're shifted rather than lost.
-                int offset = parts.length >= 8 ? 1 : 0;
+                // The first version wrote name|categoryName|amount|... with no
+                // amountPaid, so a non-numeric second column marks that layout too.
+                int offset = parts.length >= 8 || !parts[1].matches("-?\\d+(\\.\\d+)?") ? 1 : 0;
                 String name = parts[0];
                 BigDecimal amount = new BigDecimal(parts[1 + offset]);
                 int intervalMonths = Integer.parseInt(parts[2 + offset]);
