@@ -283,6 +283,19 @@ export interface RawExample {
   dependencies?: Dependency[];
   /** See Step.expectsException. */
   expectsException?: boolean;
+  /**
+   * Id of an earlier exercise whose file this one rewrites in place, because the
+   * book asks the reader to change that code rather than start a new file (Java
+   * CB 2-17 rewrites CB 2-16's WelcomeNameInput.java). Both then share one file,
+   * so neither gets its own directory for the shared name.
+   */
+  rewrites?: string;
+  /**
+   * False when the book prints no prompt for this exercise; its prompt was
+   * written for the tool. The manuscript scraper then keeps the exercise
+   * instead of proposing to retire it as absent from the book.
+   */
+  bookPrompt?: false;
   replay?: Replay;
 }
 
@@ -379,6 +392,8 @@ export interface Example {
   kind: Kind;
   /** Absent when published; see Status. */
   status?: Status;
+  /** See RawExample.rewrites. */
+  rewrites?: string;
   scaffold?: Scaffold;
   dependencies?: Dependency[];
   /**
