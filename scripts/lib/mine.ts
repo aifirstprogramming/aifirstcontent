@@ -163,8 +163,79 @@ const CODEY = /[{};=<>[\]]|^\s*(#|\/\/|import |from |public |def |class |print\(
  * finds the right prompt but the wrong body, and the result is output stored as
  * an exercise's code. Execution caught it; this stops it happening.
  */
-const OUTPUT_CAPTION =
-  /\b(output|printed|prints|printout|result(?:s|ing)? (?:of|from)|console|terminal|displayed)\b/i;
+const OUTPUT_CAPTION = /\b(output|printout|result(?:s|ing)? (?:of|from)|console|terminal)\b/i;
+
+/**
+ * A line that can only be code: a statement keyword, an assignment, a call that
+ * ends the line, a Java statement terminator or block opener, or a comment.
+ *
+ * Stricter than CODEY on purpose. Program output is full of brackets and colons
+ * ("{'Sally': 'B'}", "Total: 13"), so "has a code character" cannot tell output
+ * from code; "has a line that is a statement" can.
+ */
+const CODE_LINE: RegExp[] = [
+  /^\s*(def|class|import|from|for|while|if|elif|else|try|except|finally|with|return|yield|raise|assert|lambda|async|await|public|private|protected|static|package|interface|enum|record|var|final|new|switch|case|throw|catch)\b/,
+  /^\s*@\w+/,
+  /^\s*[A-Za-z_][\w.\[\]"']*\s*(=|\+=|-=|\*=|\/=|%=)\s*[^=\s]/,
+  /^\s*[A-Za-z_]\w*\s+[A-Za-z_]\w*\s*=\s*[^=]/, // Java declaration: int x = 1
+  /[A-Za-z_]\w*\(.*\)\s*[;{:]?\s*$/,
+  /[;{]\s*$/,
+  /^\s*(#|\/\/|\/\*)/,
+  /^\s*[}\])]\s*[;,)]*\s*$/,
+];
+
+/** Does any line of this body read as code? Program output has none. */
+export function hasCodeMarkers(body: string): boolean {
+  return body.split("\n").some((line) => line.trim() !== "" && CODE_LINE.some((re) => re.test(line)));
+}
+
+/**
+ * A data or config file rather than a transcript: XML (a pom.xml fragment), or CSV
+ * rows with the same number of fields. Chapter 12's sample transactions are a
+ * listing with no code in it, and are still an exercise's response.
+ */
+function looksLikeData(body: string): boolean {
+  if (/^\s*<[a-zA-Z?!]/.test(body)) return true;
+  const rows = body.split("\n").filter((l) => l.trim() !== "");
+  if (rows.length < 2) return false;
+  const fields = rows.map((r) => r.split(",").length);
+  return fields[0] >= 2 && fields.every((n) => n === fields[0]);
+}
+
+/**
+ * Is a response program output rather than code?
+ *
+ * Used by the scrape report to flag shipped steps whose "code" is a transcript
+ * (py-2-13 and java-7-01 both once stored their own output).
+ */
+export function looksLikeOutput(response: string): boolean {
+  return response.trim() !== "" && !hasCodeMarkers(response) && !looksLikeData(response);
+}
+
+/**
+ * Is this listing program output rather than code?
+ *
+ * The caption decides when it says so outright -- "output", "console" -- and the
+ * body decides otherwise: a listing with no line of code is a transcript. Captions
+ * describing code often say what it does ("creates the shopping list and prints
+ * it"), so matching "prints" in the caption dropped two Chapter 4 listings, while
+ * Listing 2-12's caption never mentions output at all and its transcript was
+ * shipped as py-2-13's code.
+ */
+export function isOutputListing(caption: string | null, body: string): boolean {
+  if (caption && OUTPUT_CAPTION.test(caption)) return true;
+  return looksLikeOutput(body);
+}
+
+/**
+ * Listings that are an agent's plan or a file tree, not code.
+ *
+ * Chapters 9 and 10 show excerpts of the agent's plan and the project's folder
+ * layout as listings. Mined as examples they paired with real exercises and
+ * reported as drift on every scrape.
+ */
+const PLAN_CAPTION =
+  /\b(file structure|folder structure|directory structure|project structure|file tree|design summary|(?:agent|ai)['\u2019]s plan|the plan\b|plan to implement)/i;
 
 /**
  * Config listings are book content but not exercises.
@@ -186,6 +257,39 @@ const BODY_STYLES = new Set(["Code", "BodyTextFirst", "BodyTextCont"]);
  * paragraphs into prompts.
  */
 const PROMPT_STYLES = new Set(["Code", "TableCaption"]);
+
+/**
+ * Body-text styles a Python prompt is sometimes left in.
+ *
+ * Several prompts were never restyled as Code (the Chapter 3 while loop, the
+ * Chapter 4 scorecard, five in Chapter 5). They are accepted only under much
+ * stricter rules than Code prose -- see isBodyPrompt -- and only close to the
+ * listing, because body text is everywhere.
+ */
+const BODY_PROMPT_STYLES = new Set(["BodyTextFirst", "BodyTextCont"]);
+/** How many non-empty paragraphs back from a caption a body-text prompt may sit. */
+const BODY_PROMPT_REACH = 3;
+/** An instruction starts with its verb. Narrative that merely contains one doesn't. */
+const IMPERATIVE_START =
+  /^(please\s+)?(write|create|make|add|modify|update|use|help|generate|build|convert|sort|find|calculate|change|remove|check|implement|fix|refactor|replace|print|show|ask|declare|initiali[sz]e|unpack|explain|describe|take|handle|fetch|count|design|define|rewrite|extend|expand|turn|give|store|list|loop|read|save|load|draw)\b/i;
+/** Narrative about a prompt or listing, which sits right where a prompt would. */
+const ABOUT_A_LISTING = /\b(listing|figure|this prompt|the prompt|code block)\b/i;
+
+/**
+ * Is a body-text paragraph a prompt?
+ *
+ * The paragraph before a listing almost always reads "This prompt will create a
+ * program…", which contains an instruction verb. So the bar is: prose, starts with
+ * an imperative (in either case -- "write a simple while loop…" is a real prompt),
+ * and does not talk about a listing.
+ */
+export function isBodyPrompt(text: string): boolean {
+  const t = text.trim();
+  return isProse(t) && looksLikeInstruction(t) && IMPERATIVE_START.test(t) && !ABOUT_A_LISTING.test(t);
+}
+
+/** A bullet paragraph continuing a Java prompt ("- sort by title"). */
+const BULLET = /^\s*[-\u2022\u25aa\u25e6*]\s+\S/;
 
 /** Chapter files for a book, skipping historical copies and non-content files. */
 export function manuscriptFiles(cfg: BookConfig): { chapter: number; path: string }[] {
@@ -270,6 +374,14 @@ function isProse(text: string): boolean {
   if (CONTROL_FLOW.test(t)) return false;
   if (/\bself\.|__/.test(t)) return false; // attribute access or dunder: code
   if (!balanced(t)) return false;
+  // A line ending in a comma continues a data literal, and a bullet is a plan or
+  // list item: "(18, 9, \"water\"), (19, 9, \"water\")," and "- Level 1 stays…"
+  // were both mined as Chapter 9 prompts.
+  if (t.endsWith(",")) return false;
+  if (BULLET.test(t)) return false;
+  // Prose is mostly letters; a row of tuples or numbers is not.
+  const visible = t.replace(/\s/g, "");
+  if ((visible.match(/[A-Za-z]/g)?.length ?? 0) / visible.length < 0.6) return false;
   // "Label: value" is the shape of program output, not of any prompt in either
   // book. This is the last of the output lines that reads as prose.
   if (LABELLED_VALUE.test(t) && !INSTRUCTION.test(t)) return false;
@@ -339,11 +451,17 @@ export function mineJava(paras: Paragraph[], cfg: BookConfig, fileChapter: numbe
       i++;
       continue;
     }
-    const prompt = label[1].trim();
+    // A prompt ending "…with the following:" continues as bullet paragraphs.
+    // Dropping them shipped java-8-05 with only its first line.
+    const promptLines = [label[1].trim()];
+    let j = i + 1;
+    while (j < paras.length && paras[j].style !== "Code" && BULLET.test(paras[j].text)) {
+      promptLines.push(paras[j++].text.trim());
+    }
+    const prompt = promptLines.join("\n");
 
     // Walk forward to the Code run this prompt produced, stopping if another
     // prompt intervenes (a prompt whose listing is a screenshot).
-    let j = i + 1;
     while (j < paras.length && paras[j].style !== "Code") {
       if (PROMPT_LABEL.test(paras[j].text)) break;
       j++;
@@ -362,7 +480,7 @@ export function mineJava(paras: Paragraph[], cfg: BookConfig, fileChapter: numbe
     // A listing captioned as output is the program's transcript, not its code. The
     // Python side already skipped these; Java anchors on the prompt label and so had
     // no caption check at all, which is how java-7-01 stored its own output.
-    if (caption && OUTPUT_CAPTION.test(caption)) {
+    if (isOutputListing(caption, response)) {
       i = k;
       continue;
     }
@@ -394,20 +512,74 @@ export function mineJava(paras: Paragraph[], cfg: BookConfig, fileChapter: numbe
   return found;
 }
 
+/**
+ * Which paragraphs sit inside a captioned listing: the unbroken run of one style
+ * (blank paragraphs allowed) straight after a CodeCaption.
+ *
+ * The prompt walk-back must not reach into the previous listing. Stopping only at
+ * the caption was not enough: a plan excerpt's lines read as prose, so walking back
+ * from Listing 10-7 picked "Algorithm — new pathfinder.py module…" out of the plan
+ * shown in Listing 10-6.
+ */
+function captionedListingLines(paras: Paragraph[]): boolean[] {
+  const inside = new Array<boolean>(paras.length).fill(false);
+  for (let i = 0; i < paras.length; i++) {
+    if (paras[i].style !== "CodeCaption") continue;
+    let k = i + 1;
+    while (k < paras.length && paras[k].text.trim() === "" && paras[k].style !== "CodeCaption") k++;
+    if (k >= paras.length || paras[k].style !== "Code") continue;
+    while (k < paras.length && (paras[k].style === "Code" || (paras[k].text.trim() === "" && BODY_STYLES.has(paras[k].style)))) {
+      if (paras[k].style === "Code") inside[k] = true;
+      k++;
+    }
+  }
+  return inside;
+}
+
 export function minePython(paras: Paragraph[], cfg: BookConfig, fileChapter: number, source: string): MinedExample[] {
   const heads = headingsBefore(paras);
+  const inListing = captionedListingLines(paras);
   const found: MinedExample[] = [];
   const claimed = new Set<number>();
 
+  // Walk back from a caption for its prompt, not crossing into the previous listing.
+  const promptFor = (i: number): number => {
+    let reach = 0;
+    for (let j = i - 1; j >= 0; j--) {
+      const p = paras[j];
+      if (p.style === "CodeCaption" || inListing[j]) return -1;
+      if (PROMPT_STYLES.has(p.style) && isProse(p.text)) return j;
+      if (p.text.trim() === "") continue;
+      reach++;
+      if (reach <= BODY_PROMPT_REACH && BODY_PROMPT_STYLES.has(p.style) && isBodyPrompt(p.text)) return j;
+    }
+    return -1;
+  };
+
   for (let i = 0; i < paras.length; i++) {
     if (paras[i].style !== "CodeCaption") continue;
-    // An output listing never supplies an example's code, and must not claim the
-    // prompt either: doing so would hide the real listing behind an already-taken
-    // prompt.
-    if (OUTPUT_CAPTION.test(paras[i].text)) continue;
+    const caption = paras[i].text;
 
-    // Body of this listing: the following run of one consistent style.
+    // A plan excerpt or a file tree is not code. Its prompt is still a real one
+    // (Chapters 9 and 10 show the plan, not the program it produced), so it is
+    // reported as a prompt with no listing rather than lost or paired with a tree.
+    if (PLAN_CAPTION.test(caption)) {
+      const promptIdx = promptFor(i);
+      if (promptIdx < 0 || claimed.has(promptIdx)) continue;
+      claimed.add(promptIdx);
+      const parsed = parseCaption(caption);
+      found.push({
+        ...blank(cfg, parsed?.chapter ?? fileChapter, paras[promptIdx].text.trim(), heads[promptIdx], source),
+        caption,
+      });
+      continue;
+    }
+
+    // Body of this listing: the following run of one consistent style. Empty
+    // paragraphs between the caption and the code are layout, not the body; taking
+    // the first one's style mined Listing 5-15 as an empty listing.
     let k = i + 1;
+    while (k < paras.length && paras[k].text.trim() === "" && paras[k].style !== "CodeCaption") k++;
     if (k >= paras.length || !BODY_STYLES.has(paras[k].style)) continue;
     const bodyStyle = paras[k].style;
     const body: string[] = [];
@@ -420,23 +592,17 @@ export function minePython(paras: Paragraph[], cfg: BookConfig, fileChapter: num
     const listing = body.join("\n").replace(/\s+$/, "");
     if (CONFIG_BODY.test(listing)) continue;
     if (!listing.trim()) continue;
+    // An output listing never supplies an example's code, and must not claim the
+    // prompt either: doing so would hide the real listing behind an already-taken
+    // prompt.
+    if (isOutputListing(caption, listing)) continue;
 
-    // Walk back for the prompt, not crossing into the previous listing.
-    let promptIdx = -1;
-    for (let j = i - 1; j >= 0; j--) {
-      if (paras[j].style === "CodeCaption") break;
-      if (PROMPT_STYLES.has(paras[j].style) && isProse(paras[j].text)) {
-        promptIdx = j;
-        break;
-      }
-    }
-
+    const promptIdx = promptFor(i);
     // No prompt, or one an earlier listing already used: this listing is program
     // output or a continuation, not a new example.
     if (promptIdx < 0 || claimed.has(promptIdx)) continue;
     claimed.add(promptIdx);
 
-    const caption = paras[i].text;
     const parsed = parseCaption(caption);
     found.push({
       book: cfg.tag,

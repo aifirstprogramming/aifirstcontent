@@ -190,6 +190,14 @@ Two conventions make this possible, one per book:
   structure: a prompt always precedes the listing it generated, so the scraper
   anchors on listings and walks *back*.
 
+Some classes are reported and never applied, even with `--write`:
+`retired-in-book` (a retired exercise whose prompt the book still prints),
+`output?` (a shipped response that reads like program output rather than code),
+`excerpt` (the book's listing is less than half our code, or too small to compare)
+and `no-code` (the prompt is found, but the book shows a plan, a file tree or a
+screenshot instead of the code). The miner and classifier rules are covered by
+`test/mine.test.ts` and `test/classify.test.ts`, on synthetic fixtures.
+
 Expect imperfection at the edges and check the `suspect` list it prints — prompts
 that do not read like an instruction are usually stray program output. Every
 published example is executed by `bun run run-exercises`, which is what actually
