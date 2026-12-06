@@ -85,8 +85,8 @@ describe("loading the real books", () => {
   it("loads every published example and step", () => {
     // Published only: drafts awaiting an explanation and a proving run, and
     // retired examples the books no longer contain, are filtered out.
-    expect(content.examples).toHaveLength(156);
-    expect(content.steps).toHaveLength(165);
+    expect(content.examples).toHaveLength(172);
+    expect(content.steps).toHaveLength(181);
   });
 
   it("hides drafts and retired examples unless asked", () => {
@@ -152,6 +152,8 @@ describe("loading the real books", () => {
     ];
     const mavenIds = [
       ...Array.from({ length: 15 }, (_, index) => `java-6-${String(index + 1).padStart(2, "0")}`),
+      // The chapter 7 library project (book order: Book, java-7-13, comes after java-7-02).
+      ...["01", "02", "13", "03", "04", "05", "07", "08", "10", "11"].map((n) => `java-7-${n}`),
       "java-11-01",
       "java-11-02",
       "java-12-01",

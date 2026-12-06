@@ -231,7 +231,7 @@ describe("PocketCFO Java chapter retrofit", () => {
       },
     ]);
     expect(audit.outputs.sourceTreeSha256).toBe(
-      "fc5e55bb2a56a80e873edfcbe12ee57a6f8b4aae0efb94f12826a683f8eb6000",
+      "3ba9a1e38da62e7bbd3dd59adb618b0e727bfc14e563f294d02405bf943f29c1",
     );
   });
 
