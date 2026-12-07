@@ -10,6 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   deriveReplay,
+  normalizeCommandSeparators,
   responseExcerptMatches,
   responseExcerptWithElisionsMatches,
 } from "../scripts/lib/import-showtail";
@@ -20,6 +21,34 @@ let root = "";
 afterEach(() => {
   if (root) rmSync(root, { recursive: true, force: true });
   root = "";
+});
+
+describe("command separator normalization", () => {
+  test("keeps regex and escape backslashes, converts only path separators", () => {
+    const cases: Array<[string, string]> = [
+      [
+        'grep -rl "TransactionEntryView\\|CategorySummaryView" src/test',
+        'grep -rl "TransactionEntryView\\|CategorySummaryView" src/test',
+      ],
+      [
+        'grep -n "new Obligation(\\|\\.getName()" src\\main\\java\\App.java',
+        'grep -n "new Obligation(\\|\\.getName()" src/main/java/App.java',
+      ],
+      [
+        'cd "C:\\Users\\me\\My Project" && type .\\out\\x.txt',
+        'cd "C:/Users/me/My Project" && type ./out/x.txt',
+      ],
+      ["printf 'a\\nb'", "printf 'a\\nb'"],
+      ['printf "a\\nb"', 'printf "a\\nb"'],
+      ['find . -name "*\\.java"', 'find . -name "*\\.java"'],
+      ["grep -n \"items\\[0\\]\" App.java", "grep -n \"items\\[0\\]\" App.java"],
+      ["javac -d out C:\\work\\proj\\Main.java", "javac -d out C:/work/proj/Main.java"],
+      ["ls ..\\data", "ls ../data"],
+      ["grep a\\|b f", "grep a\\|b f"],
+    ];
+    for (const [input, expected] of cases)
+      expect(normalizeCommandSeparators(input)).toBe(expected);
+  });
 });
 
 describe("manuscript excerpt matching", () => {

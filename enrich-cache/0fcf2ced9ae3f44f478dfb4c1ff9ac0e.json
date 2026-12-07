@@ -1,0 +1,21 @@
+{
+  "summary": "This program asks for three counts of balls — the ones the dog brought back, the ones the cat brought back, and the ones nobody fetched — and adds them up to report how many balls were thrown in total.",
+  "lines": [
+    {
+      "code": "dog = int(input(\"Enter number of balls dog retrieved: \"))",
+      "text": "input() always hands back text, so int() wraps it to turn \"3\" into the number 3; without that conversion the next two lines would glue the answers together as strings instead of adding them. The cat and lost lines do exactly the same thing for the other two counts."
+    },
+    {
+      "code": "total = dog + cat + lost",
+      "text": "Doing the arithmetic in its own statement and giving the result a name keeps the calculation separate from the display, which is easier to read and to change later."
+    },
+    {
+      "code": "print(\"Total balls thrown:\", total)",
+      "text": "The comma inside print() lets a label and a number sit side by side; print inserts a space between them and converts the number to text for you."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "4\n2\n3\n",
+  "expectsUncaughtException": false
+}

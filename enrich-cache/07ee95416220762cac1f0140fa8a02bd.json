@@ -1,0 +1,21 @@
+{
+  "summary": "This program stores the items Alex needs for his birthday party in a list and prints each one on its own line as a tidy shopping list.",
+  "lines": [
+    {
+      "code": "shopping_list = [\"cake\", \"balloons\", \"decorations\", \"drinks\", \"snacks\", \"plates\", \"napkins\"]",
+      "text": "One list holds all seven items, so there is no need for seven separate variables. The square brackets create the list and the order you type the items is the order Python keeps them in."
+    },
+    {
+      "code": "for item in shopping_list:",
+      "text": "The for loop walks through the list one element at a time, giving each one the temporary name item. The loop does not need to know how many items there are, so adding another item to the list above needs no other change."
+    },
+    {
+      "code": "    print(\"-\", item)",
+      "text": "The indentation is what puts this line inside the loop, so it runs once per item. Passing two values to print separates them with a space, which turns each item into a neat bulleted line."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

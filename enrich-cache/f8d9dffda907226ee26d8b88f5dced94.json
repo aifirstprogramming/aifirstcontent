@@ -1,0 +1,33 @@
+{
+  "summary": "This listing adds five collector-based pipelines to the farmers' market app: one builds a name-to-price map, one groups products by category, one joins organic names into a single comma-separated string, one counts products per category, and one splits the list into organic and non-organic halves. Each pipeline ends with a Collectors call that gathers the streamed elements into a finished data structure.",
+  "lines": [
+    {
+      "code": "                .collect(Collectors.toMap(",
+      "text": "Collectors.toMap takes two functions: the first supplies each entry's key, the second its value. Be aware that toMap throws an exception if two products share a name, since a Map cannot hold duplicate keys."
+    },
+    {
+      "code": "                .collect(Collectors.groupingBy(MarketProduct::getCategory));",
+      "text": "groupingBy sorts every product into a bucket chosen by the function you give it, producing a Map from category to the list of products in that category. The output order of the categories is the HashMap's, not the order the products were added."
+    },
+    {
+      "code": "                .collect(Collectors.joining(\", \"));",
+      "text": "joining is the collector for strings: it glues the streamed names together with the separator you pass, so you never need to trim a trailing comma yourself. It only works on a stream of strings, which is why map pulled out the names first."
+    },
+    {
+      "code": "                    Collectors.counting()",
+      "text": "groupingBy accepts a second collector that says what to do with each bucket instead of keeping the whole list. Here counting() reduces each category's products to a Long, turning the grouping into a tally."
+    },
+    {
+      "code": "                .collect(Collectors.partitioningBy(MarketProduct::isOrganic));",
+      "text": "partitioningBy is grouping with exactly two buckets, keyed by true and false. Unlike groupingBy, it always creates both keys, so get(false) is a safe empty list rather than null when nothing matches."
+    },
+    {
+      "code": "        System.out.println(\"Organic: \" + partitioned.get(true).size());",
+      "text": "The partition map is keyed by the boolean values themselves, so get(true) retrieves the organic list and get(false) the rest."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "FarmersMarketBookRun.java",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

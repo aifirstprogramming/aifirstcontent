@@ -1,0 +1,25 @@
+{
+  "summary": "This program repeats a greeting five times, printing \"Hello 1\" through \"Hello 5\". Each pass through the loop uses the current counting number as part of the message.",
+  "lines": [
+    {
+      "code": "for i in range(1, 6):",
+      "text": "range(1, 6) starts at 1 and stops before 6, so the loop runs with i equal to 1, 2, 3, 4, and 5. The second number is the stopping point, not the last value counted — this is the detail beginners trip over most often."
+    },
+    {
+      "code": "for i in range(1, 6):",
+      "text": "The name i is the loop variable: Python sets it to the next number from the range each time around, so you never have to add 1 yourself."
+    },
+    {
+      "code": "    print(f\"Hello {i}\")",
+      "text": "The f before the quotes marks an f-string, and {i} is replaced by whatever i holds on this pass, which is how the greeting changes each time."
+    },
+    {
+      "code": "    print(f\"Hello {i}\")",
+      "text": "The indentation is what puts this line inside the loop. Un-indent it and Python would run it only once, after the counting had finished."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

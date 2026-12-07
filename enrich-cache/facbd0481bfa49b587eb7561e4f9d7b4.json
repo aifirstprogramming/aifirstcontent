@@ -1,0 +1,25 @@
+{
+  "summary": "This program keeps a list of sheep, each one a small dictionary with a name and a fluff level, and prints them in order from fluffiest to least fluffy. The sorting is done with a lambda function, a tiny unnamed function written inline.",
+  "lines": [
+    {
+      "code": "sheep = [",
+      "text": "The sheep are stored as a list of dictionaries, so each sheep carries two pieces of information that travel together. Sorting a list like this needs a rule for which value to compare."
+    },
+    {
+      "code": "sorted_sheep = sorted(sheep, key=lambda s: s[\"fluff\"], reverse=True)",
+      "text": "The `key` argument tells `sorted` what to compare, and `lambda s: s[\"fluff\"]` is that rule written in place: given one sheep, hand back its fluff number. Note that we pass the function itself, with no parentheses after it; Python calls it once per sheep."
+    },
+    {
+      "code": "sorted_sheep = sorted(sheep, key=lambda s: s[\"fluff\"], reverse=True)",
+      "text": "`reverse=True` flips the default low-to-high order so the fluffiest sheep comes first. `sorted` also returns a new list rather than rearranging the original, which is why the result is stored in a new name."
+    },
+    {
+      "code": "    print(f\"{sheep_dict['name']}: {sheep_dict['fluff']} fluff\")",
+      "text": "Inside an f-string delimited by double quotes, the dictionary keys use single quotes so Python can tell where the string ends."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

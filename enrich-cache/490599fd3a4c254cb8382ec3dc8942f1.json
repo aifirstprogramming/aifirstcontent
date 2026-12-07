@@ -1,0 +1,21 @@
+{
+  "summary": "This short program defines a function that prints a welcome message, then calls it twice from main so the message appears two times. It is a warm-up that shows the shape of a Java function before the syntax rules are broken down piece by piece.",
+  "lines": [
+    {
+      "code": "        showWelcomeMessage();",
+      "text": "Calling a function is just writing its name followed by parentheses and a semicolon; the program jumps down to the function, runs its body, then comes back here. The second identical call is what makes the message appear twice."
+    },
+    {
+      "code": "    public static void showWelcomeMessage() {",
+      "text": "This is the definition that the calls above refer to: public is the modifier, void is the return type because the function hands nothing back, and showWelcomeMessage is the name. Writing the logic once here is exactly the value a function adds."
+    },
+    {
+      "code": "        System.out.println(\"Welcome to Java functions!\");",
+      "text": "The body of the function holds the work being reused. Change this one line and both printed messages change with it."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

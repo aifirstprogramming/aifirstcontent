@@ -1,0 +1,25 @@
+{
+  "summary": "This program stores a price of $100.30 in a double and converts it to an int so the advertisement shows a whole dollar amount. The conversion drops the cents, printing $100.",
+  "lines": [
+    {
+      "code": "        double price = 100.30;",
+      "text": "A double holds the real selling price, decimals and all, because whole-number types cannot store the cents."
+    },
+    {
+      "code": "        int adPrice = (int) price; // narrow casting from double to int",
+      "text": "Writing the target type in parentheses before the value is the explicit conversion Java requires when moving from a larger type to a smaller one; it is your way of confirming you accept the loss of the decimal part."
+    },
+    {
+      "code": "        int adPrice = (int) price; // narrow casting from double to int",
+      "text": "The result is 100, not 101 — narrowing truncates the digits after the decimal point rather than rounding them, which catches beginners out when the cents are above .50."
+    },
+    {
+      "code": "        System.out.println(\"Advertisement price: $\" + adPrice);",
+      "text": "The plus sign joins text and a number here, so Java turns adPrice into characters and appends them to the label."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

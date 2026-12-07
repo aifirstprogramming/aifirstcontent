@@ -52,7 +52,9 @@ public class RecurringObligationRepository {
                 // while obligations were their own category lack it and are
                 // shifted rather than lost; they default categoryName to the
                 // obligation's own name.
-                int offset = parts.length >= 8 ? 1 : 0;
+                // The first version wrote name|categoryName|amount|... with no
+                // amountPaid, so a non-numeric second column marks that layout too.
+                int offset = parts.length >= 8 || !parts[1].matches("-?\\d+(\\.\\d+)?") ? 1 : 0;
                 String name = parts[0];
                 String categoryName = offset == 1 ? parts[1] : name;
                 BigDecimal amount = new BigDecimal(parts[1 + offset]);

@@ -1,0 +1,25 @@
+{
+  "summary": "This program asks you for the current temperature and decides whether you need a hat, printing one of two messages depending on how cold it is.",
+  "lines": [
+    {
+      "code": "temp = float(input(\"Temperature (°C): \"))",
+      "text": "input always hands back text, so float() converts what was typed into a decimal number that can be compared with 10; without that conversion Python would refuse to compare a string to a number."
+    },
+    {
+      "code": "if temp < 10:",
+      "text": "This is the condition the whole program turns on: if the comparison is True, the indented block below runs, and if it is False, Python skips it."
+    },
+    {
+      "code": "    print(\"Wear a hat!\")",
+      "text": "The indentation is what puts this line inside the if; Python uses spacing, not braces, to mark which lines belong to a branch."
+    },
+    {
+      "code": "else:",
+      "text": "else catches every case the if did not, so exactly one of the two messages is printed. This is the piece you asked Copilot to add, and it is also where an elif would slot in if you wanted a third answer such as sunscreen advice."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "22\n",
+  "expectsUncaughtException": false
+}

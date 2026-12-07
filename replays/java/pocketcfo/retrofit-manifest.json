@@ -24,6 +24,43 @@
       "skipIfContains": "    private LocalDate dateWithinMonth(YearMonth month) {",
       "oldText": "    public static class GoalProgress {",
       "newText": "    /**\n     * Today's date if it falls within the given month, else the 1st of that\n     * month — so allocating into a past/future month (not \"now\") doesn't\n     * silently record a contribution date outside the month it's meant to\n     * count toward.\n     */\n    private LocalDate dateWithinMonth(YearMonth month) {\n        LocalDate today = LocalDate.now();\n        return YearMonth.from(today).equals(month) ? today : month.atDay(1);\n    }\n\n    public static class GoalProgress {"
+    },
+    {
+      "id": "read-first-version-obligations",
+      "path": "src/main/java/com/example/finance/RecurringObligationRepository.java",
+      "optional": true,
+      "oldText": "                int offset = parts.length >= 8 ? 1 : 0;",
+      "newText": "                // The first version wrote name|categoryName|amount|... with no\n                // amountPaid, so a non-numeric second column marks that layout too.\n                int offset = parts.length >= 8 || !parts[1].matches(\"-?\\\\d+(\\\\.\\\\d+)?\") ? 1 : 0;",
+      "message": "Obligations saved by the first version of the app still have a category name in their second column. Reading those lines as the older layout too, so they are shifted rather than skipped and lost on the next save."
+    },
+    {
+      "id": "show-imported-month-before-month-selector",
+      "path": "src/main/java/com/example/finance/TransactionEntryView.java",
+      "exercises": [
+        "java-12-02"
+      ],
+      "oldText": "    private void refreshTransactions() {\n        YearMonth currentMonth = YearMonth.now();",
+      "newText": "    private void refreshTransactions() {\n        // There is no month selector yet, so show the month of the most recently\n        // added transaction: freshly imported history is visible right away.\n        YearMonth currentMonth = transactionRepository.findAll().stream()\n                .max(Comparator.comparingLong(Transaction::getId))\n                .map(t -> YearMonth.from(t.getDate()))\n                .orElse(YearMonth.now());",
+      "message": "The table only shows the current month, so imported rows from an earlier month would be invisible. Until there is a month selector, the table follows the month of the most recently added transaction."
+    },
+    {
+      "id": "scroll-month-summary-imports",
+      "path": "src/main/java/com/example/finance/MonthSummaryView.java",
+      "exercises": [
+        "java-12-03"
+      ],
+      "oldText": "import javafx.scene.control.Label;\nimport javafx.scene.control.Separator;",
+      "newText": "import javafx.scene.control.Label;\nimport javafx.scene.control.ScrollPane;\nimport javafx.scene.control.Separator;"
+    },
+    {
+      "id": "scroll-month-summary",
+      "path": "src/main/java/com/example/finance/MonthSummaryView.java",
+      "exercises": [
+        "java-12-03"
+      ],
+      "oldText": "        Tab tab = new Tab(\"Month Summary\", root);",
+      "newText": "        ScrollPane scrollPane = new ScrollPane(root);\n        scrollPane.setFitToWidth(true);\n        Tab tab = new Tab(\"Month Summary\", scrollPane);",
+      "message": "With the year-to-date chart added, the Month Summary runs past the bottom of the window. Wrapping the tab in a ScrollPane so the whole summary can be reached."
     }
   ],
   "chapters": [
@@ -47,6 +84,40 @@
             { "turn": 1, "mode": "full" }
           ],
           "bundle": "chapter-11/java-11-01",
+          "textEdits": [
+            {
+              "find": "This build doubles as the running capstone project for chapters 11 and 12 of her book (\"AI First Java Programming\"), built via AI-paired development in this repo. `chapter11-code-tests/` is currently empty. Sibling chapters (`chapter8-code-tests/music-playlist`, `chapter9-code-tests/farmers-market-app`) establish the house style:",
+              "replace": "This build is the running capstone project for chapters 11 and 12, built via AI-paired development in this workspace. The earlier book projects establish the house style:"
+            },
+            {
+              "find": "```\nchapter11-code-tests/\n  personal-finance-app/\n    pom.xml\n    README.md\n    src/main/java/com/example/finance/\n      TransactionType.java\n      Category.java  Transaction.java\n      DataPaths.java\n      CategoryRepository.java  TransactionRepository.java\n      MainApp.java  TransactionEntryView.java\n      BudgetService.java  CategorySummaryView.java\n      SavingsGoal.java  GoalContribution.java\n      SavingsGoalRepository.java  GoalContributionRepository.java\n      SavingsGoalService.java  SavingsGoalsView.java\n      RecurringObligation.java  RecurringObligationRepository.java\n      RecurringObligationService.java  RecurringObligationsView.java\n      MonthSummaryService.java  MonthSummaryView.java\n    src/test/java/com/example/finance/\n      TransactionRepositoryTest.java  BudgetServiceTest.java\n      SavingsGoalServiceTest.java\n      RecurringObligationServiceTest.java  MonthSummaryServiceTest.java\n```",
+              "replace": "```\npom.xml\nREADME.md\nsrc/main/java/com/example/finance/\n  TransactionType.java\n  Category.java  Transaction.java\n  DataPaths.java\n  CategoryRepository.java  TransactionRepository.java\n  MainApp.java  TransactionEntryView.java\n  BudgetService.java  CategorySummaryView.java\n  SavingsGoal.java  GoalContribution.java\n  SavingsGoalRepository.java  GoalContributionRepository.java\n  SavingsGoalService.java  SavingsGoalsView.java\n  RecurringObligation.java  RecurringObligationRepository.java\n  RecurringObligationService.java  RecurringObligationsView.java\n  MonthSummaryService.java  MonthSummaryView.java\nsrc/test/java/com/example/finance/\n  TransactionRepositoryTest.java  BudgetServiceTest.java\n  SavingsGoalServiceTest.java\n  RecurringObligationServiceTest.java  MonthSummaryServiceTest.java\n```"
+            },
+            {
+              "find": "Divergences from the sibling-chapter template:",
+              "replace": "Divergences from the earlier book projects:"
+            },
+            {
+              "find": "matches sibling chapters (none test",
+              "replace": "matches the earlier book projects (none test"
+            },
+            {
+              "find": "I want the Desktop GUI, but I'm not tied to a specific library for it. I don't want to include too many dependencies or overcomplicate, but I want the user experience to be nice. If that needs JavaFx or another lib, that's fine. But this should be more of a capstone project that will build over Chapters 11 and 12. Chapter 11 should build recording and displaying transactions, grouping them by category and comparing with targets, flagging over-budget categories and surface warnings, add savings goals and allocate what's left, build the full month summary view, and track spread expenses (annual subscriptions) and long-term contract dates/payments.",
+              "replace": "I want the Desktop GUI, though I’m not tied to a specific library. I don’t want too many dependencies or overcomplicate it, but I want the user experience to be nice."
+            },
+            {
+              "find": "I don't want a database yet. I'm good with whatever makes sense as a simple first step.",
+              "replace": "I don’t want a database yet. Whatever makes sense as a simple first step."
+            },
+            {
+              "find": "Spreadsheet templates are transaction-heavy with weak category-level and high-level analysis. She wants **awareness budgeting**",
+              "replace": "Spreadsheet templates are transaction-heavy with weak category-level and high-level analysis. The user wants **awareness budgeting**"
+            },
+            {
+              "find": "The local JDK (Zulu 25) doesn't bundle JavaFX, so it arrives via Maven either way",
+              "replace": "Current JDKs don't bundle JavaFX, so it arrives via Maven either way"
+            }
+          ],
           "explanation": {
             "summary": "The transaction domain class captures one income or expense entry with its identity, date, category, amount, and description.",
             "lines": [
@@ -165,6 +236,16 @@
             { "turn": 22, "mode": "full" }
           ],
           "bundle": "chapter-12/java-12-01",
+          "textEdits": [
+            {
+              "find": "cd \"personal-finance-app\"\n",
+              "replace": ""
+            },
+            {
+              "find": "`personal-finance-app/",
+              "replace": "`"
+            }
+          ],
           "explanation": {
             "summary": "The Maven dependency adds Apache Commons CSV so PocketCFO can parse vendor exports without implementing fragile comma splitting itself.",
             "lines": [
@@ -192,11 +273,18 @@
           "responseSha256": "4e0378b3a7237fcb0fbd04ab285dba734551eea946fc744f6c04053c2699f185",
           "responsePath": "sample-data/sample-transactions.csv",
           "responseMatch": "excerpt",
+          "dependencies": [{ "kind": "system-command", "package": "Maven", "command": "mvn" }],
           "primaryTurn": 23,
           "segments": [
             { "turn": 23, "mode": "full" }
           ],
           "bundle": "chapter-12/java-12-02",
+          "textEdits": [
+            {
+              "find": "Created `personal-finance-app/sample-data/",
+              "replace": "Created `sample-data/"
+            }
+          ],
           "explanation": {
             "summary": "The sample file supplies the headers and signed transaction values expected by the CSV importer.",
             "lines": [
@@ -230,6 +318,12 @@
             { "turn": 25, "mode": "full" }
           ],
           "bundle": "chapter-12/java-12-03",
+          "textEdits": [
+            {
+              "find": "`personal-finance-app/",
+              "replace": "`"
+            }
+          ],
           "explanation": {
             "summary": "The year-to-date category total keeps the category, accumulated spending, scaled target, and income-only state together for reporting.",
             "lines": [
@@ -282,6 +376,20 @@
             }
           ],
           "bundle": "chapter-12/java-12-04",
+          "textEdits": [
+            {
+              "find": "This is a fairly different design from what I just built — numeric rank",
+              "replace": "This is a fairly different design from the first-pass tier version — numeric rank"
+            },
+            {
+              "find": "now fail simply because the real date rolled over to September",
+              "replace": "fail as soon as the real date leaves August 2026"
+            },
+            {
+              "find": "## Context\n\nThe app currently has a first pass at category prioritization",
+              "replace": "## Context\n\n_This is the plan as first approved. Follow-up requests later in this session change the design: spend is shown as a rank, and the comparison becomes two lists (categories by priority, and categories by actual spend), which is what the finished app shows._\n\nThe app currently has a first pass at category prioritization"
+            }
+          ],
           "explanation": {
             "summary": "Categories can carry an optional numeric priority while remaining compatible with existing categories that have no assigned rank.",
             "lines": [
@@ -378,6 +486,12 @@
             ]
           },
           "bundle": "chapter-12/java-12-06",
+          "textEdits": [
+            {
+              "find": "## Context\n\nThe app can already show a category's target/actual/remaining",
+              "replace": "## Context\n\n_This is the plan as first approved. Follow-up requests later in this session add recurring obligations as targets, show the old amounts beside the new ones, and make the cut reduce the category's monthly target rather than its actual spend, which is what the finished app shows._\n\nThe app can already show a category's target/actual/remaining"
+            }
+          ],
           "explanation": {
             "summary": "The projection captures both sides of a previewed transfer so the interface can compare a reduced category target with improved goal or obligation progress.",
             "lines": [

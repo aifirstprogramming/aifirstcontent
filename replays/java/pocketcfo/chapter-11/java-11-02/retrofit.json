@@ -89,6 +89,14 @@
       "skipIfContains": "    private LocalDate dateWithinMonth(YearMonth month) {",
       "beforeSha256": "66d096088a774e68ae64e2bce5c2cb847928d1ab70898ae822876130f0bf8148",
       "afterSha256": "a17f828e7bc5c8ebb2d2cd6033bb5ffc041c4b1a1c1a0698c23d5e07b0ffbfc7"
+    },
+    {
+      "id": "read-first-version-obligations",
+      "path": "src/main/java/com/example/finance/RecurringObligationRepository.java",
+      "optional": true,
+      "message": "Obligations saved by the first version of the app still have a category name in their second column. Reading those lines as the older layout too, so they are shifted rather than skipped and lost on the next save.",
+      "beforeSha256": "572bb21aff0f7c922d81136483082d8a59c4de26ad57ee2f26cd613fb3ef12a9",
+      "afterSha256": "33205952cab4d79031d0fa570bdef0df66acea559d256054013876b7f1c9038d"
     }
   ],
   "privacy": {
@@ -97,7 +105,7 @@
     "workspacePathsNormalized": true
   },
   "outputs": {
-    "reportSha256": "d73e9b0d7e9feb035d5a0455da1f53d7688b33bd20cff8a4aa863bf3409a8377",
-    "sourceTreeSha256": "6e78dc257b8a03e1b588ea34bd508db730b5cdf594f1c88ca5a5407107a97e6f"
+    "reportSha256": "0f6442a8fae4ad87f652109e4ea568d541f5c45bbe1013c89b5d555f0a712eb0",
+    "sourceTreeSha256": "6ef32db05603012aea58401be8b6290b16bc812f002b280e61e8353943179673"
   }
 }

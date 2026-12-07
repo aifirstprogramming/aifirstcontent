@@ -1,0 +1,29 @@
+{
+  "summary": "This program stores each of Mary's sheep as a dictionary of name and fluff level, then sorts the list so the fluffiest sheep comes first and prints the ranking.",
+  "lines": [
+    {
+      "code": "    {\"name\": \"Woolly\", \"fluff\": 9},",
+      "text": "Each sheep is its own dictionary, so one entry can carry several attributes at once; adding another sheep, or another attribute like breed, means changing only this list."
+    },
+    {
+      "code": "sorted_sheep = sorted(sheep, key=lambda s: s[\"fluff\"], reverse=True)",
+      "text": "Python cannot compare whole dictionaries to decide which is \"bigger,\" so the key argument supplies a lambda: a small, anonymous, single-line function that takes one sheep and hands back just the number to sort on."
+    },
+    {
+      "code": "sorted_sheep = sorted(sheep, key=lambda s: s[\"fluff\"], reverse=True)",
+      "text": "reverse=True flips the order to descending, which is what puts Fluffington at the top of Mary's list instead of the bottom."
+    },
+    {
+      "code": "for sheep_dict in sorted_sheep:",
+      "text": "sorted builds a new list and leaves the original sheep list untouched, so the loop walks the sorted copy."
+    },
+    {
+      "code": "    print(f\"{sheep_dict['name']}: {sheep_dict['fluff']} fluff\")",
+      "text": "Inside an f-string that uses double quotes, the dictionary keys are written with single quotes so Python does not read the quote as the end of the string."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

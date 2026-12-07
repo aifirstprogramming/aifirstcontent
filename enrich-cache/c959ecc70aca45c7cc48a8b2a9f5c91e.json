@@ -1,0 +1,25 @@
+{
+  "summary": "This program builds a small shop dictionary of item names and prices, prints it, then removes one entry and adds a new one before printing it again so you can see the change.",
+  "lines": [
+    {
+      "code": "shop = {",
+      "text": "A dictionary stores pairs: each key is an item name and each value is its price, so you look things up by name rather than by position."
+    },
+    {
+      "code": "print(shop)",
+      "text": "Printing the dictionary before any edits gives you a baseline to compare against the second printout."
+    },
+    {
+      "code": "del shop[\"spell\"]",
+      "text": "The del statement removes a key and its value together. If the key is not in the dictionary, Python raises a KeyError, so delete only keys you know exist."
+    },
+    {
+      "code": "shop[\"fireball\"] = 100",
+      "text": "Assigning to a key that does not exist yet creates it. The very same syntax would overwrite the price if \"fireball\" were already in the shop."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

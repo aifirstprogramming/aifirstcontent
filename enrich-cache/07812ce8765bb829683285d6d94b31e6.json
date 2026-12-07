@@ -1,0 +1,17 @@
+{
+  "summary": "This program stores a person's name in a variable and prints a welcome message built by joining the greeting text and the name together. It is the starting point for a customizable welcome application, before any user input is involved.",
+  "lines": [
+    {
+      "code": "        String name = \"Ada\";",
+      "text": "The name lives in a variable so the message can be customized by changing one value; a host could swap in a guest's name and re-run the program. Writing it as a constant with final NAME would work but fights the whole point of a value we expect to change."
+    },
+    {
+      "code": "        System.out.println(\"Welcome \" + name);",
+      "text": "The + here is string concatenation, assembling the message from pieces the way you would cut words out of a magazine. Note the space inside the quotes after \"Welcome\" — without it the output would read \"WelcomeAda\", because Java joins the pieces exactly as given."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

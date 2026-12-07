@@ -1,0 +1,39 @@
+{
+  "summary": "This is a JUnit test class for the smart thermostat: it checks each status the thermostat can report, in regular mode and in eco mode, plus the text shown on the display. Each behaviour gets its own small test method.",
+  "lines": [
+    {
+      "code": "    void returnsHeatingWhenTemperatureIsLow() {",
+      "text": "The method name states the condition and the expected result, so a failure in the test report names the broken behaviour without anyone reading the body."
+    },
+    {
+      "code": "        Thermostat thermostat = new Thermostat(60, false);",
+      "text": "Every test builds its own thermostat, so no test can be affected by what another one did; the false argument selects regular mode."
+    },
+    {
+      "code": "        assertEquals(\"Cooling\", thermostat.getStatus());",
+      "text": "This single assertion is the whole point of the test: if it fails you know cooling is broken and can leave the heating and idle logic alone, because those tests still pass."
+    },
+    {
+      "code": "    void ecoModeAllowsCoolerTemperaturesBeforeHeating() {",
+      "text": "Eco mode gets its own set of tests rather than extra assertions bolted onto the regular ones, which is what keeps each test readable as the thermostat grows new settings."
+    },
+    {
+      "code": "        Thermostat thermostatEco = new Thermostat(64, true);",
+      "text": "The temperature is picked deliberately: 64 degrees is comfortable enough for regular mode but triggers heating once eco mode shifts the thresholds."
+    },
+    {
+      "code": "        assertEquals(\"Thermostat status: Idle\", thermostat.printStatusToDisplay());",
+      "text": "Because the display method returns a String instead of printing it, the test can compare the exact message; a method that only prints to the console gives a test nothing to check."
+    }
+  ],
+  "scaffoldFiles": [
+    {
+      "path": "Thermostat.java",
+      "content": "",
+      "fromExercise": "java-6-09"
+    }
+  ],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

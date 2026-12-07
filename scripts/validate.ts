@@ -95,6 +95,54 @@ for (const { filename, book } of entries) {
   }
 }
 
+// --- 3b. Reader-facing prose holds no control characters -------------------
+//
+// Explanations and replay commentary are shown verbatim. A form feed, a stray
+// "\b" or a literal "é" there is an escaping slip in authoring or
+// enrichment, never intended text.
+
+const CONTROL_CHARACTER = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/;
+const LITERAL_UNICODE_ESCAPE = /\\u[0-9a-fA-F]{4}/;
+
+function proseStrings(value: unknown, path: string): Array<[string, string]> {
+  if (typeof value === "string") return [[path, value]];
+  if (Array.isArray(value)) return value.flatMap((item, index) => proseStrings(item, `${path}[${index}]`));
+  if (value && typeof value === "object") {
+    return Object.entries(value).flatMap(([key, item]) => proseStrings(item, `${path}.${key}`));
+  }
+  return [];
+}
+
+function checkProse(id: string, label: string, value: unknown): void {
+  for (const [path, text] of proseStrings(value, label)) {
+    const control = text.match(CONTROL_CHARACTER);
+    if (control) {
+      const code = control[0].charCodeAt(0).toString(16).padStart(2, "0");
+      fail(`${id} ${path} contains control character U+00${code.toUpperCase()}`);
+    }
+    const escape = text.match(LITERAL_UNICODE_ESCAPE);
+    if (escape) fail(`${id} ${path} contains a literal "${escape[0]}" escape`);
+  }
+}
+
+for (const { book } of entries) {
+  for (const section of book.sections ?? []) {
+    for (const chapter of section.chapters ?? []) {
+      for (const example of chapter.examples ?? []) {
+        const units = [example, ...(example.prompts ?? [])] as Array<{
+          id: string;
+          explanation?: unknown;
+          replay?: { commentary?: unknown };
+        }>;
+        for (const unit of units) {
+          checkProse(unit.id, "explanation", unit.explanation);
+          checkProse(unit.id, "replay.commentary", unit.replay?.commentary);
+        }
+      }
+    }
+  }
+}
+
 // --- 4. Loads through the shared loader ------------------------------------
 
 let exampleCount = 0;

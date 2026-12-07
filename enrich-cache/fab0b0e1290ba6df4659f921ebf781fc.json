@@ -1,0 +1,29 @@
+{
+  "summary": "Beepo the robot waiter collects payment from three tables, and each call hands back two pieces of information at once: the money owed and the number of items served. The program adds those up separately to track both the cash register and the inventory change.",
+  "lines": [
+    {
+      "code": "    return amount, num_items",
+      "text": "A function is not limited to one answer. Separating two values with a comma returns them together as a tuple, which is how Beepo reports the money and the item count in a single trip."
+    },
+    {
+      "code": "amount, items = collect_payment(1, [\"burger\", \"fries\", \"drink\"])",
+      "text": "The two names on the left unpack the returned pair in order, so amount gets the dollars and items gets the count. The names here do not have to match the names inside the function."
+    },
+    {
+      "code": "cash_register += amount",
+      "text": "The += operator adds to the running total rather than replacing it, which is why cash_register had to be given a starting value of 0 before the first call."
+    },
+    {
+      "code": "print(f\"Table {table_number}: {num_items} items × $2 = ${amount}\")",
+      "text": "The function reports each table as it goes, while the caller keeps the totals; separating those jobs is what lets you reuse collect_payment for any table."
+    },
+    {
+      "code": "print(f\"\\nTotal in cash register: ${cash_register}\")",
+      "text": "The \\n inside the f-string prints a blank line first, visually separating the per-table receipts from the final summary."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

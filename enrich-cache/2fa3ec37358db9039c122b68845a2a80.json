@@ -1,0 +1,35 @@
+{
+  "summary": "This program builds a list of three Book objects and sorts it three different ways — by title, by author, and by genre with title as a tiebreaker — then compares two sets of title strings to find their intersection, union, and difference.",
+  "lines": [
+    {
+      "code": "        books.sort(Comparator.comparing(Book::getTitle));",
+      "text": "Comparator.comparing builds the comparison rule for you from a method reference: it says \"pull the title out of each book and compare those.\" Note that sort rearranges this very list rather than handing back a new one, so every later printout starts from the most recent ordering."
+    },
+    {
+      "code": "        books.sort(Comparator.comparing(Book::getGenre)",
+      "text": "Chaining thenComparing onto a comparator gives you a tiebreaker: books are grouped by genre first, and only books sharing a genre fall back to title order."
+    },
+    {
+      "code": "        Set<String> intersection = new HashSet<>(myTitles);",
+      "text": "retainAll, addAll, and removeAll all modify the set they are called on, so each operation starts with a fresh copy of myTitles. Without these copies the first operation would destroy the data the next one needs."
+    },
+    {
+      "code": "        intersection.retainAll(friendTitles);",
+      "text": "retainAll keeps only the elements that also appear in the other set, which is exactly the intersection — the titles you and your friend both own."
+    },
+    {
+      "code": "        System.out.println(\"Union: \" + union);",
+      "text": "A HashSet has no defined order, so the titles may print in an order that matches neither input set; what a set guarantees is membership and no duplicates, not sequence."
+    }
+  ],
+  "scaffoldFiles": [
+    {
+      "path": "Book.java",
+      "content": "public class Book {\n    private String title;\n    private String author;\n    private String genre;\n\n    public Book(String title, String author, String genre) {\n        this.title = title;\n        this.author = author;\n        this.genre = genre;\n    }\n\n    public String getTitle() {\n        return title;\n    }\n\n    public String getAuthor() {\n        return author;\n    }\n\n    public String getGenre() {\n        return genre;\n    }\n\n    @Override\n    public String toString() {\n        return title + \" by \" + author + \" (\" + genre + \")\";\n    }\n}\n",
+      "fromExercise": ""
+    }
+  ],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

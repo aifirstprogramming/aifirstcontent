@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
 import { loadFromDirectory } from "../src/loader";
+import { failedOnlyAssertions } from "../scripts/lib/verify";
 
 const content = loadFromDirectory(join(import.meta.dir, "..", "books"));
 const chapter = content.books
@@ -46,5 +47,46 @@ describe("AI First Java Chapter 6 Maven progression", () => {
     const pom = mockito.scaffold?.files.find((file) => file.path === "pom.xml");
     expect(pom?.content).toContain("mockito-core");
     expect(mockito.scaffold?.files.some((file) => file.path.includes("MockitoDependencyNote"))).toBe(false);
+  });
+
+  test("builds one cumulative project in book order", () => {
+    // The reader keeps every earlier file; a step may only clean what the book
+    // has made obsolete by then, never earlier work it still builds on.
+    const written = new Set<string>();
+    for (const example of chapter.examples) {
+      const step = example.steps[0]!;
+      const scaffold = step.scaffold!;
+      for (const clean of scaffold.clean ?? []) {
+        if (clean.endsWith("ThermostatDemo.java")) continue; // shipped by earlier content versions
+        expect(written.has(clean), `${example.id} cleans ${clean}`).toBe(true);
+        written.delete(clean);
+      }
+      written.add(scaffold.responsePath!);
+      for (const file of scaffold.files) written.add(file.path);
+      expect([...written].some((path) => path.endsWith("ThermostatDemo.java")), example.id).toBe(false);
+    }
+    // CB 6-6 changes the constructor, so CB 6-2's app is obsolete until CB 6-23.
+    expect(content.steps.find((step) => step.id === "java-6-05")!.scaffold?.clean).toContain(
+      "src/main/java/ThermostatApp.java",
+    );
+  });
+
+  test("runs the sensor tests to show the book's four failures", () => {
+    const sensor = content.steps.find((step) => step.id === "java-6-13")!;
+    expect(sensor.execution.mode).toBe("test");
+    expect(sensor.execution.commands).toEqual([["mvn", "-q", "test", "-Dtest=ThermostatTest"]]);
+    expect(sensor.expectsException).toBe(true);
+    const files = sensor.scaffold!.files.map((file) => file.path);
+    expect(files).toEqual(expect.arrayContaining([
+      "src/main/java/Thermostat.java",
+      "src/main/java/ThermostatApp.java",
+      "src/test/java/ThermostatTest.java",
+    ]));
+  });
+
+  test("an expected test failure never excuses a compile error", () => {
+    expect(failedOnlyAssertions("[ERROR] Tests run: 7, Failures: 4, Errors: 0, Skipped: 0")).toBe(true);
+    expect(failedOnlyAssertions("[ERROR] COMPILATION ERROR :\n[ERROR] /x/ThermostatApp.java:[3,33] constructor")).toBe(false);
+    expect(failedOnlyAssertions("[ERROR] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0")).toBe(false);
   });
 });

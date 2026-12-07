@@ -42,7 +42,7 @@
           "sequence": 3,
           "type": "assistant_text",
           "timestamp": "2026-08-26T21:05:21.251Z",
-          "text": "This is a different, self-contained task from the earlier desert-theme plan (which is now moot since that work was rolled back). I'll replace the plan file. The current `level_editor.py` is back to its simple pre-pygame_gui form — single `placements` dict, keyboard-shortcut toolbar, no undo history — so I'll design undo/redo against that actual current state."
+          "text": "This is a new, self-contained task, so I'll replace the plan file. The current `level_editor.py` is the simple editor from the last exercise — single `placements` dict, keyboard-shortcut toolbar, no undo history — so I'll design undo/redo against that actual current state."
         },
         {
           "sequence": 4,
@@ -446,7 +446,7 @@
       ],
       "aiOutputs": [
         {
-          "text": "This is a different, self-contained task from the earlier desert-theme plan (which is now moot since that work was rolled back). I'll replace the plan file. The current `level_editor.py` is back to its simple pre-pygame_gui form — single `placements` dict, keyboard-shortcut toolbar, no undo history — so I'll design undo/redo against that actual current state.",
+          "text": "This is a new, self-contained task, so I'll replace the plan file. The current `level_editor.py` is the simple editor from the last exercise — single `placements` dict, keyboard-shortcut toolbar, no undo history — so I'll design undo/redo against that actual current state.",
           "timestamp": "2026-08-26T21:05:21.251Z"
         },
         {

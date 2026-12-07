@@ -1,0 +1,23 @@
+{
+  "summary": "This small program creates a Thermostat set to 72 degrees and prints the status it reports. It is a hand-written check: you run it, look at the output, and decide for yourself whether the answer is right.",
+  "lines": [
+    {
+      "code": "        Thermostat thermostat = new Thermostat(72.0);",
+      "text": "The `new` keyword builds one actual thermostat object from the Thermostat blueprint, handing it 72.0 as its starting temperature. The variable `thermostat` is how we talk to that particular object from here on."
+    },
+    {
+      "code": "        System.out.println(\"Thermostat status: \" + thermostat.getStatus());",
+      "text": "Asking the object for its status and printing the answer is the whole test. Because 72 sits between the heating threshold of 68 and the cooling threshold of 75, we expect to read \"idle\" and can confirm it with our own eyes."
+    }
+  ],
+  "scaffoldFiles": [
+    {
+      "path": "Thermostat.java",
+      "content": "",
+      "fromExercise": "java-6-01"
+    }
+  ],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

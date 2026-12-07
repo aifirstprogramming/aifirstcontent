@@ -65,13 +65,16 @@ function semantic(value: unknown): unknown {
   );
 }
 
+// py-9-01 and py-10-01/02/03 were re-fingerprinted on 2026-12-05, after the author's
+// environment (local tool versions, an unrelated agent memory, earlier plans) was
+// removed from their captured narration. Nothing else about those replays changed.
 const expectedFingerprints: Record<string, string> = {
-  "py-9-01": "a4fb7629fd8381210cd3ab2196135077b96233dd2ee660b4a29846362fa6187c",
+  "py-9-01": "be5b62fc423e239610787facb6950b19ea8d69e41148132c4ded783d430cc766",
   "py-9-02": "56aca2468c19382b735e4bca57aea23bff10285e5a2af94c7b9646c13946a185",
   "py-9-03": "79c0db6782f05ea39e0f7f5c75bf25b109c7f6506cb87ffec597acbb5d14176d",
-  "py-10-01": "97e26e1fd74a2bb9e77d9434ac662e281e7b9d6ceffdfbbf2a7e30259b531937",
-  "py-10-02": "6832728747a8ce5ed6d091ed05b3c02950b5d8689b8f2ce97f8bcbe84f57cfcd",
-  "py-10-03": "641fd66a715a10cbb226cf5b3d918ce7553933a2f576e68094b1265ad66c188b",
+  "py-10-01": "679b2558766a52de9c4c6a0942f5c027ef1a0d750064a99bbea7b771a4fb77e2",
+  "py-10-02": "d6af6b7baf09fc4baceac09ed7800ce12e649289c84fd95640e5bdd7d132c1f6",
+  "py-10-03": "7fa8b3ea46c10999a620f8c2bee9da42555b693db6ef8d919586f419f29d2ed3",
 };
 
 function semanticFingerprint(example: RawExample): string {

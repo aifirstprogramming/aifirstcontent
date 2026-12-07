@@ -1,0 +1,21 @@
+{
+  "summary": "This program asks for a temperature in Celsius and gives clothing advice, using an elif branch so it can warn about sunscreen when it is too hot as well as recommend a hat when it is too cold.",
+  "lines": [
+    {
+      "code": "temp = float(input(\"Temperature (°C): \"))",
+      "text": "input() always hands back text, so float() converts the typed characters into a number that can be compared against 10 and 30."
+    },
+    {
+      "code": "elif temp > 30:",
+      "text": "elif is short for else if, and it hangs a second condition off the same if statement; Python only tests it when the first condition turned out to be False."
+    },
+    {
+      "code": "else:",
+      "text": "The else branch is the catch-all that runs when neither condition matched, which here means a comfortable temperature between 10 and 30."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "35\n",
+  "expectsUncaughtException": false
+}

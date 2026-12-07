@@ -1,0 +1,33 @@
+{
+  "summary": "This file defines a Room domain class: a blueprint for a single room, holding its name and its length and width, with constructors, getters and setters, and a readable text form. It has no main method, so it is compiled and used by other classes rather than run on its own.",
+  "lines": [
+    {
+      "code": "    private double length;",
+      "text": "The fields are private so nothing outside the class can reach in and change a room's dimensions directly; all access goes through the methods below. Using double rather than int lets a room be 12.5 feet long."
+    },
+    {
+      "code": "    public Room() {",
+      "text": "This is the piece that differs from the House class: a no-argument constructor that creates an empty Room you fill in later with the setters. Once you write any constructor of your own, Java stops supplying this one for free, so if you want both styles you must declare both."
+    },
+    {
+      "code": "    public Room(String name, double length, double width) {",
+      "text": "The second constructor builds a fully described room in one step, which is the usual way to create an object whose values you already know."
+    },
+    {
+      "code": "        this.name = name;",
+      "text": "The parameter and the field share a name, so this.name means the field belonging to this particular object while the bare name means the value passed in."
+    },
+    {
+      "code": "    public void setName(String name) {",
+      "text": "A setter is the controlled door into a private field; it exists so that later you can add validation, such as rejecting a blank room name, without changing any code that calls it."
+    },
+    {
+      "code": "    public String toString() {",
+      "text": "Overriding toString gives Room a sensible description of itself, so printing a Room shows its name and size instead of a cryptic class name and memory address."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

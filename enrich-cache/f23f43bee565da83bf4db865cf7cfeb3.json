@@ -1,0 +1,33 @@
+{
+  "summary": "This defines a Book class: a blueprint for objects that bundle a title, an author, and a genre together into one value. Instead of juggling three separate strings, the rest of the chapter can store whole Book objects in lists, sets, and maps.",
+  "lines": [
+    {
+      "code": "    private String title;",
+      "text": "The three fields are marked private so nothing outside the class can reach in and change them directly; this is encapsulation, and it is why the getters below exist."
+    },
+    {
+      "code": "    public Book(String title, String author, String genre) {",
+      "text": "The constructor runs once when a Book is created with new, and it demands all three pieces of information up front so no Book can exist in a half-filled state."
+    },
+    {
+      "code": "        this.title = title;",
+      "text": "The parameter and the field share the name title, so this.title names the field belonging to this particular object while the bare title is the value just passed in. Drop the this. and the line would quietly assign the parameter to itself."
+    },
+    {
+      "code": "    public String getTitle() {",
+      "text": "A getter is the public, read-only doorway to a private field. Because there is no matching setTitle, a Book's details are fixed once it is built."
+    },
+    {
+      "code": "    @Override",
+      "text": "This annotation tells the compiler you mean to replace a method inherited from Object; if you misspelled toString, the compiler would catch it instead of silently adding a new method."
+    },
+    {
+      "code": "    public String toString() {",
+      "text": "Java calls this method automatically whenever a Book is printed or joined to a string, so printing a list of books gives readable text rather than something like Book@1b6d3586."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

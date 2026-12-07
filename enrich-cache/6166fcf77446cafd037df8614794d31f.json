@@ -1,0 +1,21 @@
+{
+  "summary": "This program takes a list of sheep, each described by a dictionary, and uses map with a lambda to turn every sheep into a personalized thank you message, then prints each card.",
+  "lines": [
+    {
+      "code": "    {\"name\": \"Fluffington\", \"fluff\": 10, \"contribution\": \"the most fluffiness\"},",
+      "text": "Each sheep is a dictionary, and the new contribution key holds a short phrase describing what that sheep gave to the hat. Fluffington's fluff value of 10 is the highest in the flock, which is why its contribution reads as the most fluffiness."
+    },
+    {
+      "code": "thank_you_cards = list(map(lambda s: f\"Thank you {s['name']} for contributing {s['contribution']}!\", sheep))",
+      "text": "The map takes two parameters: the lambda that sets the rule for building one card, and the list it should apply that rule to. Because map hands back a lazy map object rather than a list, list() is wrapped around it to collect every finished message, and the single quotes inside s['name'] are needed so they do not clash with the double quotes holding the f-string together."
+    },
+    {
+      "code": "for card in thank_you_cards:",
+      "text": "The map has already done the work of creating the messages; this loop exists only to read the finished cards out one at a time so Mary can lay them on the table."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

@@ -1,0 +1,27 @@
+{
+  "summary": "This snippet builds a new dictionary from a nested dictionary of student scores, keeping each student's name but pulling out only their Air grade, then prints the result.",
+  "lines": [
+    {
+      "code": "air_grades = {name: grades[\"Air\"] for name, grades in magic_academy_scorecard.items()}",
+      "text": "This is a dictionary comprehension: the part before the `for` says what each new entry looks like, written as `key: value`, and the `for` part says where the raw material comes from."
+    },
+    {
+      "code": "air_grades = {name: grades[\"Air\"] for name, grades in magic_academy_scorecard.items()}",
+      "text": "Because the scorecard holds a dictionary inside each student's entry, `.items()` hands back two things at once -- the student's name and their whole inner grade dictionary -- so `grades[\"Air\"]` reaches one level deeper to grab just that subject."
+    },
+    {
+      "code": "print(air_grades)",
+      "text": "The original scorecard is untouched; the comprehension produced a brand-new, flatter dictionary alongside it."
+    }
+  ],
+  "scaffoldFiles": [
+    {
+      "path": "main.py",
+      "content": "import os\n\nmagic_academy_scorecard = {\n    \"Luna\": {\"Fire\": 88, \"Water\": 92, \"Air\": 75, \"Earth\": 81},\n    \"Rowan\": {\"Fire\": 70, \"Water\": 85, \"Air\": 95, \"Earth\": 68},\n    \"Sage\": {\"Fire\": 91, \"Water\": 79, \"Air\": 84, \"Earth\": 90},\n}\n\nhere = os.path.dirname(os.path.abspath(__file__))\nfor filename in sorted(os.listdir(here)):\n    if filename.endswith(\".py\") and filename != os.path.basename(__file__):\n        with open(os.path.join(here, filename)) as source:\n            exec(source.read())\n",
+      "fromExercise": ""
+    }
+  ],
+  "entrypoint": "main.py",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

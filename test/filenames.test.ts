@@ -14,12 +14,16 @@ describe("suggestFilename", () => {
   });
 
   it("snake_cases a Python filename from the title", () => {
-    expect(suggestFilename(byId("py-1-01"))).toBe("hello_world.py");
+    expect(suggestFilename(byId("py-2-01"))).toBe("basket_of_fruits.py");
   });
 
-  it("isolates math.py so it cannot shadow Python's standard library later", () => {
+  it("uses the file name the book gives, when it gives one", () => {
+    expect(suggestFilename(byId("py-1-01"))).toBe("HelloWorld.py");
+  });
+
+  it("names the feet program after the exercise, so it cannot shadow Python's math module", () => {
     const example = byId("py-2-12");
-    expect(exercisePath(example, example.steps[0])).toBe("py-2-12/math.py");
+    expect(exercisePath(example, example.steps[0])).toBe("animal_feet.py");
   });
 
   it("defaults a multi-step example to its final step", () => {

@@ -1,0 +1,21 @@
+{
+  "summary": "This declares a Java interface named TemperatureSensor, which lists one behavior — returning the current temperature as a whole number — without saying how that number is obtained. Any class that implements this interface promises to supply that method.",
+  "lines": [
+    {
+      "code": "public interface TemperatureSensor {",
+      "text": "An interface is a contract rather than a blueprint: it describes what something does, the way Bluetooth describes a way of connecting, while classes like headphones or speakers are the things that actually do it."
+    },
+    {
+      "code": "    int getCurrentTemperature();",
+      "text": "The method ends with a semicolon instead of a body in braces, because the interface only promises that a temperature will be returned as an int; where it comes from is left to whichever sensor implements it."
+    },
+    {
+      "code": "}",
+      "text": "Nothing else belongs here — no fields, no constructor, no logic — which is what keeps the Thermostat free to work with a backyard sensor, a satellite feed, or a fake sensor in a test."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

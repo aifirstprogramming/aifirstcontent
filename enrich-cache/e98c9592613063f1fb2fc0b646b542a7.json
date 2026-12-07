@@ -1,0 +1,33 @@
+{
+  "summary": "This program builds two sets of song titles -- yours and a friend's -- and uses Java's built-in Set operations to find the songs you both have, the combined list of every song, and the songs only you have.",
+  "lines": [
+    {
+      "code": "        Set<String> myTitles = new HashSet<>();",
+      "text": "A HashSet stores each title at most once and keeps no order, which is exactly what you want when the question is \"is this song in the playlist?\" rather than \"what came third?\""
+    },
+    {
+      "code": "        Set<String> intersection = new HashSet<>(myTitles);",
+      "text": "Passing a set to the HashSet constructor makes a copy, which matters because the operations that follow modify the set they are called on. Without this copy, the first calculation would wreck myTitles for the next two."
+    },
+    {
+      "code": "        intersection.retainAll(friendTitles);",
+      "text": "retainAll throws away everything that is not also in the other set, leaving only the shared songs -- here just \"Respect\"."
+    },
+    {
+      "code": "        union.addAll(friendTitles);",
+      "text": "addAll merges the two playlists, and because a Set rejects duplicates, \"Respect\" still appears only once in the result."
+    },
+    {
+      "code": "        difference.removeAll(friendTitles);",
+      "text": "removeAll strips out your friend's titles to leave the songs only you have. Difference is one-directional: swapping the two sets would answer a different question."
+    },
+    {
+      "code": "        System.out.println(\"Union: \" + union);",
+      "text": "Printing a set shows the elements in square brackets, but don't rely on the order you see -- a HashSet makes no promise about it, and a TreeSet would be the choice if you needed sorted output."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

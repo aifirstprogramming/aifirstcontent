@@ -25,14 +25,25 @@ describe("where an exercise is written", () => {
     for (const e of content.examples) {
       if (e.scaffold?.projectRoot) continue;
       const key = `${e.bookTag}/${exercisePath(e)}`;
+      // A declared rewrite changes the earlier exercise's file in place.
+      if (e.rewrites && seen.get(key) === e.rewrites) continue;
       expect(seen.has(key), `${e.id} and ${seen.get(key)} both want ${key}`).toBe(false);
       seen.set(key, e.id);
     }
   });
 
+  it("rewrites an earlier exercise's file in place when the book says so", () => {
+    // CB 2-17 asks the reader to rewrite CB 2-16, so both are one root file.
+    const input = content.examples.find((e) => e.id === "java-2-10")!;
+    const rewrite = content.examples.find((e) => e.id === "java-2-12")!;
+    expect(rewrite.rewrites).toBe("java-2-10");
+    expect(exercisePath(input)).toBe("WelcomeNameInput.java");
+    expect(exercisePath(rewrite)).toBe("WelcomeNameInput.java");
+  });
+
   it("leaves an unshared name at the top of the folder", () => {
     const hello = content.examples.find((e) => e.id === "py-1-01")!;
-    expect(exercisePath(hello)).toBe("hello_world.py");
+    expect(exercisePath(hello)).toBe("HelloWorld.py");
     expect(hello.dir).toBeUndefined();
   });
 

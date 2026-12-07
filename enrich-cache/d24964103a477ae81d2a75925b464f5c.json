@@ -1,0 +1,29 @@
+{
+  "summary": "This program builds a nested dictionary: each student's name is a key, and the value stored under it is another dictionary mapping magic elements to letter grades. Printing the whole thing shows the entire scorecard at once.",
+  "lines": [
+    {
+      "code": "magic_academy_scorecard = {",
+      "text": "The outer dictionary holds one entry per student, so its keys are names and its values are whole dictionaries rather than single grades."
+    },
+    {
+      "code": "    \"Sally\": {",
+      "text": "Sally's value opens a second set of braces — this is the nesting. Everything indented beneath it is a dictionary in its own right, with its own keys and values."
+    },
+    {
+      "code": "        \"Light\": \"A\"",
+      "text": "The last pair inside an inner dictionary needs no trailing comma, and the closing brace that follows ends Sally's record rather than the whole scorecard."
+    },
+    {
+      "code": "    },",
+      "text": "The comma after the closing brace separates one student from the next, exactly as it would between any two values in a dictionary."
+    },
+    {
+      "code": "print(magic_academy_scorecard)",
+      "text": "Printing the outer dictionary shows the nested structure in one line of output, braces inside braces. To reach a single grade you would index twice, as in magic_academy_scorecard[\"Luna\"][\"Water\"]."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

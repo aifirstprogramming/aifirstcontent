@@ -1,0 +1,29 @@
+{
+  "summary": "This program adds a StageDrone class that has nothing to do with RobotPet, yet still joins the talent show. Python only cares that each object has a show_talent() method, not what class it came from — that is duck typing.",
+  "lines": [
+    {
+      "code": "class StageDrone:",
+      "text": "Notice there are no parentheses here: StageDrone inherits from nothing and is not a RobotPet at all. It is a completely separate class that happens to speak the same language as the pets."
+    },
+    {
+      "code": "    def __init__(self, model):",
+      "text": "The drone stores a model instead of a name, and has no battery or mood. It does not need to match RobotPet's attributes, because nothing in the talent show ever asks for them."
+    },
+    {
+      "code": "    def show_talent(self):",
+      "text": "This is the one method the drone shares with the robot pets, and it is the only thing that matters for joining the show. If it walks like a duck and quacks like a duck, Python treats it like a duck."
+    },
+    {
+      "code": "pets = [cat, bird, dog, drone]",
+      "text": "A Python list happily holds objects of unrelated types, so the drone sits alongside the three robot pets even though it has no shared parent class."
+    },
+    {
+      "code": "    print(pet.show_talent())",
+      "text": "At each turn through the loop, Python looks up show_talent on whatever object it has in hand and calls that version. No type checking is needed in advance, which is what makes duck typing so flexible."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

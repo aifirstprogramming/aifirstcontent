@@ -33,6 +33,33 @@
       "skipIfContains": "    private LocalDate dateWithinMonth(YearMonth month) {",
       "beforeSha256": "66d096088a774e68ae64e2bce5c2cb847928d1ab70898ae822876130f0bf8148",
       "afterSha256": "a17f828e7bc5c8ebb2d2cd6033bb5ffc041c4b1a1c1a0698c23d5e07b0ffbfc7"
+    },
+    {
+      "id": "read-first-version-obligations",
+      "path": "src/main/java/com/example/finance/RecurringObligationRepository.java",
+      "optional": true,
+      "message": "Obligations saved by the first version of the app still have a category name in their second column. Reading those lines as the older layout too, so they are shifted rather than skipped and lost on the next save.",
+      "beforeSha256": "572bb21aff0f7c922d81136483082d8a59c4de26ad57ee2f26cd613fb3ef12a9",
+      "afterSha256": "33205952cab4d79031d0fa570bdef0df66acea559d256054013876b7f1c9038d"
+    },
+    {
+      "id": "scroll-month-summary-imports",
+      "path": "src/main/java/com/example/finance/MonthSummaryView.java",
+      "exercises": [
+        "java-12-03"
+      ],
+      "beforeSha256": "2474a2c422e2a2b7a205f1e8b6ffc4e31f8d62f3dad418f9d26ee21e13bcbc1f",
+      "afterSha256": "e6cf7766b6acc6c020f2e8791abc63470b430b6a5a878e9e136989c29633ebff"
+    },
+    {
+      "id": "scroll-month-summary",
+      "path": "src/main/java/com/example/finance/MonthSummaryView.java",
+      "exercises": [
+        "java-12-03"
+      ],
+      "message": "With the year-to-date chart added, the Month Summary runs past the bottom of the window. Wrapping the tab in a ScrollPane so the whole summary can be reached.",
+      "beforeSha256": "e6cf7766b6acc6c020f2e8791abc63470b430b6a5a878e9e136989c29633ebff",
+      "afterSha256": "eb87e4316fddafd45dd403f92f3a5038da18e2a12a60540618a2c4b02047ceb9"
     }
   ],
   "privacy": {
@@ -41,7 +68,7 @@
     "workspacePathsNormalized": true
   },
   "outputs": {
-    "reportSha256": "6dc84db5eedfbc6f175fa2e65160bdcad8157d3051d7ed96bed9b222260c37ef",
-    "sourceTreeSha256": "215167d8ff792176506762a77c4eedcdef26f6384dd5c38eb525e65a58bb8438"
+    "reportSha256": "6f6732715c636a12cbb18efde08147ac29f9c34a19e6beac6021d4a4ca08ed6e",
+    "sourceTreeSha256": "ef62f5ba8f160690976969e00f745f1d7554e79d738b35a79abe29692c0e7c96"
   }
 }

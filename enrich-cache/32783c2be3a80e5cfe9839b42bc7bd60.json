@@ -1,0 +1,31 @@
+{
+  "summary": "This snippet uses a dictionary comprehension to pull one inner value out of every student's record, building a new, flat dictionary that maps each wizard's name to their Air score.",
+  "lines": [
+    {
+      "code": "air_grades = {name: grades[\"Air\"] for name, grades in magic_academy_scorecard.items()}",
+      "text": "A dictionary comprehension builds a brand-new dictionary in a single line, with the part before the colon becoming each key and the part after it becoming each value. The original scorecard is untouched."
+    },
+    {
+      "code": "for name, grades in magic_academy_scorecard.items()",
+      "text": "Calling .items() hands back both halves of each entry at once, so name holds the wizard's name and grades holds that wizard's whole inner dictionary of subject scores."
+    },
+    {
+      "code": "grades[\"Air\"]",
+      "text": "Because grades is itself a dictionary, you reach one subject with a second lookup. If any student were missing an \"Air\" entry, this would raise a KeyError rather than quietly skipping them."
+    },
+    {
+      "code": "print(air_grades)",
+      "text": "The result is a plain one-level dictionary of names to numbers, which is far easier to sort or compare than digging through the nested scorecard each time."
+    }
+  ],
+  "scaffoldFiles": [
+    {
+      "path": "main.py",
+      "content": "import os\n\nmagic_academy_scorecard = {\n    \"Luna\": {\"Air\": 95, \"Fire\": 88, \"Water\": 72},\n    \"Milo\": {\"Air\": 67, \"Fire\": 91, \"Water\": 84},\n    \"Zara\": {\"Air\": 78, \"Fire\": 73, \"Water\": 99},\n}\n\nhere = os.path.dirname(os.path.abspath(__file__))\nfor filename in sorted(os.listdir(here)):\n    if filename.endswith(\".py\") and filename != os.path.basename(__file__):\n        with open(os.path.join(here, filename)) as source:\n            exec(source.read())\n",
+      "fromExercise": ""
+    }
+  ],
+  "entrypoint": "main.py",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

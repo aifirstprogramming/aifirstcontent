@@ -1,0 +1,25 @@
+{
+  "summary": "This program takes a list of sheep, each described by a small dictionary, and uses map together with a lambda to turn that list into a matching list of personalized thank you messages, which it then prints one per line.",
+  "lines": [
+    {
+      "code": "    {\"name\": \"Fluffington\", \"fluff\": 10, \"contribution\": \"the most fluffiness\"},",
+      "text": "Each sheep now carries a third key, contribution, describing what that sheep gave to the wool hat; this is the detail that makes every card different."
+    },
+    {
+      "code": "thank_you_cards = list(map(lambda s: f\"Thank you {s['name']} for contributing {s['contribution']}!\", sheep))",
+      "text": "Map takes two things: the rule for transforming an item and the list to apply it to. Here the rule is a lambda that receives one sheep dictionary as s and returns a finished sentence, so the whole flock becomes a flock of messages in a single line."
+    },
+    {
+      "code": "thank_you_cards = list(map(lambda s: f\"Thank you {s['name']} for contributing {s['contribution']}!\", sheep))",
+      "text": "The list() wrapper matters: map hands back a lazy object rather than a list, so without it nothing readable would be stored. Note also the single quotes around 'name' and 'contribution' inside the double-quoted f-string, which keeps Python from thinking the string has ended early."
+    },
+    {
+      "code": "for card in thank_you_cards:",
+      "text": "The map built the cards but did not show them, so a loop walks the new list and prints each finished card for the baby shower table."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

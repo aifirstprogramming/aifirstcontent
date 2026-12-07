@@ -1,0 +1,25 @@
+{
+  "summary": "This is the battery setter after asking the AI to raise the maximum charge from 100 to 110. It still clamps any value below zero up to 0, but the upper limit is now handled inconsistently, which is exactly the kind of half-finished edit a unit test is meant to catch.",
+  "lines": [
+    {
+      "code": "    @battery.setter",
+      "text": "The setter is what gives the property its guard rails: every assignment to pet.battery runs through this method instead of writing straight to the attribute, so the rules below can never be bypassed."
+    },
+    {
+      "code": "        elif value > 100:",
+      "text": "This is the line the AI left behind. The request was to make 110 the maximum, but the comparison still uses the old limit, so the two numbers in this method no longer agree with each other."
+    },
+    {
+      "code": "            self._battery = 110",
+      "text": "Because the test above still fires at anything over 100, setting the battery to 105 silently bumps it up to 110 rather than storing 105. A value the user asked for is being changed for no good reason."
+    },
+    {
+      "code": "            self._battery = value",
+      "text": "Only values the two checks let through reach this line and are stored as given. With the comparison left at 100, the valid range that survives untouched is still 0 to 100, which is why a test asserting that 105 stays 105 would fail and expose the problem."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

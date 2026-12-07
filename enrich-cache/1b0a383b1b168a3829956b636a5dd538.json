@@ -1,0 +1,17 @@
+{
+  "summary": "This program uses a for loop to count from 1 through 5, printing a greeting with each number attached.",
+  "lines": [
+    {
+      "code": "for i in range(1, 6):",
+      "text": "The loop counts for you instead of you typing each number: range starts at 1 and stops before 6, so i takes the values 1, 2, 3, 4, and 5. That stopping point catches almost everyone the first time — to count to 100 you would write range(1, 101)."
+    },
+    {
+      "code": "    print(f\"Hello {i}\")",
+      "text": "The f before the quotes makes this an f-string, so whatever i currently holds is dropped in where {i} sits. The indentation is what puts this line inside the loop, so it runs once per number."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

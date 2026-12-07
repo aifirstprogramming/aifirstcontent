@@ -1,0 +1,29 @@
+{
+  "summary": "This version of the farmers' market app swaps the sequential stream for a parallel one, so the filtering, sorting, and mapping work can be split across multiple threads. The result is the same ordered list of organic summer item names, priced low to high.",
+  "lines": [
+    {
+      "code": "        return products.parallelStream()",
+      "text": "Changing `stream()` to `parallelStream()` is the entire conversion: the pipeline now splits the product list into chunks that several threads process at once, and Java merges the pieces back together for you."
+    },
+    {
+      "code": "                .filter(p -> p.isOrganic() && p.getSeason() != null && p.getSeason().toLowerCase().contains(\"summer\"))",
+      "text": "The lambda only reads from the product it is given and holds no state of its own, which is exactly what makes parallel execution safe here. Note also that `contains(\"summer\")` lets \"Late Summer\" through, so Wildflower Honey appears in the output."
+    },
+    {
+      "code": "                .sorted(Comparator.comparingDouble(MarketProduct::getPrice))",
+      "text": "Sorting is where parallelism costs you the most, because each thread's chunk has to be sorted and then merged; on a list of eleven products the coordination overhead outweighs any speedup."
+    },
+    {
+      "code": "                .map(MarketProduct::getName)",
+      "text": "A parallel stream still respects encounter order for an ordered source, so the names come out in the price order established by `sorted` rather than in whatever order the threads happened to finish."
+    },
+    {
+      "code": "                .collect(Collectors.toList());",
+      "text": "This is the answer to the thread safety question: `collect` gives each thread its own container and combines them at the end, so nothing is shared. Had the pipeline instead added to an `ArrayList` from inside `forEach`, the parallel version would be a genuine race condition."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "FarmersMarketBookRun.java",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

@@ -206,8 +206,73 @@ function capturedWorkspaceRoots(
   return [...roots].sort((left, right) => right.length - left.length);
 }
 
+// A Windows path anchored by a drive (`C:\x`) or a `.\` / `..\` prefix. Its
+// segments may hold spaces (quoted paths) but no regex or escape syntax.
+const ANCHORED_WINDOWS_PATH =
+  /(?:(?<![\w])[A-Za-z]:|(?<![\w.])\.{1,2}(?=\\))(?:\\(?:\.{1,2}|[\w$~@#%,=()-][\w.$~@#%,=() -]*))+\\?/g;
+const RELATIVE_SEGMENT = /^(?:\.{1,2}|[\w$~@%,=-][\w.$~@%,=-]*)$/;
+
+/**
+ * Turn Windows path separators into `/` without touching other backslashes.
+ * A backslash is a separator only inside something that is clearly a path:
+ * one anchored by a drive (`C:\x`) or a `.\` / `..\` prefix, or an unquoted
+ * relative path (`src\main\App.java`) whose segments hold no regex or escape
+ * syntax. Escapes such as `grep "a\|b"`, `"\.java"` or `printf "x\n"` are left
+ * exactly as written.
+ */
+export function normalizeCommandSeparators(command: string): string {
+  let result = "";
+  let quote: '"' | "'" | undefined;
+  let token = "";
+  const flush = () => {
+    result += normalizePathToken(token, quote !== undefined);
+    token = "";
+  };
+  for (let index = 0; index < command.length; index++) {
+    const char = command[index]!;
+    if (char === "\\" && quote !== "'" && index + 1 < command.length) {
+      token += char + command[index + 1]!;
+      index++;
+      continue;
+    }
+    if (quote ? char === quote : char === '"' || char === "'") {
+      flush();
+      quote = quote ? undefined : (char as '"' | "'");
+      result += char;
+      continue;
+    }
+    if (!quote && /[\s;&|<>()`]/.test(char)) {
+      flush();
+      result += char;
+      continue;
+    }
+    token += char;
+  }
+  flush();
+  return result;
+}
+
+function normalizePathToken(token: string, quoted: boolean): string {
+  if (!token.includes("\\")) return token;
+  if (!quoted) {
+    const segments = token.split("\\");
+    if (
+      segments.length > 1 &&
+      segments.every((segment, index) =>
+        segment === ""
+          ? index === segments.length - 1
+          : RELATIVE_SEGMENT.test(segment) && (index === 0 || segment.length > 1),
+      )
+    )
+      return segments.join("/");
+  }
+  return token.replace(ANCHORED_WINDOWS_PATH, (match) => match.replace(/\\/g, "/"));
+}
+
 function normalizeCommandPaths(command: string, roots: string[]): string {
-  let normalized = command.replace(/\\\r?\n/g, "").replace(/\\/g, "/");
+  let normalized = normalizeCommandSeparators(
+    command.replace(/\\\r?\n/g, ""),
+  );
   normalized = normalized.replace(
     /^([^\n]+);\s*echo (["'])exit=\$\?\2$/gm,
     (_match, invocation: string, quote: string) =>
@@ -231,8 +296,10 @@ function normalizeCommandPaths(command: string, roots: string[]): string {
     /\bpython(?=\s+(?:--version\b|-c\b|-m\b|[A-Za-z0-9_./-]+\.py\b))/g,
     "python3",
   );
+  // A lone escaped bracket is a literal search: keep it as a fixed-string grep
+  // (the form earlier imports committed).
   return normalized.replace(
-    /grep -n "([^"]*)\/\[([^"]*)"/g,
+    /grep -n "([^"\\]*)\\\[([^"\\]*)"/g,
     (_match, before: string, after: string) =>
       `grep -Fn "${before}[${after}"`,
   );
@@ -555,8 +622,13 @@ function operationFromTool(
       );
       return undefined;
     }
+    // Claude Code reports a grep with no matches as a non-error result whose
+    // interpretation is "No matches found"; the command itself exited 1.
+    const noMatches =
+      object(result?.content)?.returnCodeInterpretation === "No matches found";
     const exitCode =
-      result?.exitCode ?? (result?.isError === false ? 0 : undefined);
+      result?.exitCode ??
+      (result?.isError === false ? (noMatches ? 1 : 0) : undefined);
     if (!result || exitCode === undefined) {
       diagnostics.push(
         diagnostic(
@@ -574,7 +646,9 @@ function operationFromTool(
           "inferred",
           "info",
           "tool_result.exitCode",
-          "Successful shell result implies exit code 0",
+          noMatches
+            ? "A \"No matches found\" shell result implies exit code 1"
+            : "Successful shell result implies exit code 0",
         ),
       );
     }
@@ -665,6 +739,10 @@ function replayEvents(
   for (const event of events) {
     if (event.type === "assistant_text" && event.text)
       out.push({ type: "text", text: event.text });
+    // A later prompt in a multi-turn capture: show the request that the
+    // following work answers.
+    if (event.type === "user_text" && event.text && event.sequence > 0)
+      out.push({ type: "status", text: `Follow-up request: ${event.text.trim()}` });
     if (event.type !== "tool_use") continue;
     const operation = operationFromTool(
       event,

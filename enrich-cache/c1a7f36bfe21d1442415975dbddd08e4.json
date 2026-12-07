@@ -1,0 +1,25 @@
+{
+  "summary": "This program bundles Hammy the hamster's three daily activities into a single named function, then runs that function twice to replay his whole day without retyping anything.",
+  "lines": [
+    {
+      "code": "def hammy_day():",
+      "text": "The `def` keyword creates a function and gives it the name `hammy_day`; the empty parentheses mean this function needs no information from the caller. Note that defining a function does not run it — Python just remembers the block for later."
+    },
+    {
+      "code": "    print(\"Hammy is playing on a wheel\")",
+      "text": "Everything indented under the `def` line belongs to the function body. The indentation is what tells Python where the repeatable block starts and ends, so all three activities must line up."
+    },
+    {
+      "code": "# Call the function twice",
+      "text": "Back at the left margin, the indentation has ended and so has the function; the lines below are the main program again."
+    },
+    {
+      "code": "hammy_day()",
+      "text": "Writing the name followed by parentheses is what actually calls the function and runs its three prints. The identical second call replays Hammy's whole day — one line of code for three lines of output, which is the point of organizing code into repeatable blocks."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}
