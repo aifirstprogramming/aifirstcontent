@@ -210,15 +210,27 @@ function capturedWorkspaceRoots(
 // segments may hold spaces (quoted paths) but no regex or escape syntax.
 const ANCHORED_WINDOWS_PATH =
   /(?:(?<![\w])[A-Za-z]:|(?<![\w.])\.{1,2}(?=\\))(?:\\(?:\.{1,2}|[\w$~@#%,=()-][\w.$~@#%,=() -]*))+\\?/g;
-const RELATIVE_SEGMENT = /^(?:\.{1,2}|[\w$~@%,=-][\w.$~@%,=-]*)$/;
+// One component of an unanchored relative path: a name made of word chars and
+// the punctuation file names commonly carry. It may not start with `$` or a
+// dot (other than `.` / `..`), so `a\$b` and `a\.b` read as escapes.
+const RELATIVE_SEGMENT = /^(?:\.{1,2}|[\w~@%,=-][\w.$~@%,=-]*)$/;
+// The last component of an unanchored relative path must name a file with an
+// extension (`App.java`, `pom.xml`); without one the token is ambiguous.
+const FILE_WITH_EXTENSION = /^[\w~@%,=-][\w.$~@%,=-]*\.[A-Za-z0-9]+$/;
 
 /**
  * Turn Windows path separators into `/` without touching other backslashes.
  * A backslash is a separator only inside something that is clearly a path:
- * one anchored by a drive (`C:\x`) or a `.\` / `..\` prefix, or an unquoted
- * relative path (`src\main\App.java`) whose segments hold no regex or escape
- * syntax. Escapes such as `grep "a\|b"`, `"\.java"` or `printf "x\n"` are left
- * exactly as written.
+ *
+ * - anchored: the path starts with a drive (`C:\x`) or a `.\` / `..\` prefix
+ *   (quoted or not; see ANCHORED_WINDOWS_PATH);
+ * - unanchored and unquoted: every backslash-separated segment is a plain path
+ *   component (RELATIVE_SEGMENT, more than one character after the first) AND
+ *   the token ends in a file name with an extension (`src\main\App.java`).
+ *
+ * Everything else is left exactly as written, ambiguous tokens included:
+ * escapes such as `grep "a\|b"`, `"\.java"`, `printf "x\n"`, unquoted
+ * `echo a\tb`, `grep a\|b`, `ls \*.java`, `echo a\$b` or `cd src\main`.
  */
 export function normalizeCommandSeparators(command: string): string {
   let result = "";
@@ -258,10 +270,10 @@ function normalizePathToken(token: string, quoted: boolean): string {
     const segments = token.split("\\");
     if (
       segments.length > 1 &&
-      segments.every((segment, index) =>
-        segment === ""
-          ? index === segments.length - 1
-          : RELATIVE_SEGMENT.test(segment) && (index === 0 || segment.length > 1),
+      FILE_WITH_EXTENSION.test(segments.at(-1)!) &&
+      segments.every(
+        (segment, index) =>
+          RELATIVE_SEGMENT.test(segment) && (index === 0 || segment.length > 1),
       )
     )
       return segments.join("/");
