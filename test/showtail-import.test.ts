@@ -49,6 +49,34 @@ describe("command separator normalization", () => {
     for (const [input, expected] of cases)
       expect(normalizeCommandSeparators(input)).toBe(expected);
   });
+
+  test("keeps unquoted shell escapes that are not path separators", () => {
+    const unchanged = [
+      "echo a\\tb",
+      "grep a\\|b file",
+      "ls \\*.java",
+      "printf 'x'\\\\n",
+      "echo a\\.b",
+      "echo a\\$b",
+      "echo a\\$HOME.txt",
+      "cd src\\main",
+      "echo 'a\\tb' \"c\\d\"",
+    ];
+    for (const input of unchanged)
+      expect(normalizeCommandSeparators(input)).toBe(input);
+  });
+
+  test("still converts genuine Windows paths", () => {
+    const cases: Array<[string, string]> = [
+      [".\\src\\Main.java", "./src/Main.java"],
+      ["type .\\src\\Main.java", "type ./src/Main.java"],
+      ["C:\\Users\\x\\app\\Main.java", "C:/Users/x/app/Main.java"],
+      ["mvn -f .\\app\\pom.xml test", "mvn -f ./app/pom.xml test"],
+      ["javac src\\main\\java\\App.java", "javac src/main/java/App.java"],
+    ];
+    for (const [input, expected] of cases)
+      expect(normalizeCommandSeparators(input)).toBe(expected);
+  });
 });
 
 describe("manuscript excerpt matching", () => {
