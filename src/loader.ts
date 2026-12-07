@@ -206,6 +206,7 @@ export function loadFromRaw(entries: RawEntry[], options: LoadOptions = {}): Con
             ...(rawExample.status ? { status: rawExample.status } : {}),
             ...(rawExample.scaffold ? { scaffold: rawExample.scaffold } : {}),
             ...(rawExample.dependencies ? { dependencies: rawExample.dependencies } : {}),
+            ...(rawExample.rewrites ? { rewrites: rawExample.rewrites } : {}),
             bookId,
             bookTag: tag,
             bookTitle: raw.title,
@@ -255,13 +256,31 @@ export function loadFromRaw(entries: RawEntry[], options: LoadOptions = {}): Con
  * name used once stays where a reader would expect it, at the top of their folder.
  */
 function assignDirectories(examples: Example[]): void {
+  const byId = new Map(examples.map((e) => [e.id, e]));
+  // An exercise that rewrites an earlier one's file in place shares that file
+  // rather than counting as a second use of the name.
+  const rewritten = (e: Example): Example | undefined => {
+    const target = e.rewrites ? byId.get(e.rewrites) : undefined;
+    return target && target.bookTag === e.bookTag && suggestFilename(target) === suggestFilename(e) ? target : undefined;
+  };
   const seen = new Map<string, number>();
   for (const e of examples) {
+    if (rewritten(e)) continue;
     const key = `${e.bookTag}/${suggestFilename(e)}`;
     seen.set(key, (seen.get(key) ?? 0) + 1);
   }
   for (const e of examples) {
+    if (rewritten(e)) continue;
     if ((seen.get(`${e.bookTag}/${suggestFilename(e)}`) ?? 0) > 1) e.dir = e.id;
+  }
+  for (const e of examples) {
+    let target = rewritten(e);
+    const visited = new Set([e.id]);
+    while (target && rewritten(target) && !visited.has(target.id)) {
+      visited.add(target.id);
+      target = rewritten(target);
+    }
+    if (target?.dir) e.dir = target.dir;
   }
 }
 

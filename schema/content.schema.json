@@ -161,6 +161,14 @@
           "type": "boolean",
           "description": "The exercise ends by throwing an uncaught exception on purpose, to demonstrate an error, so exiting non-zero is the correct outcome. Stored because CI must reach the same verdict as the authoring run without a model."
         },
+        "rewrites": {
+          "$ref": "#/definitions/exerciseId",
+          "description": "Id of an earlier exercise whose file this one rewrites in place (the book asks the reader to change that code). Both share one file, so neither gets its own directory for the shared name."
+        },
+        "bookPrompt": {
+          "const": false,
+          "description": "The book prints no prompt for this exercise; its prompt was written for the tool. The manuscript scraper keeps it instead of proposing to retire it as absent."
+        },
         "replay": {
           "$ref": "#/definitions/replay"
         }

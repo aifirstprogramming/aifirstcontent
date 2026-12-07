@@ -23,7 +23,15 @@ const runSequential = !selected || args.has("--sequential");
 const jsonOutput = args.has("--json");
 const keepWorkspace = args.has("--keep-workspace");
 const reportPath = value("--report");
-const content = loadFromDirectory(BOOKS_DIR);
+const showOutput = args.has("--show-output");
+// --id <id-or-prefix> (repeatable) limits the run to matching steps; --drafts
+// also loads draft exercises so new content can be checked before enrichment.
+const selectors = argv.flatMap((arg, index) => (arg === "--id" && argv[index + 1] ? [argv[index + 1]!] : []));
+const content = loadFromDirectory(BOOKS_DIR, args.has("--drafts") ? { includeUnpublished: true } : {});
+const wanted = (example: Example, step: Step): boolean =>
+  example.status !== "retired" &&
+  (selectors.length === 0 ||
+    selectors.some((selector) => step.id === selector || example.id === selector || step.id.startsWith(selector)));
 
 const responseOf = (id: string): string | undefined =>
   content.steps.find((step) => step.id === id)?.response;
@@ -71,31 +79,25 @@ function check(pass: Result["pass"], book: string, example: Example, step: Step,
   };
 }
 
-function desiredProjectFiles(bookRoot: string, step: Step): Set<string> {
-  const scaffold = step.scaffold!;
-  const projectRoot = resolve(bookRoot, scaffold.projectRoot!);
-  return new Set([
-    resolve(projectRoot, scaffold.responsePath!),
-    ...scaffold.files.map((file) => resolve(projectRoot, file.path)),
-  ]);
-}
-
 function runSequentialBook(book: typeof content.books[number], campaignRoot: string): void {
   const bookRoot = join(campaignRoot, book.tag);
-  const managedProjects = new Map<string, Set<string>>();
   mkdirSync(bookRoot, { recursive: true });
 
-  for (const example of book.sections.flatMap((section) => section.chapters).flatMap((chapter) => chapter.examples)) {
+  const examples = book.sections.flatMap((section) => section.chapters).flatMap((chapter) => chapter.examples)
+    .filter((example) => example.status !== "retired");
+  let lastWanted = -1;
+  examples.forEach((example, index) => {
+    if (example.steps.some((step) => wanted(example, step))) lastWanted = index;
+  });
+  for (const example of examples.slice(0, lastWanted + 1)) {
     for (const step of example.steps) {
       let directory: string;
       if (step.scaffold?.projectRoot && step.scaffold.responsePath) {
+        // A shared project accumulates like the reader's: every earlier
+        // exercise's files stay, this step's files replace the generated
+        // versions, and only what `clean` names as obsolete is removed.
         const projectRoot = resolve(bookRoot, step.scaffold.projectRoot);
-        const desired = desiredProjectFiles(bookRoot, step);
-        for (const previous of managedProjects.get(projectRoot) ?? []) {
-          if (!desired.has(previous)) rmSync(previous, { force: true });
-        }
         for (const clean of step.scaffold.clean ?? []) rmSync(resolve(projectRoot, clean), { force: true });
-        managedProjects.set(projectRoot, desired);
         directory = bookRoot;
       } else {
         directory = dirname(resolve(bookRoot, exercisePath(example, step)));
@@ -116,7 +118,7 @@ if (!junitAvailable()) {
 if (runIsolated) {
   for (const book of content.books) {
     for (const example of book.sections.flatMap((section) => section.chapters).flatMap((chapter) => chapter.examples)) {
-      for (const step of example.steps) results.push(check("isolated", book.tag, example, step));
+      for (const step of example.steps) if (wanted(example, step)) results.push(check("isolated", book.tag, example, step));
     }
   }
 }
@@ -147,6 +149,15 @@ if (reportPath) {
 if (jsonOutput) {
   console.log(JSON.stringify(report, null, 2));
 } else {
+  if (showOutput) {
+    for (const result of results) {
+      const example = content.examples.find((candidate) => candidate.steps.some((step) => step.id === result.id));
+      const step = example?.steps.find((candidate) => candidate.id === result.id);
+      if (selectors.length && example && step && !wanted(example, step)) continue;
+      console.log(`── ${result.pass} ${result.id} [${result.status}] ${result.command ?? ""}`);
+      console.log(result.output ?? "");
+    }
+  }
   for (const failure of failures) {
     console.error(`✗ ${failure.pass} ${failure.id} — ${failure.command ?? "no command"}`);
     for (const line of (failure.output ?? "").split("\n").slice(-12)) console.error(`    ${line}`);

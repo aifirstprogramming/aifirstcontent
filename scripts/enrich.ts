@@ -24,7 +24,7 @@
  *   bun scripts/enrich.ts                 every draft
  *   bun scripts/enrich.ts --limit 5       first few, to check quality
  *   bun scripts/enrich.ts --book java
- *   bun scripts/enrich.ts --id java-4-01
+ *   bun scripts/enrich.ts --id java-4-01   (or a comma-separated list of ids)
  *   bun scripts/enrich.ts --fresh         ignore the cache for the selected targets
  *   bun scripts/enrich.ts --dry-run       verify only; no model calls, no writes
  *   bun scripts/enrich.ts --recheck       re-verify already-published examples
@@ -55,7 +55,7 @@ const CACHE_DIR = join(ROOT, "enrich-cache");
 const MODEL = "claude-opus-5";
 
 /** Bump when the instructions change, so cached output is regenerated. */
-const PROMPT_VERSION = 6;
+const PROMPT_VERSION = 7;
 
 const CONCURRENCY = 4;
 
@@ -179,7 +179,9 @@ Hard rules:
 
 8. If the code refers to a class that another exercise in the same chapter defines, add a
    scaffold file with fromExercise set to that exercise's id. Do not retype the class.
-9. Set expectsUncaughtException only when the exercise's point is that it throws -- a comment
+9. Never write two notes for the same line of code. If a line appears more than once in the
+   code, comment on it once, where it first matters, and say there what its repeats do.
+10. Set expectsUncaughtException only when the exercise's point is that it throws -- a comment
    like "this call will throw" is the signal. Those programs exit non-zero on purpose.
 
 On scaffolding, be conservative. Most exercises run as they are. A Java class with no main
@@ -218,6 +220,7 @@ function userPrompt(
   step: Step,
   all: Example[],
   retryOf?: { command: string; output: string },
+  authored?: string,
 ): string {
   const parts = [
     `Book: ${example.bookTitle}`,
@@ -256,6 +259,7 @@ function userPrompt(
       peers,
     );
   }
+  if (authored) parts.push("", authored);
   if (retryOf) {
     parts.push(
       "",
@@ -298,6 +302,43 @@ function bookProse(step: Step): string {
     }
   }
   return proseByPrompt.get(promptKey(step.prompt)) ?? "";
+}
+
+/**
+ * What an authored harness makes the exercise do, for the prompt.
+ *
+ * An authored scaffold (the book's own classes and data, copied from its listings)
+ * always wins over whatever the model proposes, so the model must write about the
+ * run as it actually happens. Without this it saw only the printed listing: for
+ * java-9-09 it described "// products variable and add items" as an empty list and
+ * told the reader to add products, although the harness loads the book's products.
+ */
+function authoredContext(example: Example, step: Step): string | undefined {
+  if (!step.scaffold) return undefined;
+  const r = verify(example, step, step.scaffold, step.stdin, {
+    responseOf,
+    expectsUncaughtException: step.expectsException,
+  });
+  if (!r.ok) return undefined;
+  const files = step.scaffold.files.map((f) =>
+    f.fromExercise
+      ? `- ${f.path}: the class written by ${f.fromExercise}`
+      : f.content !== undefined
+        ? `- ${f.path}:\n\`\`\`\n${f.content.slice(0, 6000)}\n\`\`\``
+        : `- ${f.path}`,
+  );
+  return [
+    "This exercise already ships authored files beside the printed code (the book's own",
+    "classes and data). They are kept as they are, so leave scaffoldFiles empty and write",
+    "about the run as it really happens with them. Do not tell the reader that a list is",
+    "empty or that they must add data when the output below shows otherwise:",
+    ...files,
+    "",
+    "Running it prints:",
+    "```",
+    r.output.slice(0, 4000),
+    "```",
+  ].join("\n");
 }
 
 // --- cache -----------------------------------------------------------------
@@ -360,7 +401,12 @@ async function generate(
       effort: "high",
       format: { type: "json_schema", schema: OUTPUT_SCHEMA },
     },
-    messages: [{ role: "user", content: userPrompt(example, step, content.examples, retryOf) }],
+    messages: [
+      {
+        role: "user",
+        content: userPrompt(example, step, content.examples, retryOf, authoredContext(example, step)),
+      },
+    ],
   } as never);
 
   const message = await stream.finalMessage();
@@ -411,6 +457,12 @@ function checkProse(out: ModelOutput): string[] {
   if (out.summary.trim().split(/\s+/).length < 5) bad.push(`summary too short: "${out.summary}"`);
   // A note per line buries the two that mattered, so the limit is enforced rather
   // than merely requested.
+  const seen = new Set<string>();
+  for (const line of out.lines) {
+    const key = line.code.trim();
+    if (key && seen.has(key)) bad.push(`two notes for the same line \`${key}\` — keep one note per line`);
+    seen.add(key);
+  }
   if (out.lines.length > 8) {
     bad.push(`${out.lines.length} notes is a walkthrough, not emphasis — keep the ${8} that matter most`);
   }
@@ -504,11 +556,16 @@ function writeResults(enriched: Map<string, Enriched>, verified: Set<string>): n
             const sid = (st.id as string) ?? ex.id;
             const result = enriched.get(sid);
             if (result) {
+              // The replay's one-line intro restates the summary; keep the two in step
+              // so the replay and "What happened" do not tell different stories.
+              const replay = st.replay as { commentary?: string[] } | undefined;
+              const previous = (st.explanation as Explanation | undefined)?.summary;
+              if (replay?.commentary?.length === 1 && replay.commentary[0] === previous)
+                replay.commentary = [result.explanation.summary];
               st.explanation = result.explanation;
               if (result.scaffold) st.scaffold = result.scaffold;
               if (result.execution) st.execution = result.execution;
               if (result.stdin !== undefined) st.stdin = result.stdin;
-              if (result.expectsException) st.expectsException = true;
               if (result.expectsException) st.expectsException = true;
               touched = true;
               changed++;
@@ -553,7 +610,8 @@ const responseOf = (id: string): string | undefined =>
 
 let targets = content.examples.filter((e) => (recheck ? true : e.status === "draft"));
 if (onlyBook) targets = targets.filter((e) => e.bookTag === onlyBook);
-if (onlyId) targets = targets.filter((e) => e.id === onlyId);
+// --id takes one id or a comma-separated list.
+if (onlyId) targets = targets.filter((e) => onlyId.split(",").includes(e.id));
 if (limit !== undefined) targets = targets.slice(0, limit);
 
 if (!junitAvailable() && targets.some((e) => e.kind === "test" && e.language === "java")) {
@@ -631,13 +689,19 @@ async function enrichExample(example: Example): Promise<void> {
       });
       out.lines.sort((a, b) => (order.get(a.code.trim()) ?? 0) - (order.get(b.code.trim()) ?? 0));
 
+      // An authored scaffold, execution or stdin is the book's own harness (copied from
+      // its listings) and always wins: the model only writes the explanation then.
       const generated = toScaffold(out, suggestFilename(example, step), step.response);
-      const scaffold = generated.scaffold;
-      const candidateStep = generated.execution ? { ...step, execution: generated.execution } : step;
-      const stdin = out.stdin === "" ? undefined : out.stdin;
+      const authoredScaffold = step.scaffold !== undefined;
+      const authoredExecution = step.execution !== undefined && authoredScaffold;
+      const scaffold = authoredScaffold ? step.scaffold : generated.scaffold;
+      const execution = authoredExecution ? undefined : generated.execution;
+      const candidateStep = execution ? { ...step, execution } : step;
+      const stdin = step.stdin !== undefined ? step.stdin : out.stdin === "" ? undefined : out.stdin;
       const r = verify(example, candidateStep, scaffold, stdin, {
         responseOf,
-        expectsUncaughtException: out.expectsUncaughtException,
+        // An authored expectsException (java-6-13's deliberate test failures) stands.
+        expectsUncaughtException: step.expectsException || out.expectsUncaughtException,
       });
 
       if (r.skipped) {
@@ -658,9 +722,9 @@ async function enrichExample(example: Example): Promise<void> {
             // that actually ran.
             run: displayCommand(cmds, mainFile),
           },
-          ...(scaffold ? { scaffold } : {}),
-          ...(generated.execution ? { execution: generated.execution } : {}),
-          ...(stdin !== undefined ? { stdin } : {}),
+          ...(scaffold && !authoredScaffold ? { scaffold } : {}),
+          ...(execution ? { execution } : {}),
+          ...(stdin !== undefined && step.stdin === undefined ? { stdin } : {}),
           // Persisted so CI reaches the same verdict without calling a model.
           ...(out.expectsUncaughtException ? { expectsException: true } : {}),
         });

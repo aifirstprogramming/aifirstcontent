@@ -16,6 +16,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import Ajv from "ajv";
 import { loadFromRaw, type RawEntry } from "../src/loader";
+import { suggestFilename } from "../src/filenames";
 import type { PlanWorkflow, RawBook, ReplayEvent, ReplayOperation } from "../src/types";
 
 const ROOT = join(import.meta.dir, "..");
@@ -177,6 +178,18 @@ try {
           fail(`${step.id} scaffold file ${file.path} has invalid base64 content`);
         }
       }
+    }
+  }
+
+  // 8b. `rewrites` names an earlier exercise in the same book with the same file.
+  for (const [index, example] of content.examples.entries()) {
+    if (!example.rewrites) continue;
+    const targetIndex = content.examples.findIndex((candidate) => candidate.id === example.rewrites);
+    const target = content.examples[targetIndex];
+    if (!target || target.bookTag !== example.bookTag || targetIndex >= index) {
+      fail(`${example.id} rewrites ${example.rewrites}, which is not an earlier exercise in its book`);
+    } else if (suggestFilename(target) !== suggestFilename(example)) {
+      fail(`${example.id} rewrites ${example.rewrites} but writes ${suggestFilename(example)}, not ${suggestFilename(target)}`);
     }
   }
 

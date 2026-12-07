@@ -64,11 +64,30 @@ export function readParagraphs(path: string): Paragraph[] {
   const paraRe = /<w:p(?:\s[^>]*)?(?:\/>|>([\s\S]*?)<\/w:p>)/g;
   let m: RegExpExecArray | null;
   while ((m = paraRe.exec(xml)) !== null) {
-    const inner = m[1] ?? "";
+    const raw = m[1] ?? "";
+    const inner = acceptedView(raw);
+    // A paragraph whose mark is a tracked deletion merges into the next one when the
+    // change is accepted; if nothing of it survives, it is not part of the book.
+    const markDeleted = /<w:pPr>[\s\S]*?<w:rPr>[\s\S]*?<w:del\b[^>]*\/>[\s\S]*?<\/w:rPr>[\s\S]*?<\/w:pPr>/.test(raw);
+    const text = stripTrailing(paragraphText(inner));
+    if (markDeleted && text.trim() === "") continue;
     const styleMatch = inner.match(/<w:pStyle\s+w:val="([^"]*)"/);
-    out.push({ style: styleMatch ? styleMatch[1] : "Normal", text: stripTrailing(paragraphText(inner)) });
+    out.push({ style: styleMatch ? styleMatch[1] : "Normal", text });
   }
   return out;
+}
+
+/**
+ * The paragraph as it reads with every tracked change accepted: deleted runs
+ * (including their tabs and breaks), moved-away text and old formatting records
+ * are dropped; inserted runs are kept as ordinary text.
+ */
+export function acceptedView(inner: string): string {
+  return inner
+    .replace(/<w:del\b(?![^>]*\/>)[^>]*>[\s\S]*?<\/w:del>/g, "")
+    .replace(/<w:moveFrom\b(?![^>]*\/>)[^>]*>[\s\S]*?<\/w:moveFrom>/g, "")
+    .replace(/<w:pPrChange\b[\s\S]*?<\/w:pPrChange>/g, "")
+    .replace(/<w:rPrChange\b[\s\S]*?<\/w:rPrChange>/g, "");
 }
 
 /** Text of one paragraph, preserving tabs, breaks and literal spacing. */

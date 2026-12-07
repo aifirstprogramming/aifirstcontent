@@ -74,6 +74,18 @@ function javaClassName(code: string): string | undefined {
   return code.match(/(?:public\s+)?(?:final\s+|abstract\s+)?class\s+([A-Za-z_$][\w$]*)/)?.[1];
 }
 
+/**
+ * A test run that compiled and ran, and failed only because assertions failed.
+ *
+ * Chapter 6 runs the sensor tests on purpose to show four of seven failing
+ * (Fig 6-14), which is why the book then reaches for mocking. Such a step is
+ * marked `expectsException`; it still must not pass on a compile error.
+ */
+export function failedOnlyAssertions(output: string): boolean {
+  if (/COMPILATION ERROR|BUILD ERROR|\.java:\[?\d+[,\]].*error|error: cannot find symbol/i.test(output)) return false;
+  return /Tests run: \d+, Failures: [1-9]\d*/.test(output);
+}
+
 function hasJavaMain(code: string): boolean {
   return /static\s+void\s+main\s*\(/.test(code);
 }
@@ -353,7 +365,9 @@ export function verify(
       }
       const ok =
         result.status === 0 ||
-        (last && (options.expectsUncaughtException ?? false) && threwAtRuntime(stdout, stderr));
+        (last &&
+          (options.expectsUncaughtException ?? false) &&
+          (step.execution.mode === "test" ? failedOnlyAssertions(output) : threwAtRuntime(stdout, stderr)));
       if (!ok) return { ok: false, command: argv.join(" "), output };
       if (last) return { ok: true, command: argv.join(" "), output };
     }
