@@ -1,0 +1,29 @@
+{
+  "summary": "This defines a Cookie class: a blueprint that stores one cookie's flavor and can describe itself in a sentence. It has no main method, so it is meant to be compiled and then used by other classes.",
+  "lines": [
+    {
+      "code": "    private final String flavor;",
+      "text": "The flavor is private so nothing outside the class can reach in and change it, and final means it is set once when the cookie is created and never again — a baked cookie does not switch flavors."
+    },
+    {
+      "code": "    public Cookie(String flavor) {",
+      "text": "The constructor shares its name with the class and runs when you write new Cookie(\"chocolate chip\"). Because there is no no-argument constructor here, every Cookie must be given a flavor at birth."
+    },
+    {
+      "code": "        this.flavor = flavor;",
+      "text": "The parameter and the field have the same name, so this.flavor says \"the field belonging to this object\" while the bare flavor is the value just passed in. Drop the this and the line quietly assigns the parameter to itself."
+    },
+    {
+      "code": "    public String describe() {",
+      "text": "This is the object's behavior: the cookie knows how to talk about itself rather than making the caller assemble the sentence. It returns the text instead of printing it, so the caller decides what to do with it."
+    },
+    {
+      "code": "    public String getFlavor() {",
+      "text": "A getter hands out a read-only view of the private field. Since String is immutable and there is no matching setter, callers can look at the flavor but never alter it."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

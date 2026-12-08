@@ -1,0 +1,29 @@
+{
+  "summary": "This file defines the Patient class: a small record of a person waiting in the emergency room, holding a name and an urgency rating. The companion EmergencyRoomApp puts six patients into a PriorityQueue ordered by urgency and polls them until the queue is empty, so the sickest patient is always attended first no matter when they arrived.",
+  "lines": [
+    {
+      "code": "    private final String name;",
+      "text": "Both fields are final, so a patient's details are fixed the moment the object is created. That is why the class offers getters but no setters: a triage record should not quietly change while the patient is waiting in line."
+    },
+    {
+      "code": "    private final int urgency; // 1 = most urgent, 5 = least urgent",
+      "text": "The scale runs backwards from intuition, which is exactly why the comment is there. Because smaller means sicker, ordinary ascending order is already triage order and the queue needs no reversing."
+    },
+    {
+      "code": "    public int getUrgency() {",
+      "text": "Patient itself knows nothing about ordering; the app supplies Comparator.comparingInt(Patient::getUrgency) to the PriorityQueue, and that comparator calls this getter on every comparison. Keeping the rule outside the class means the same Patient could be sorted by name elsewhere without being rewritten."
+    },
+    {
+      "code": "    public Patient(String name, int urgency) {",
+      "text": "Two patients may share an urgency, as Farah and DeShawn both do at 2. A PriorityQueue only guarantees that the smallest value comes out next, so ties come out in no promised order and you should not read the printed sequence as first-come-first-served."
+    },
+    {
+      "code": "        return name + \" (urgency: \" + urgency + \")\";",
+      "text": "Overriding toString is what turns \"Attending: \" + next into readable text. Without it the run would print something like Patient@4617c264 for every patient."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "EmergencyRoomApp.java",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

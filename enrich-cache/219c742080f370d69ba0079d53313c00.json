@@ -1,0 +1,33 @@
+{
+  "summary": "Each robot pet now checks its battery before performing, but that check is written once in the base class and reused. The subclasses call the parent's version first, return its warning if there is one, and otherwise describe their own trick.",
+  "lines": [
+    {
+      "code": "        self.battery = battery  # uses the property setter for validation",
+      "text": "Assigning to self.battery inside __init__ runs the setter below, so a value out of range is corrected the moment the object is created rather than later."
+    },
+    {
+      "code": "    @battery.setter",
+      "text": "The setter clamps anything below 0 up to 0 and anything above 100 down to 100, which is why no other code in the file has to worry about impossible battery levels."
+    },
+    {
+      "code": "        return None",
+      "text": "When the battery is healthy the base method deliberately returns nothing, which is the signal to the subclass that it is free to go ahead and perform."
+    },
+    {
+      "code": "        result = super().show_talent()",
+      "text": "super() reaches up to RobotPet and runs its show_talent first, so the shared battery rules are applied without being copied into each animal."
+    },
+    {
+      "code": "        if result:",
+      "text": "A returned message is truthy and None is falsy, so this one test decides whether to pass the warning along or continue to the trick. The same three lines appear in RobotBird and RobotDog for exactly the same reason."
+    },
+    {
+      "code": "bird = RobotBird(\"Tweety\", 0, \"cheerful\")",
+      "text": "The three pets are given 85, 0 and 15 percent on purpose so that the loop prints one successful talent, one empty-battery refusal and one low-battery warning."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}
