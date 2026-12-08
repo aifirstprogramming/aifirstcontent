@@ -1,0 +1,29 @@
+{
+  "summary": "Three robot pet subclasses each define their own version of the same method, show_talent, and a loop calls it on every pet without caring which species it is. This is method overriding: the child's version replaces the parent's.",
+  "lines": [
+    {
+      "code": "    def show_talent(self):\n        return f\"{self.name} performs a generic trick!\"",
+      "text": "The parent defines a default talent so that every robot pet is guaranteed to have one. A subclass that never overrides it still works, it just performs the generic trick."
+    },
+    {
+      "code": "        self.battery = battery  # uses the property setter for validation",
+      "text": "Assigning to self.battery in the constructor runs the setter below rather than storing the value directly, so the clamping rules apply even at creation time."
+    },
+    {
+      "code": "    def show_talent(self):\n        return f\"{self.name} gracefully balances on two legs!\"",
+      "text": "RobotCat reuses the parent's name, exactly matching the parent's method name is what makes this an override rather than a new method; Python finds the child's version first and never reaches RobotPet's. RobotBird and RobotDog override the same method in the same way."
+    },
+    {
+      "code": "pets = [cat, bird, dog]",
+      "text": "A single list can hold objects of three different classes because they all count as robot pets, which is what lets one loop handle them together."
+    },
+    {
+      "code": "    print(pet.show_talent())",
+      "text": "The same call produces three different talents. Python decides which version to run from the object's actual class at the moment of the call, so the loop never needs an if-statement about species."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

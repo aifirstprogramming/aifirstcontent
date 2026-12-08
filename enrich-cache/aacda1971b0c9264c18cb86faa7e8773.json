@@ -1,0 +1,29 @@
+{
+  "summary": "Each robot pet subclass defines its own version of the shared `show_talent` method, and a loop asks every pet in a list to perform, letting Python pick the right version for each object.",
+  "lines": [
+    {
+      "code": "    def show_talent(self):",
+      "text": "The base class gives every robot pet a talent method so that all pets are guaranteed to respond to the same request; each subclass repeats this same method header to replace the inherited behaviour with its own."
+    },
+    {
+      "code": "        return f\"{self.name} performs a generic trick!\"",
+      "text": "This fallback only runs for a plain RobotPet, since each of the three subclasses supplies a replacement."
+    },
+    {
+      "code": "class RobotCat(RobotPet):",
+      "text": "RobotCat still inherits the constructor and the battery property from RobotPet; overriding one method replaces that method alone, not the whole class."
+    },
+    {
+      "code": "pets = [cat, bird, dog]",
+      "text": "A single list can hold three different kinds of robot pet because they all share RobotPet as a parent."
+    },
+    {
+      "code": "    print(pet.show_talent())",
+      "text": "This one call produces three different results: Python looks up `show_talent` on the actual object's class first, which is what polymorphism means in practice."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}
