@@ -976,7 +976,7 @@
           "toolUseId": "java-12-01-tool-025",
           "toolName": "Bash",
           "input": {
-            "command": "mkdir -p /tmp/csv-import-test && cat > /tmp/csv-import-test/sample1.csv << 'EOF'\nDate,Amount,Description,Category\n2026-08-02,-45.67,\"Coffee Shop, Inc.\",Dining\n2026-08-04,3000.00,August paycheck,Salary\n13/40/2026,-10.00,Bad date row,Dining\n2026-08-06,not-a-number,Bad amount row,Dining\nEOF\ncat > /tmp/csv-import-test/sample2.csv << 'EOF'\nTransaction Date,Debit,Credit,Description\n2026-08-05,25.00,,Groceries\n2026-08-07,,500.00,Freelance payment\nEOF\ncat /tmp/csv-import-test/sample1.csv\necho ---\ncat /tmp/csv-import-test/sample2.csv",
+            "command": "mkdir -p target/csv-import-test && cat > target/csv-import-test/sample1.csv << 'EOF'\nDate,Amount,Description,Category\n2026-08-02,-45.67,\"Coffee Shop, Inc.\",Dining\n2026-08-04,3000.00,August paycheck,Salary\n13/40/2026,-10.00,Bad date row,Dining\n2026-08-06,not-a-number,Bad amount row,Dining\nEOF\ncat > target/csv-import-test/sample2.csv << 'EOF'\nTransaction Date,Debit,Credit,Description\n2026-08-05,25.00,,Groceries\n2026-08-07,,500.00,Freelance payment\nEOF\ncat target/csv-import-test/sample1.csv\necho ---\ncat target/csv-import-test/sample2.csv",
             "description": "Create sample CSV files for manual UI testing"
           }
         },
@@ -1002,7 +1002,7 @@
           "toolUseId": "java-12-01-tool-026",
           "toolName": "Bash",
           "input": {
-            "command": "cd \".\" && timeout 20 mvn javafx:run > /tmp/csv-import-test/javafx-run.log 2>&1 &\necho \"started with pid $!\"",
+            "command": "cd \".\" && timeout 20 mvn javafx:run > target/csv-import-test/javafx-run.log 2>&1 &\necho \"started with pid $!\"",
             "description": "Launch the JavaFX app in the background to confirm it starts without errors"
           }
         },
@@ -1028,7 +1028,7 @@
           "toolUseId": "java-12-01-tool-027",
           "toolName": "Bash",
           "input": {
-            "command": "sleep 12 && tail -60 /tmp/csv-import-test/javafx-run.log",
+            "command": "sleep 12 && tail -60 target/csv-import-test/javafx-run.log",
             "description": "Wait for app startup and check log for errors"
           }
         },
@@ -1054,7 +1054,7 @@
           "toolUseId": "java-12-01-tool-028",
           "toolName": "Bash",
           "input": {
-            "command": "wait; tail -20 /tmp/csv-import-test/javafx-run.log",
+            "command": "wait; tail -20 target/csv-import-test/javafx-run.log",
             "description": "Wait for background app process to finish and check final log"
           }
         },
@@ -1077,7 +1077,7 @@
           "sequence": 72,
           "type": "assistant_text",
           "timestamp": "2026-08-25T21:06:58.623Z",
-          "text": "The app launched cleanly with no exceptions (just the usual JVM/native-access warnings, unrelated to our changes) and was killed by the timeout as expected.\n\n## Summary\n\nImplemented CSV transaction import for the Personal Finance App:\n\n- **`pom.xml`** — added Apache Commons CSV 1.11.0\n- **`TransactionDraft.java`** (new) — record carrying a row's parsed fields, minus id\n- **`TransactionCsvImportException.java`** (new) — thrown only for whole-file problems (unreadable, empty, missing required columns)\n- **`TransactionCsvImporter.java`** (new) — resolves header aliases (`Date`/`Transaction Date`, `Amount`/`Debit`+`Credit`, optional `Category`→`Uncategorized`), parses ISO or `M/d/yyyy` dates, infers income/expense from sign or debit/credit, and skips bad rows individually (collecting reasons) rather than aborting the whole import\n- **`TransactionRepository.addAll(...)`** (new method) — bulk-inserts drafts with one file rewrite instead of N\n- **`TransactionEntryView.java`** — new \"Import CSV\" button opens a `FileChooser`, imports, and reports a summary in the existing status label\n- **Tests** — 13 new `TransactionCsvImporterTest` cases (aliasing, debit/credit, quoted commas, mixed date formats, malformed rows, ambiguous sign, missing columns, empty/header-only files) plus an `addAll` test in `TransactionRepositoryTest`\n\nAll 56 tests pass (`mvn test`), and `mvn javafx:run` starts without errors. Since the file-picker dialog is a native OS dialog, I couldn't click through it programmatically — I left two sample files at `/tmp/csv-import-test/sample1.csv` (signed Amount, one bad date, one bad amount, a quoted comma) and `sample2.csv` (Debit/Credit, no Category) for you to try via `mvn javafx:run` → Transactions tab → Import CSV."
+          "text": "The app launched cleanly with no exceptions (just the usual JVM/native-access warnings, unrelated to our changes) and was killed by the timeout as expected.\n\n## Summary\n\nImplemented CSV transaction import for the Personal Finance App:\n\n- **`pom.xml`** — added Apache Commons CSV 1.11.0\n- **`TransactionDraft.java`** (new) — record carrying a row's parsed fields, minus id\n- **`TransactionCsvImportException.java`** (new) — thrown only for whole-file problems (unreadable, empty, missing required columns)\n- **`TransactionCsvImporter.java`** (new) — resolves header aliases (`Date`/`Transaction Date`, `Amount`/`Debit`+`Credit`, optional `Category`→`Uncategorized`), parses ISO or `M/d/yyyy` dates, infers income/expense from sign or debit/credit, and skips bad rows individually (collecting reasons) rather than aborting the whole import\n- **`TransactionRepository.addAll(...)`** (new method) — bulk-inserts drafts with one file rewrite instead of N\n- **`TransactionEntryView.java`** — new \"Import CSV\" button opens a `FileChooser`, imports, and reports a summary in the existing status label\n- **Tests** — 13 new `TransactionCsvImporterTest` cases (aliasing, debit/credit, quoted commas, mixed date formats, malformed rows, ambiguous sign, missing columns, empty/header-only files) plus an `addAll` test in `TransactionRepositoryTest`\n\nAll 56 tests pass (`mvn test`), and `mvn javafx:run` starts without errors. Since the file-picker dialog is a native OS dialog, I couldn't click through it programmatically — I left two sample files at `target/csv-import-test/sample1.csv` (signed Amount, one bad date, one bad amount, a quoted comma) and `sample2.csv` (Debit/Credit, no Category) for you to try via `mvn javafx:run` → Transactions tab → Import CSV."
         }
       ],
       "aiOutputs": [],

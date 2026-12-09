@@ -636,7 +636,7 @@
           "toolUseId": "java-12-05-tool-014",
           "toolName": "Bash",
           "input": {
-            "command": "cd \".\" && (timeout 15 mvn -q javafx:run > /tmp/finance_app_run6.log 2>&1 &) ; sleep 12; echo \"----LOG----\"; cat /tmp/finance_app_run6.log",
+            "command": "cd \".\" && (timeout 15 mvn -q javafx:run > target/finance_app_run6.log 2>&1 &) ; sleep 12; echo \"----LOG----\"; cat target/finance_app_run6.log",
             "description": "Launch app briefly to confirm no runtime errors with new trend section",
             "timeout": 20000
           }
