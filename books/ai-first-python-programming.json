@@ -350,7 +350,7 @@
                 "lines": [
                   {
                     "code": "dog = int(input(\"Enter number of balls dog retrieved: \"))",
-                    "text": "input() always hands back text, so int() wraps it to turn \"3\" into the number 3; without that conversion the next two lines would glue the answers together as strings instead of adding them. The cat and lost lines do exactly the same thing for the other two counts."
+                    "text": "input() always hands back text, so int() wraps it to turn \"3\" into the number 3; without that conversion, the total line would glue the answers together as strings (8, 2 and 3 would print as 823) instead of adding them. The cat and lost lines do exactly the same thing for the other two counts."
                   },
                   {
                     "code": "total = dog + cat + lost",
@@ -379,7 +379,7 @@
                   }
                 ],
                 "commentary": [
-                  "This five-line program asks how many balls the dog and the cat brought back and how many were never retrieved, typecasts each answer to an integer, and adds them up to find how many balls were thrown."
+                  "This program asks for three counts of balls (the ones the dog brought back, the ones the cat brought back, and the ones that rolled down the stairs, never to be seen again) and adds them up to report how many balls were thrown in total."
                 ]
               }
             },
@@ -939,7 +939,7 @@
                 "lines": [
                   {
                     "code": "hot = input(\"Hot outside? (y/n): \").strip().lower()",
-                    "text": "input always hands back text, so .strip() removes any stray spaces or the newline and .lower() turns \"Y\" into \"y\", so the answer only has to be compared against one form."
+                    "text": "input always hands back text, so .strip() removes any stray spaces around the answer and .lower() turns \"Y\" into \"y\", so the answer only has to be compared against one form."
                   },
                   {
                     "code": "if hot == \"y\":",
@@ -998,7 +998,7 @@
                   },
                   {
                     "code": "    print(\"Hello\")",
-                    "text": "The indentation is what marks this line as the body of the loop; Python runs it once per pass, and anything not indented here would run only once, after the loop finishes."
+                    "text": "The indentation is what marks this line as the body of the loop; Python runs it once per pass, and if you removed the indentation, Python would stop with an IndentationError, because a for loop needs at least one indented line as its body."
                   }
                 ],
                 "run": "python3 hello_three_times.py"
@@ -1424,7 +1424,7 @@
                   },
                   {
                     "code": "    if s.strip().lower() == \"stop\":",
-                    "text": "Calling strip removes stray spaces and the newline, and lower folds capitals down, so STOP and ' Stop ' are all accepted. Comparing raw input would reject anything but a perfectly typed lowercase word."
+                    "text": "Calling strip removes stray spaces around the word, and lower folds capitals down, so STOP and ' Stop ' are all accepted. Comparing raw input would reject anything but a perfectly typed lowercase word."
                   },
                   {
                     "code": "        break",
@@ -2003,7 +2003,7 @@
                   },
                   {
                     "code": "}",
-                    "text": "The closing brace finishes the dictionary and the assignment, so shop now refers to all three pairs at once. Note that nothing is printed yet -- this exercise only builds the inventory, and looking a price up by name comes next."
+                    "text": "The closing brace finishes the dictionary and the assignment, so shop now refers to all three pairs at once. Note that nothing is printed yet: this exercise only builds the inventory, and looking a price up by name comes next."
                   }
                 ],
                 "run": "python3 creating_dictionaries.py"
@@ -2782,16 +2782,16 @@
                     "text": "Shuffling happens in place: the list itself is rearranged and nothing is returned, so writing `deck = random.shuffle(deck)` would leave you holding `None`."
                   },
                   {
-                    "code": "for card in deck:",
-                    "text": "This loop drives the generator to exhaustion. A generator can be consumed only once, so looping over `deck` a second time would print nothing — you would need to call `card_generator()` again for a fresh shuffled deck."
-                  },
-                  {
                     "code": "        yield card",
                     "text": "The presence of `yield` is what turns this into a generator rather than an ordinary function. Each card is handed back one at a time, and the function pauses right here until the caller asks for the next one."
                   },
                   {
                     "code": "deck = card_generator()",
                     "text": "Calling the function does not run its body yet; it creates a generator object that is ready to start. The cards are only created and shuffled once you begin looping over it."
+                  },
+                  {
+                    "code": "for card in deck:",
+                    "text": "This loop drives the generator to exhaustion. A generator can be consumed only once, so looping over `deck` a second time would print nothing — you would need to call `card_generator()` again for a fresh shuffled deck."
                   }
                 ],
                 "run": "python3 generating_a_deck_of_cards.py"
@@ -3372,7 +3372,7 @@
             },
             {
               "id": "py-6-08",
-              "title": "Walk and charge methods",
+              "title": "Walk and Charge Methods",
               "kind": "snippet",
               "prompt": "Write walk and charge methods. Walk should take take a duration and consume 2 times the energy.",
               "response": [

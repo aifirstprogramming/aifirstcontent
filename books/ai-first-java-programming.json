@@ -689,7 +689,7 @@
                   },
                   {
                     "code": "        int pizzasNeeded = (totalSlicesNeeded + slicesPerPizza - 1) / slicesPerPizza;",
-                    "text": "Dividing two ints in Java throws away any remainder, so 20 slices divided by 8 would give 2 pizzas and leave four people hungry. Adding one less than a full pizza before dividing rounds the answer up, which is how a real order works."
+                    "text": "Dividing two ints in Java throws away any remainder, so 20 slices divided by 8 would give 2 pizzas and leave two people hungry. Adding one less than a full pizza before dividing rounds the answer up, which is how a real order works."
                   },
                   {
                     "code": "        System.out.println(\"People: \" + peopleInParty);",
@@ -787,7 +787,7 @@
                 "lines": [
                   {
                     "code": "        java.util.Scanner scanner = new java.util.Scanner(System.in);",
-                    "text": "A Scanner is the tool Java uses to read input, and passing System.in tells it to read from the console where the user is typing. The full package name java.util.Scanner is spelled out because the class lives in Java's utility package; the next exercise (Code Block 2-17) rewrites this file to use the shorter form with an import."
+                    "text": "A Scanner is the tool Java uses to read input, and passing System.in tells it to read from the console where the user is typing. The full package name java.util.Scanner is spelled out because the class lives in Java's utility package; the next exercise (Code Block 2-16) rewrites this file to use the shorter form with an import."
                   },
                   {
                     "code": "        System.out.print(\"Enter your name: \");",
@@ -1371,7 +1371,8 @@
                     "        for (int lap = 3; lap >= 1; lap--) {",
                     "            System.out.println(\"Lap \" + lap);",
                     "        }",
-                    "        System.out.println(\"All laps complete.\");    }",
+                    "        System.out.println(\"All laps complete.\");",
+                    "    }",
                     "}"
                   ],
                   "explanation": {
@@ -1386,7 +1387,7 @@
                         "text": "The body runs once per iteration with the current value of lap, so the same single line produces three different messages."
                       },
                       {
-                        "code": "        System.out.println(\"All laps complete.\");    }",
+                        "code": "        System.out.println(\"All laps complete.\");",
                         "text": "This sits outside the loop's braces, so it runs once after the condition finally fails rather than on every lap."
                       }
                     ],
@@ -3213,7 +3214,7 @@
                 "files": [
                   {
                     "path": "Cookie.java",
-                    "content": "public class Cookie {\n    private final String flavor;\n\n    public Cookie(String flavor) {\n        this.flavor = flavor;\n    }\n\n    public String getFlavor() {\n        return flavor;\n    }\n\n    public String describe() {\n        return \"This is a \" + flavor + \" cookie.\";\n    }\n}\n"
+                    "content": "public class Cookie {\n    private final String flavor;\n\n    public Cookie(String flavor) {\n        this.flavor = flavor;\n    }\n\n    public String describe() {\n        return \"This is a \" + flavor + \" cookie.\";\n    }\n\n    public String getFlavor() {\n        return flavor;\n    }\n}\n"
                   }
                 ]
               },
@@ -3266,7 +3267,7 @@
                   },
                   {
                     "code": "        DecoratedCookie decorated = new DecoratedCookie(\"Birthday\");",
-                    "text": "A DecoratedCookie is created exactly the same way, because a subclass is still a full-fledged class you can instantiate; \"Birthday\" here is the decoration theme rather than a flavor."
+                    "text": "A DecoratedCookie is created exactly the same way, because a subclass is still a full-fledged class you can instantiate; \"Birthday\" is passed up to Cookie as the flavor, so the inherited methods describe a Birthday cookie."
                   },
                   {
                     "code": "        System.out.println(regular.describe());",
@@ -3283,7 +3284,7 @@
                 "files": [
                   {
                     "path": "Cookie.java",
-                    "content": "public class Cookie {\n    private final String flavor;\n\n    public Cookie(String flavor) {\n        this.flavor = flavor;\n    }\n\n    public String getFlavor() {\n        return flavor;\n    }\n\n    public String describe() {\n        return \"This is a \" + flavor + \" cookie.\";\n    }\n}\n"
+                    "content": "public class Cookie {\n    private final String flavor;\n\n    public Cookie(String flavor) {\n        this.flavor = flavor;\n    }\n\n    public String describe() {\n        return \"This is a \" + flavor + \" cookie.\";\n    }\n\n    public String getFlavor() {\n        return flavor;\n    }\n}\n"
                   },
                   {
                     "path": "DecoratedCookie.java",
@@ -3379,7 +3380,7 @@
                 "files": [
                   {
                     "path": "Cookie.java",
-                    "content": "public class Cookie {\n    private final String flavor;\n\n    public Cookie(String flavor) {\n        this.flavor = flavor;\n    }\n\n    public String getFlavor() {\n        return flavor;\n    }\n\n    public String describe() {\n        return \"This is a \" + flavor + \" cookie.\";\n    }\n}\n"
+                    "content": "public class Cookie {\n    private final String flavor;\n\n    public Cookie(String flavor) {\n        this.flavor = flavor;\n    }\n\n    public String describe() {\n        return \"This is a \" + flavor + \" cookie.\";\n    }\n\n    public String getFlavor() {\n        return flavor;\n    }\n}\n"
                   }
                 ]
               },
@@ -3462,7 +3463,7 @@
                 "files": [
                   {
                     "path": "Cookie.java",
-                    "content": "public class Cookie {\n    private final String flavor;\n\n    public Cookie(String flavor) {\n        this.flavor = flavor;\n    }\n\n    public String getFlavor() {\n        return flavor;\n    }\n\n    public String describe() {\n        return \"This is a \" + flavor + \" cookie.\";\n    }\n}\n"
+                    "content": "public class Cookie {\n    private final String flavor;\n\n    public Cookie(String flavor) {\n        this.flavor = flavor;\n    }\n\n    public String describe() {\n        return \"This is a \" + flavor + \" cookie.\";\n    }\n\n    public String getFlavor() {\n        return flavor;\n    }\n}\n"
                   },
                   {
                     "path": "DecoratedCookie.java",
@@ -5011,7 +5012,7 @@
                 "    </dependencies>"
               ],
               "explanation": {
-                "summary": "This is a fragment of a Maven build file (pom.xml) that adds the Mockito library to the project so tests can create fake stand-ins for real objects, such as a TemperatureSensor that does not exist yet.",
+                "summary": "This is a fragment of a Maven build file (pom.xml) that adds the Mockito library to the project so tests can create fake stand-ins for real objects, such as a TemperatureSensor whose real reading a test cannot control.",
                 "lines": [
                   {
                     "code": "    <dependencies>",
@@ -5074,7 +5075,7 @@
                   }
                 ],
                 "commentary": [
-                  "This is a fragment of a Maven build file (pom.xml) that adds the Mockito library to the project so tests can create fake stand-ins for real objects, such as a TemperatureSensor that does not exist yet."
+                  "This is a fragment of a Maven build file (pom.xml) that adds the Mockito library to the project so tests can create fake stand-ins for real objects, such as a TemperatureSensor whose real reading a test cannot control."
                 ]
               },
               "dependencies": [
@@ -6960,7 +6961,7 @@
                 "lines": [
                   {
                     "code": "        // Sort by title, energy level, artist",
-                    "text": "This placeholder marks where the earlier sorting examples sat; the map comparison output appears after them when you run the full program."
+                    "text": "This placeholder marks where the earlier sorting examples sat in the full app; this listing keeps only the comment, so the run prints the playlist and then goes straight to the map comparison."
                   },
                   {
                     "code": "        Map<String, Song> songMap = new HashMap<>();",
@@ -8558,7 +8559,7 @@
                   },
                   {
                     "code": "    private final String condition; // e.g., Sunny, Rainy, Cloudy",
-                    "text": "The condition is a plain String, so the filter that finds rainy days will compare text. Be consistent about spelling and capitalization when you create entries, because \"Rainy\" and \"rainy\" are different values to a String comparison."
+                    "text": "The condition is a plain String, so the filter that finds rainy days compares text. It uses equalsIgnoreCase, so \"Rainy\" and \"rainy\" both match; the spelling still has to be right."
                   },
                   {
                     "code": "    public WeatherEntry(String date, double celsius, String condition) {",
@@ -8566,7 +8567,7 @@
                   },
                   {
                     "code": "    public double getCelsius() {",
-                    "text": "The stream pipelines reach the data through getters like this one, which is what lets a lambda such as w -> w.getCelsius() feed a mapToDouble for the weekly average."
+                    "text": "The stream pipelines reach the data through getters like this one, which is what lets a method reference such as WeatherEntry::getCelsius feed a mapToDouble for the weekly average."
                   },
                   {
                     "code": "    public String toString() {",
@@ -8702,7 +8703,7 @@
                   },
                   {
                     "code": "                // .sorted(Comparator.comparing(MarketProduct::getName))",
-                    "text": "The AI left this sort commented out, so the menu stays in the order the products were added; uncomment it and the three items shown would change, since you would be limiting a different sequence."
+                    "text": "The AI left this sort commented out, so the menu stays in the order the products were added; uncomment it and the same three Baker's Lane items print in alphabetical order instead, because the vendor has only three products to limit."
                   },
                   {
                     "code": "                .limit(3)",
@@ -19517,7 +19518,7 @@
                   },
                   {
                     "code": "        //constructor and getter methods",
-                    "text": "The printed listing elides routine construction and accessors, while the replay scaffold retains the complete class."
+                    "text": "The printed listing elides routine construction and accessors, while the full class code, with its constructor and getters, is available through the book tool."
                   }
                 ],
                 "run": "Use the guided replay to materialize and test the PocketCFO project."

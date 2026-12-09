@@ -517,7 +517,7 @@
               },
               {
                 "code": "        //constructor and getter methods",
-                "text": "The printed listing elides routine construction and accessors, while the replay scaffold retains the complete class."
+                "text": "The printed listing elides routine construction and accessors, while the full class code, with its constructor and getters, is available through the book tool."
               }
             ],
             "run": "Use the guided replay to materialize and test the PocketCFO project."
