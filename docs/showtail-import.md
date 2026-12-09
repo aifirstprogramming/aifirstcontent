@@ -99,6 +99,16 @@ snapshot, and captured source mutations that immediately follow; the recovery is
 recorded in the provenance audit. Printed excerpts may similarly declare exact
 elision lines, which are the only response lines omitted during source matching.
 
+Three more manifest fields keep the author's environment out of a replay, and
+each fails the run if it no longer matches anything. `commandEdits` are literal
+edits to captured Bash commands, used to move logs and scratch files from `/tmp`
+into the project's `target/` folder so a reader's replay does not leave files
+outside the project. `dropCommands` leaves out read-only probes of the author's
+workspace layout. A checkpoint's `keepPaths` names files where the checkpoint
+holds an uncaptured manual edit the reader should not receive (PocketCFO's
+sample CSV); the replay keeps the earlier exercise's file, and the audit lists
+the path under `keptPaths`.
+
 When a supported integration's native transcript is unavailable but v1 retained
 timestamped assistant text and code-change paths, a manifest may explicitly use
 `capture.mode: "legacy-diff"`. The retrofit then verifies that those reported

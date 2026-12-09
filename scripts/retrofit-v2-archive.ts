@@ -69,6 +69,12 @@ interface CheckpointInput {
   archivePrefix: string;
   canonicalTreeSha256: string;
   correctionPaths?: string[];
+  /**
+   * Paths where the checkpoint holds an uncaptured manual edit by the author
+   * that the reader should not receive: the replay keeps the earlier
+   * exercise's file instead. Each must actually differ from the checkpoint.
+   */
+  keepPaths?: string[];
 }
 
 interface ArchiveCorrectionInput {
@@ -102,6 +108,17 @@ interface ExerciseInput {
    * names the author's environment rather than the reader's workspace.
    */
   textEdits?: TextEditInput[];
+  /**
+   * Literal edits to captured Bash commands, for side effects outside the
+   * project (logs and scratch files under /tmp) that a reader's replay would
+   * otherwise repeat on their machine.
+   */
+  commandEdits?: TextEditInput[];
+  /**
+   * Read-only Bash probes to leave out because they explore the author's
+   * workspace layout rather than the reader's; matched by literal substring.
+   */
+  dropCommands?: string[];
 }
 
 interface TextEditInput {
@@ -564,8 +581,19 @@ function sanitizeEvents(
   events: ShowtailV2Event[],
   corrections: Array<{ path: string; content: string; message: string }>,
   textEdits: TextEditInput[] = [],
+  commandEdits: TextEditInput[] = [],
+  dropCommands: string[] = [],
 ): ShowtailV2Event[] {
   const successful = successfulEvents(events);
+  const usedCommandEdits = new Set<TextEditInput>();
+  const usedDrops = new Set<string>();
+  const bashCommand = (event: ShowtailV2Event): string | undefined => {
+    if (event.toolName?.toLowerCase() !== "bash") return undefined;
+    const input = event.input;
+    if (!input || typeof input !== "object" || Array.isArray(input)) return undefined;
+    const command = (input as Record<string, unknown>).command;
+    return typeof command === "string" ? command : undefined;
+  };
   const keptToolIds = new Set<string>();
   const provisional: ShowtailV2Event[] = [
     { sequence: 0, type: "user_text", text: prompt },
@@ -576,8 +604,24 @@ function sanitizeEvents(
       continue;
     }
     if (event.type === "tool_use") {
-      const cleaned = sanitizeToolUse(event);
+      let cleaned = sanitizeToolUse(event);
       if (!cleaned) continue;
+      const command = bashCommand(cleaned);
+      if (command !== undefined) {
+        const drop = dropCommands.find((probe) => command.includes(probe));
+        if (drop !== undefined) {
+          usedDrops.add(drop);
+          continue;
+        }
+        let edited = command;
+        for (const commandEdit of commandEdits)
+          if (edited.includes(commandEdit.find)) {
+            edited = edited.split(commandEdit.find).join(commandEdit.replace);
+            usedCommandEdits.add(commandEdit);
+          }
+        if (edited !== command)
+          cleaned = { ...cleaned, input: { ...(cleaned.input as Record<string, unknown>), command: edited } };
+      }
       if (cleaned.toolUseId) {
         keptToolIds.add(cleaned.toolUseId);
       }
@@ -669,6 +713,11 @@ function sanitizeEvents(
   }
   for (const textEdit of textEdits)
     if (!used.has(textEdit)) throw new Error(`${exerciseId} text edit no longer applies: ${textEdit.find.slice(0, 60)}`);
+  for (const commandEdit of commandEdits)
+    if (!usedCommandEdits.has(commandEdit))
+      throw new Error(`${exerciseId} command edit no longer applies: ${commandEdit.find.slice(0, 60)}`);
+  for (const drop of dropCommands)
+    if (!usedDrops.has(drop)) throw new Error(`${exerciseId} dropped command no longer matches: ${drop.slice(0, 60)}`);
 
   const toolIds = new Map<string, string>();
   let nextTool = 0;
@@ -816,7 +865,11 @@ for (const chapterInput of config.chapters) {
       const checkpointHash = canonicalTreeSha256(checkpoint);
       if (checkpointHash !== exercise.checkpoint.canonicalTreeSha256)
         throw new Error(`${exercise.id} checkpoint hash changed: ${checkpointHash}`);
-      const changed = differences(state, checkpoint);
+      const kept = new Set(exercise.checkpoint.keepPaths ?? []);
+      const allChanged = differences(state, checkpoint);
+      for (const path of kept)
+        if (!allChanged.includes(path)) throw new Error(`${exercise.id} kept path no longer differs from the checkpoint: ${path}`);
+      const changed = allChanged.filter((path) => !kept.has(path));
       const allowed = [...(exercise.checkpoint.correctionPaths ?? [])].sort();
       if (changed.join("\0") !== allowed.join("\0"))
         throw new Error(`${exercise.id} checkpoint differs at unexpected paths: ${changed.join(", ") || "none"}`);
@@ -832,11 +885,12 @@ for (const chapterInput of config.chapters) {
         });
         state.set(path, content);
       }
-      if (differences(state, checkpoint).length > 0)
+      if (differences(state, checkpoint).some((path) => !kept.has(path)))
         throw new Error(`${exercise.id} did not reconstruct the authoritative checkpoint`);
       checkpointAudit = {
         label: exercise.checkpoint.label,
         canonicalTreeSha256: checkpointHash,
+        ...(kept.size > 0 ? { keptPaths: [...kept].sort() } : {}),
       };
     }
 
@@ -875,6 +929,8 @@ for (const chapterInput of config.chapters) {
       withoutRedundantEdits(rawEvents, initialFiles, config.normalizations ?? []),
       syntheticCorrections,
       exercise.textEdits,
+      exercise.commandEdits,
+      exercise.dropCommands,
     );
     const scopedReport = {
       schemaVersion: 2,
