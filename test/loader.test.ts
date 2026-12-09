@@ -85,8 +85,8 @@ describe("loading the real books", () => {
   it("loads every published example and step", () => {
     // Published only: drafts awaiting an explanation and a proving run, and
     // retired examples the books no longer contain, are filtered out.
-    expect(content.examples).toHaveLength(174);
-    expect(content.steps).toHaveLength(183);
+    expect(content.examples).toHaveLength(175);
+    expect(content.steps).toHaveLength(184);
   });
 
   it("hides drafts and retired examples unless asked", () => {
@@ -151,7 +151,8 @@ describe("loading the real books", () => {
       { kind: "python-package", package: "Pillow", module: "PIL" },
     ];
     const mavenIds = [
-      ...Array.from({ length: 15 }, (_, index) => `java-6-${String(index + 1).padStart(2, "0")}`),
+      // Book order: the traffic light class (java-6-16, no printed prompt) comes before its bad tests.
+      ...["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "16", "11", "12", "13", "14", "15"].map((n) => `java-6-${n}`),
       // The chapter 7 library project (book order: Book, java-7-13, comes after java-7-02).
       ...["01", "02", "13", "03", "04", "05", "07", "08", "10", "11"].map((n) => `java-7-${n}`),
       "java-11-01",
