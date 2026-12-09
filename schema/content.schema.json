@@ -165,6 +165,9 @@
           "$ref": "#/definitions/exerciseId",
           "description": "Id of an earlier exercise whose file this one rewrites in place (the book asks the reader to change that code). Both share one file, so neither gets its own directory for the shared name."
         },
+        "bookCode": {
+          "$ref": "#/definitions/bookCode"
+        },
         "bookPrompt": {
           "const": false,
           "description": "The book prints no prompt for this exercise; its prompt was written for the tool. The manuscript scraper keeps it instead of proposing to retire it as absent."
@@ -250,9 +253,22 @@
           "type": "boolean",
           "description": "The exercise ends by throwing an uncaught exception on purpose, to demonstrate an error, so exiting non-zero is the correct outcome. Stored because CI must reach the same verdict as the authoring run without a model."
         },
+        "bookCode": {
+          "$ref": "#/definitions/bookCode"
+        },
         "replay": {
           "$ref": "#/definitions/replay"
         }
+      }
+    },
+    "bookCode": {
+      "type": "object",
+      "required": ["sha256", "reason"],
+      "additionalProperties": false,
+      "description": "The book prints different code for this exercise and ours differs on purpose. The manuscript scraper keeps ours while the book's listing still hashes to sha256 (SHA-256 of the listing after the scraper's codeKey normalization); a changed listing is reported as drift again.",
+      "properties": {
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "reason": { "type": "string", "minLength": 1 }
       }
     },
     "stdin": {

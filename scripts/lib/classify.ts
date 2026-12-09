@@ -6,6 +6,7 @@
  * the `plan` is ever applied; every other class is reported for a human.
  */
 
+import { createHash } from "node:crypto";
 import type { Classification } from "./apply";
 import { codeKey, promptKey } from "./docx";
 import { looksLikeInstruction, looksLikeOutput, type MinedExample } from "./mine";
@@ -20,6 +21,13 @@ export interface ShippedStep {
   status?: string;
   /** False when the book prints no prompt for it; see RawExample.bookPrompt. */
   bookPrompt?: false;
+  /** A deliberate difference from the book's code; see BookCode. */
+  bookCode?: { sha256: string; reason: string };
+}
+
+/** The hash a BookCode records: of the book's listing after codeKey normalization. */
+export function bookCodeSha256(code: string): string {
+  return createHash("sha256").update(codeKey(code)).digest("hex");
 }
 
 // --- similarity ------------------------------------------------------------
@@ -248,9 +256,14 @@ export function classify({ mined, shipped, fullText, chaptersInBook, detailNew =
           lines.push(`  excerpt  ${st.id.padEnd(12)} ${partial}; not applied`);
           continue;
         }
+        if (st.bookCode && st.bookCode.sha256 === bookCodeSha256(m.response)) {
+          lines.push(`  kept     ${st.id.padEnd(12)} differs from the book on purpose (bookCode): ${st.bookCode.reason}`);
+          continue;
+        }
         counts.drift++;
         plan.drift.push({ id: st.id, response: m.response });
         lines.push(`  drift    ${st.id.padEnd(12)} ${describeDiff(st.response, m.response)}`);
+        if (st.bookCode) lines.push(`             the book's listing changed since bookCode was recorded; review before --write`);
       }
       continue;
     }

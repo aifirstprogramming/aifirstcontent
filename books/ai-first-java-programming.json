@@ -1393,6 +1393,10 @@
                     ],
                     "run": "java LapsForLoop.java"
                   },
+                  "bookCode": {
+                    "sha256": "bb3a77fdd8e9a23fc437eee9791b02f743f39e4bb09f1ee4c10f9d61fc5fe1bb",
+                    "reason": "main's closing brace stays on its own line; Code Block 3-23 pulls it onto the println line (author decision, book run 6)"
+                  },
                   "replay": {
                     "prompt": "Update the for loop to decrement the lap instead.",
                     "operations": [

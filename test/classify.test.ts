@@ -3,7 +3,7 @@
  * would be allowed to apply.
  */
 import { describe, expect, it } from "bun:test";
-import { classify, excerptOf, type ShippedStep } from "../scripts/lib/classify";
+import { bookCodeSha256, classify, excerptOf, type ShippedStep } from "../scripts/lib/classify";
 import { promptKey } from "../scripts/lib/docx";
 import type { MinedExample } from "../scripts/lib/mine";
 
@@ -55,6 +55,26 @@ describe("exercises whose prompt the book never prints", () => {
   it("are still retired when absent without the marker", () => {
     const r = run([], [step("py-7-14", "Write unit tests for the new speak messages", PROGRAM)], []);
     expect(r.plan.retire).toEqual(["py-7-14"]);
+  });
+});
+
+describe("deliberate differences from the book's code (bookCode)", () => {
+  const BOOK = PROGRAM.replace("total = apples + pears", "total = apples + pears    # sum");
+  const prompt = "Write a program that adds apples and pears.";
+
+  it("keep ours while the book's listing is the one recorded", () => {
+    const kept: ShippedStep = { ...step("py-1-03", prompt, PROGRAM), bookCode: { sha256: bookCodeSha256(BOOK), reason: "comment dropped" } };
+    const r = run([mined(prompt, BOOK)], [kept]);
+    expect(r.counts.drift).toBe(0);
+    expect(r.plan.drift).toEqual([]);
+    expect(r.lines.join("\n")).toContain("kept     py-1-03");
+  });
+
+  it("report drift again once the book's listing changes", () => {
+    const stale: ShippedStep = { ...step("py-1-03", prompt, PROGRAM), bookCode: { sha256: bookCodeSha256(BOOK), reason: "comment dropped" } };
+    const r = run([mined(prompt, `${BOOK}\nprint('done')`)], [stale]);
+    expect(r.plan.drift.map((d) => d.id)).toEqual(["py-1-03"]);
+    expect(r.lines.join("\n")).toContain("changed since bookCode was recorded");
   });
 });
 

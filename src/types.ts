@@ -162,7 +162,19 @@ export interface RawPromptStep {
   execution?: Execution;
   /** See Step.expectsException. */
   expectsException?: boolean;
+  /** See RawExample.bookCode. */
+  bookCode?: BookCode;
   replay?: Replay;
+}
+
+/**
+ * A deliberate difference from the code the book prints. The manuscript scraper
+ * keeps ours as long as the book's listing still hashes to `sha256` (of its
+ * codeKey-normalized text); if the book changes, the drift is reported again.
+ */
+export interface BookCode {
+  sha256: string;
+  reason: string;
 }
 
 /**
@@ -296,6 +308,8 @@ export interface RawExample {
    * instead of proposing to retire it as absent from the book.
    */
   bookPrompt?: false;
+  /** See BookCode. */
+  bookCode?: BookCode;
   replay?: Replay;
 }
 
