@@ -7182,6 +7182,16 @@
                 ],
                 "run": "mvn -q -DskipTests compile && java -cp target/classes PlaylistApp"
               },
+              "scaffold": {
+                "projectRoot": "java-8",
+                "responsePath": "src/main/java/PlaylistApp.java",
+                "files": [
+                  {
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>music-playlist</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  }
+                ]
+              },
               "replay": {
                 "prompt": "Could you write an example to compare my playlist and a friend's playlist sets and find the intersection, union, and difference?",
                 "operations": [
@@ -7199,16 +7209,6 @@
                 ],
                 "commentary": [
                   "This program builds two sets of song titles — yours and a friend's — and uses Java's Set operations to find which songs you both have, the combined list of all songs, and the ones only you have."
-                ]
-              },
-              "scaffold": {
-                "projectRoot": "java-8",
-                "responsePath": "src/main/java/PlaylistApp.java",
-                "files": [
-                  {
-                    "path": "pom.xml",
-                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>music-playlist</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
-                  }
                 ]
               },
               "dependencies": [
@@ -7892,6 +7892,16 @@
                 ],
                 "run": "mvn -q -DskipTests compile && java -cp target/classes PlaylistApp"
               },
+              "scaffold": {
+                "projectRoot": "java-8",
+                "responsePath": "src/main/java/PlaylistApp.java",
+                "files": [
+                  {
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>music-playlist</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  }
+                ]
+              },
               "replay": {
                 "prompt": "In the playlist app, please add code for the playlist as a PriorityQueue with only string titles. Process it with poll and display each one.",
                 "operations": [
@@ -7909,16 +7919,6 @@
                 ],
                 "commentary": [
                   "This version of the playlist app stores song titles in a PriorityQueue, which keeps whichever title ranks best by its ordering rule at the front. Iterating over the queue prints the titles in no particular order, but polling them out one at a time plays them alphabetically."
-                ]
-              },
-              "scaffold": {
-                "projectRoot": "java-8",
-                "responsePath": "src/main/java/PlaylistApp.java",
-                "files": [
-                  {
-                    "path": "pom.xml",
-                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>music-playlist</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
-                  }
                 ]
               },
               "dependencies": [
@@ -8088,7 +8088,7 @@
               "id": "java-8-13",
               "title": "Hospital emergency room triage with a PriorityQueue",
               "kind": "class",
-              "prompt": "Please create a new file for a hospital emergency room app and a Patient class with a name (String) and urgency (int, 1 = most urgent, 5 = least urgent). In an EmergencyRoomApp, use a PriorityQueue ordered by urgency and add at least five patients. Process it with poll and display each one.",
+              "prompt": "Create a Patient class with a name (String) and urgency level (int, 1 = most urgent, 5 = least urgent). Create a Java program for an emergency room that adds at least five patients to a PriorityQueue ordered by urgency. Poll and print each.",
               "response": [
                 "public class Patient {",
                 "    private final String name;",
@@ -8148,7 +8148,7 @@
                 ]
               },
               "replay": {
-                "prompt": "Please create a new file for a hospital emergency room app and a Patient class with a name (String) and urgency (int, 1 = most urgent, 5 = least urgent). In an EmergencyRoomApp, use a PriorityQueue ordered by urgency and add at least five patients. Process it with poll and display each one.",
+                "prompt": "Create a Patient class with a name (String) and urgency level (int, 1 = most urgent, 5 = least urgent). Create a Java program for an emergency room that adds at least five patients to a PriorityQueue ordered by urgency. Poll and print each.",
                 "operations": [
                   {
                     "type": "command",
@@ -9084,9 +9084,9 @@
                 "    public static List<String> getVendorMenu(List<MarketProduct> products, String vendor) {",
                 "        return products.stream()",
                 "                .filter(p -> p.getVendor() != null && vendor != null && p.getVendor().equalsIgnoreCase(vendor))",
-                "                // .sorted(Comparator.comparing(MarketProduct::getName))",
+                "                .sorted(Comparator.comparing(MarketProduct::getName))",
                 "                .map(p -> p.getName() + \" - $\" + String.format(\"%.2f\", p.getPrice()))",
-                "                .limit(3)",
+                "                .limit(2)",
                 "                .collect(Collectors.toList());",
                 "    }",
                 "",
@@ -9096,31 +9096,31 @@
                 "}"
               ],
               "explanation": {
-                "summary": "This is the farmers' market app with two stream pipelines upgraded: the vendor list is now deduplicated and sorted alphabetically, and a vendor's menu is capped at three entries. Running it with the book's product data prints the organic summer items, the seven unique vendors in order, the first three Baker's Lane items with prices, and those prices with 10% off.",
+                "summary": "This version of the farmers' market app adds stream steps that shape results: the vendor list is deduplicated and sorted alphabetically, and one vendor's menu is cut down to a short list of entries.",
                 "lines": [
                   {
-                    "code": "    public static List<String> getVendorSet(List<MarketProduct> products) {",
-                    "text": "The method keeps its old name but now returns a List rather than a Set, because a plain Set has no guaranteed order and the request was for alphabetical results."
+                    "code": "        List<Double> discountedPrices = getDiscountedPricesForVendor(products, vendor, 0.10);",
+                    "text": "The discount stream is a separate pipeline, so it still sees all three Baker's Lane products; the limit applied to the menu does not change the underlying list."
                   },
                   {
-                    "code": "                .filter(v -> v != null && !v.isBlank())",
-                    "text": "Because map has already turned products into vendor names, this filter guards the strings themselves, dropping missing or empty vendor entries before they reach the printed list."
+                    "code": "                .sorted(Comparator.comparingDouble(MarketProduct::getPrice))",
+                    "text": "This sorting step was already part of the original organic-summer stream, which is why its output is unchanged; it orders the matching products from cheapest to most expensive without touching the original list."
                   },
                   {
                     "code": "                .distinct()",
-                    "text": "This does the job a Set used to do, removing repeated vendor names by comparing them with equals, so Sunny Fields Farm appears once even though three products come from it."
+                    "text": "Several products share a vendor, so the mapped vendor names repeat. The distinct step keeps only the first occurrence of each name, which is how a plain list ends up holding unique values like a set would."
                   },
                   {
                     "code": "                .sorted()",
-                    "text": "With no comparator supplied, sorted uses the natural ordering of the elements, which for String is alphabetical — exactly what the prompt asked for."
+                    "text": "With no comparator supplied, sorted falls back to the natural order of the elements, which for strings is alphabetical. That is why the vendors print in A-to-Z order."
                   },
                   {
-                    "code": "                // .sorted(Comparator.comparing(MarketProduct::getName))",
-                    "text": "The AI left this sort commented out, so the menu stays in the order the products were added; uncomment it and the same three Baker's Lane items print in alphabetical order instead, because the vendor has only three products to limit."
+                    "code": "                .sorted(Comparator.comparing(MarketProduct::getName))",
+                    "text": "Sorting happens while the elements are still MarketProduct objects, so the comparator can reach the name through a getter. Once the next step turns them into display strings, that structure is gone."
                   },
                   {
-                    "code": "                .limit(3)",
-                    "text": "limit is a short-circuiting operation: it stops the pipeline once three elements have passed, which is why Baker's Lane shows three of its items and no more."
+                    "code": "                .limit(2)",
+                    "text": "The prompt asked for three results, but the generated code limits to two, so Baker's Lane shows only Country Baguette and Pumpkin Pie while Sourdough Loaf is dropped. Always read the number the AI wrote back against the number you asked for."
                   }
                 ],
                 "run": "javac -d target/classes -sourcepath src/main/java src/main/java/FarmersMarketBookRun.java && java -cp target/classes FarmersMarketBookRun"
@@ -9143,7 +9143,7 @@
                   },
                   {
                     "path": "src/main/java/FarmersMarketBookRun.java",
-                    "content": "import java.util.Comparator;\nimport java.util.List;\nimport java.util.stream.Collectors;\n\n// Runs Code Block 9-16 with the book's product list (MarketData, from\n// Code Block 9-9).\n// The printed listing trims getDiscountedPricesForVendor, so it does\n// not compile on its own; its main lines and methods are repeated here\n// verbatim, with that method taken from Code Block 9-9.\npublic class FarmersMarketBookRun {\n    public static void main(String[] args) {\n        List<MarketProduct> products = MarketData.products();\n\n        List<String> organicSummerNames = getOrganicSummerItemNamesSortedByPrice(products);\n        System.out.println(\"\\nOrganic summer items by price: \" + organicSummerNames);\n\n        // 1) Extract vendors to a sorted list\n        List<String> vendors = getVendorSet(products);\n        System.out.println(\"\\nVendors (sorted): \" + vendors);\n\n        // 2) Display one vendor's menu (Baker's Lane) of products and prices\n        String vendor = \"Baker's Lane\";\n        List<String> menu = getVendorMenu(products, vendor);\n        System.out.println(\"\\n\" + vendor + \" menu:\");\n        menu.forEach(System.out::println);\n\n        // 3) Apply 10% discount to Baker's Lane products and collect new prices\n        List<Double> discountedPrices = getDiscountedPricesForVendor(products, vendor, 0.10);\n        System.out.println(\"\\nDiscounted prices for \" + vendor + \": \" + discountedPrices);\n    }\n\n    public static List<String> getOrganicSummerItemNamesSortedByPrice(List<MarketProduct> products) {\n        return products.stream()\n                .filter(p -> p.isOrganic() && p.getSeason() != null && p.getSeason().toLowerCase().contains(\"summer\"))\n                .sorted(Comparator.comparingDouble(MarketProduct::getPrice))\n                .map(MarketProduct::getName)\n                .collect(Collectors.toList());\n    }\n\n    // 1) Extract vendors to a sorted list (unique, alphabetical)\n    public static List<String> getVendorSet(List<MarketProduct> products) {\n        return products.stream()\n                .map(MarketProduct::getVendor)\n                .filter(v -> v != null && !v.isBlank())\n                .distinct()\n                .sorted()\n                .collect(Collectors.toList());\n    }\n\n    // 2) Display one vendor's menu of products and prices\n    public static List<String> getVendorMenu(List<MarketProduct> products, String vendor) {\n        return products.stream()\n                .filter(p -> p.getVendor() != null && vendor != null && p.getVendor().equalsIgnoreCase(vendor))\n                // .sorted(Comparator.comparing(MarketProduct::getName))\n                .map(p -> p.getName() + \" - $\" + String.format(\"%.2f\", p.getPrice()))\n                .limit(3)\n                .collect(Collectors.toList());\n    }\n\n    // 3) Apply 10% discount to Baker's Lane products and collect new prices\n    public static List<Double> getDiscountedPricesForVendor(List<MarketProduct> products, String vendor, double discountFraction) {\n        double factor = 1.0 - discountFraction;\n        return products.stream()\n                .filter(p -> p.getVendor() != null && vendor != null && p.getVendor().equalsIgnoreCase(vendor))\n                .map(p -> Math.max(0.0, p.getPrice() * factor))\n                .collect(Collectors.toList());\n    }\n}\n"
+                    "content": "import java.util.Comparator;\nimport java.util.List;\nimport java.util.stream.Collectors;\n\n// Runs Code Block 9-16 with the book's product list (MarketData, from\n// Code Block 9-9).\n// The printed listing trims getDiscountedPricesForVendor, so it does\n// not compile on its own; its main lines and methods are repeated here\n// verbatim, with that method taken from Code Block 9-9.\npublic class FarmersMarketBookRun {\n    public static void main(String[] args) {\n        List<MarketProduct> products = MarketData.products();\n\n        List<String> organicSummerNames = getOrganicSummerItemNamesSortedByPrice(products);\n        System.out.println(\"\\nOrganic summer items by price: \" + organicSummerNames);\n\n        // 1) Extract vendors to a sorted list\n        List<String> vendors = getVendorSet(products);\n        System.out.println(\"\\nVendors (sorted): \" + vendors);\n\n        // 2) Display one vendor's menu (Baker's Lane) of products and prices\n        String vendor = \"Baker's Lane\";\n        List<String> menu = getVendorMenu(products, vendor);\n        System.out.println(\"\\n\" + vendor + \" menu:\");\n        menu.forEach(System.out::println);\n\n        // 3) Apply 10% discount to Baker's Lane products and collect new prices\n        List<Double> discountedPrices = getDiscountedPricesForVendor(products, vendor, 0.10);\n        System.out.println(\"\\nDiscounted prices for \" + vendor + \": \" + discountedPrices);\n    }\n\n    public static List<String> getOrganicSummerItemNamesSortedByPrice(List<MarketProduct> products) {\n        return products.stream()\n                .filter(p -> p.isOrganic() && p.getSeason() != null && p.getSeason().toLowerCase().contains(\"summer\"))\n                .sorted(Comparator.comparingDouble(MarketProduct::getPrice))\n                .map(MarketProduct::getName)\n                .collect(Collectors.toList());\n    }\n\n    // 1) Extract vendors to a sorted list (unique, alphabetical)\n    public static List<String> getVendorSet(List<MarketProduct> products) {\n        return products.stream()\n                .map(MarketProduct::getVendor)\n                .filter(v -> v != null && !v.isBlank())\n                .distinct()\n                .sorted()\n                .collect(Collectors.toList());\n    }\n\n    // 2) Display one vendor's menu of products and prices\n    public static List<String> getVendorMenu(List<MarketProduct> products, String vendor) {\n        return products.stream()\n                .filter(p -> p.getVendor() != null && vendor != null && p.getVendor().equalsIgnoreCase(vendor))\n                .sorted(Comparator.comparing(MarketProduct::getName))\n                .map(p -> p.getName() + \" - $\" + String.format(\"%.2f\", p.getPrice()))\n                .limit(2)\n                .collect(Collectors.toList());\n    }\n\n    // 3) Apply 10% discount to Baker's Lane products and collect new prices\n    public static List<Double> getDiscountedPricesForVendor(List<MarketProduct> products, String vendor, double discountFraction) {\n        double factor = 1.0 - discountFraction;\n        return products.stream()\n                .filter(p -> p.getVendor() != null && vendor != null && p.getVendor().equalsIgnoreCase(vendor))\n                .map(p -> Math.max(0.0, p.getPrice() * factor))\n                .collect(Collectors.toList());\n    }\n}\n"
                   }
                 ]
               },
@@ -9163,7 +9163,7 @@
                   }
                 ],
                 "commentary": [
-                  "This is the farmers' market app with two stream pipelines upgraded: the vendor list is now deduplicated and sorted alphabetically, and a vendor's menu is capped at three entries. Running it with the book's product data prints the organic summer items, the seven unique vendors in order, the first three Baker's Lane items with prices, and those prices with 10% off."
+                  "This version of the farmers' market app adds stream steps that shape results: the vendor list is deduplicated and sorted alphabetically, and one vendor's menu is cut down to a short list of entries."
                 ]
               },
               "dependencies": [
