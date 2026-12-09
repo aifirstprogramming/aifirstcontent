@@ -20,8 +20,8 @@ describe("how exercises are run", () => {
       const mode = example.steps.at(-1)!.execution.mode;
       counts.set(mode, (counts.get(mode) ?? 0) + 1);
     }
-    expect(content.examples.length).toBe(174);
-    expect(Object.fromEntries(counts)).toEqual({ run: 154, compile: 9, test: 11 });
+    expect(content.examples.length).toBe(175);
+    expect(Object.fromEntries(counts)).toEqual({ run: 154, compile: 10, test: 11 });
     expect(content.examples.some((example) => example.id === "java-6-00")).toBe(false);
     for (const step of content.steps) {
       expect(step.scaffold && "commands" in step.scaffold, step.id).toBeFalsy();
