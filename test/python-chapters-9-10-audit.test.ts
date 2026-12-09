@@ -97,11 +97,16 @@ describe("Python manuscript audit for chapters 9 and 10", () => {
     }
   });
 
-  test("keeps the original Windows tool label separate from portable execution", () => {
+  test("shows the replayed POSIX command, not the author's Windows PowerShell call", () => {
     const operation = content.steps.find((item) => item.id === "py-9-01")?.replay?.prePlanEvents?.[1];
     expect(operation?.type).toBe("operation");
     if (operation?.type !== "operation" || operation.operation.type !== "command") return;
-    expect(operation.operation.display?.toolName).toBe("PowerShell");
+    expect(operation.operation.display?.toolName).toBe("Bash");
+    const shown = JSON.stringify(content.steps.filter((item) => /^py-(9|10)-/.test(item.id)).map((item) => item.replay));
+    expect(shown).not.toContain("PowerShell");
+    expect(shown).not.toMatch(/rm \\"\.\\\\/);
+    expect(shown).not.toMatch(/"command":"[^"]*\bpython main\.py/);
+    expect(shown).not.toContain("`<workspace>`");
     expect(operation.operation.portableCommand?.[1]).toContain("<python> --version");
   });
 });

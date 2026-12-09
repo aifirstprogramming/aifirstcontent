@@ -30,6 +30,11 @@ const assetNames = [
   "water_tile.png",
 ];
 
+// Assets an exercise's own code does not generate yet. py-9-01's assets_gen.py
+// draws no fox (py-9-02 adds it), so shipping fox.png there put it in the
+// reader's assets/ folder one exercise early.
+const notYet: Record<string, string[]> = { "py-9-01": ["fox.png"] };
+
 const assets: ScaffoldFile[] = assetNames.map((name) => ({
   path: `assets/${name}`,
   contentBase64: readFileSync(join(assetRoot, name)).toString("base64"),
@@ -44,7 +49,9 @@ function syncTarget(target: RawExample | RawPromptStep): void {
   found.add(target.id);
   if (!target.scaffold) throw new Error(`${target.id} has no scaffold`);
   const textFiles = target.scaffold.files.filter((file) => file.contentBase64 === undefined);
-  const files = [...textFiles, ...assets].sort((left, right) => left.path.localeCompare(right.path));
+  const excluded = new Set((notYet[target.id] ?? []).map((name) => `assets/${name}`));
+  const files = [...textFiles, ...assets.filter((asset) => !excluded.has(asset.path))]
+    .sort((left, right) => left.path.localeCompare(right.path));
   if (JSON.stringify(files) !== JSON.stringify(target.scaffold.files)) {
     target.scaffold.files = files;
     changed = true;
