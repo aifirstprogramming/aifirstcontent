@@ -1,0 +1,33 @@
+{
+  "summary": "This version of the farmers' market app adds sorting, deduplication, and limiting steps to its stream pipelines: the vendor list comes back unique and alphabetical, and the vendor menu is sorted by product name and cut to the first two items.",
+  "lines": [
+    {
+      "code": "                .distinct()",
+      "text": "This step drops repeated vendor names, so Baker's Lane and Sunny Fields Farm each appear once even though they sell several products."
+    },
+    {
+      "code": "                .sorted()",
+      "text": "With no comparator supplied, strings sort in their natural alphabetical order, which is all the vendor names need. The original product list is untouched; only the stream's results are ordered."
+    },
+    {
+      "code": "                .sorted(Comparator.comparing(MarketProduct::getName))",
+      "text": "Here the items being sorted are MarketProduct objects, not strings, so the pipeline has to say what to compare on — the same Comparator.comparing you used for collections in Chapter 8."
+    },
+    {
+      "code": "                .map(p -> p.getName() + \" - $\" + String.format(\"%.2f\", p.getPrice()))",
+      "text": "Sorting happens before this map so the comparison runs on the product's real name, and only then is each product turned into a display line with its price formatted to two decimals."
+    },
+    {
+      "code": "                .limit(2)",
+      "text": "Limiting last means you get the first two items of the already sorted menu rather than two arbitrary ones, which is why Baker's Lane shows Country Baguette and Pumpkin Pie but not Sourdough Loaf."
+    },
+    {
+      "code": "        menu.forEach(System.out::println);",
+      "text": "The menu comes back as a plain list, so forEach walks it and prints each entry on its own line instead of showing the bracketed list form."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "",
+  "stdin": "",
+  "expectsUncaughtException": false
+}

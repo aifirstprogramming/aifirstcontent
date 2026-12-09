@@ -9032,7 +9032,7 @@
               "id": "java-9-06",
               "title": "Update farmers’ market app to sort, limit, and deduplicate results",
               "kind": "snippet",
-              "prompt": "Could you please make the following changes to the FarmersMarketApp streams? 1. getVendorSet should be a list that is sorted alphabetically. 2. getVendorMenu needs to limit to 3 results.",
+              "prompt": "Could you please make the following changes to the FarmersMarketApp streams? 1. getVendorSet should be a list that is sorted alphabetically. 2. getVendorMenu should sort by name and limit to 2 results.",
               "response": [
                 "import java.util.ArrayList;",
                 "import java.util.List;",
@@ -9100,31 +9100,31 @@
                 "}"
               ],
               "explanation": {
-                "summary": "This version of the farmers' market app adds stream steps that shape results: the vendor list is deduplicated and sorted alphabetically, and one vendor's menu is cut down to a short list of entries.",
+                "summary": "This version of the farmers' market app adds sorting, deduplication, and limiting steps to its stream pipelines: the vendor list comes back unique and alphabetical, and the vendor menu is sorted by product name and cut to the first two items.",
                 "lines": [
                   {
-                    "code": "        List<Double> discountedPrices = getDiscountedPricesForVendor(products, vendor, 0.10);",
-                    "text": "The discount stream is a separate pipeline, so it still sees all three Baker's Lane products; the limit applied to the menu does not change the underlying list."
-                  },
-                  {
-                    "code": "                .sorted(Comparator.comparingDouble(MarketProduct::getPrice))",
-                    "text": "This sorting step was already part of the original organic-summer stream, which is why its output is unchanged; it orders the matching products from cheapest to most expensive without touching the original list."
+                    "code": "        menu.forEach(System.out::println);",
+                    "text": "The menu comes back as a plain list, so forEach walks it and prints each entry on its own line instead of showing the bracketed list form."
                   },
                   {
                     "code": "                .distinct()",
-                    "text": "Several products share a vendor, so the mapped vendor names repeat. The distinct step keeps only the first occurrence of each name, which is how a plain list ends up holding unique values like a set would."
+                    "text": "This step drops repeated vendor names, so Baker's Lane and Sunny Fields Farm each appear once even though they sell several products."
                   },
                   {
                     "code": "                .sorted()",
-                    "text": "With no comparator supplied, sorted falls back to the natural order of the elements, which for strings is alphabetical. That is why the vendors print in A-to-Z order."
+                    "text": "With no comparator supplied, strings sort in their natural alphabetical order, which is all the vendor names need. The original product list is untouched; only the stream's results are ordered."
                   },
                   {
                     "code": "                .sorted(Comparator.comparing(MarketProduct::getName))",
-                    "text": "Sorting happens while the elements are still MarketProduct objects, so the comparator can reach the name through a getter. Once the next step turns them into display strings, that structure is gone."
+                    "text": "Here the items being sorted are MarketProduct objects, not strings, so the pipeline has to say what to compare on — the same Comparator.comparing you used for collections in Chapter 8."
+                  },
+                  {
+                    "code": "                .map(p -> p.getName() + \" - $\" + String.format(\"%.2f\", p.getPrice()))",
+                    "text": "Sorting happens before this map so the comparison runs on the product's real name, and only then is each product turned into a display line with its price formatted to two decimals."
                   },
                   {
                     "code": "                .limit(2)",
-                    "text": "The prompt asked for three results, but the generated code limits to two, so Baker's Lane shows only Country Baguette and Pumpkin Pie while Sourdough Loaf is dropped. Always read the number the AI wrote back against the number you asked for."
+                    "text": "Limiting last means you get the first two items of the already sorted menu rather than two arbitrary ones, which is why Baker's Lane shows Country Baguette and Pumpkin Pie but not Sourdough Loaf."
                   }
                 ],
                 "run": "javac -d target/classes -sourcepath src/main/java src/main/java/FarmersMarketBookRun.java && java -cp target/classes FarmersMarketBookRun"
@@ -9152,7 +9152,7 @@
                 ]
               },
               "replay": {
-                "prompt": "Could you please make the following changes to the FarmersMarketApp streams? 1. getVendorSet should be a list that is sorted alphabetically. 2. getVendorMenu needs to limit to 3 results.",
+                "prompt": "Could you please make the following changes to the FarmersMarketApp streams? 1. getVendorSet should be a list that is sorted alphabetically. 2. getVendorMenu should sort by name and limit to 2 results.",
                 "operations": [
                   {
                     "type": "command",
@@ -9167,7 +9167,7 @@
                   }
                 ],
                 "commentary": [
-                  "This version of the farmers' market app adds stream steps that shape results: the vendor list is deduplicated and sorted alphabetically, and one vendor's menu is cut down to a short list of entries."
+                  "This version of the farmers' market app adds sorting, deduplication, and limiting steps to its stream pipelines: the vendor list comes back unique and alphabetical, and the vendor menu is sorted by product name and cut to the first two items."
                 ]
               },
               "dependencies": [
