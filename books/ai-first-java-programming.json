@@ -6745,7 +6745,7 @@
                 "}"
               ],
               "explanation": {
-                "summary": "This defines the Song class, the building block for the playlist we will build throughout the chapter. Each Song object carries a title, artist, genre, and energy level, and knows how to describe itself as a line of text. The exercise also writes the book's PlaylistApp.java (Code Block 8-2), which adds four songs to a List and prints each one; running it gives the playlist output shown in the book.",
+                "summary": "This defines the Song class, the building block for the playlist we will build throughout the chapter. Each Song object carries a title, artist, genre, and energy level, and knows how to describe itself as a line of text. The exercise also writes the book's PlaylistApp.java (Code Block 8-2), which adds four songs to a List and prints each one; running it gives the playlist output shown in the book. As the prompt asks, it sits in a small Maven project in the java-8 folder, whose pom.xml includes JUnit; the later playlist exercises keep working in that same project.",
                 "lines": [
                   {
                     "code": "    private int energyLevel;",
@@ -6772,12 +6772,18 @@
                     "text": "Because toString is overridden, printing a Song or a whole collection of Songs produces readable lines rather than cryptic object addresses."
                   }
                 ],
-                "run": "javac -d out -sourcepath . PlaylistApp.java && java -cp out PlaylistApp"
+                "run": "mvn -q -DskipTests compile && java -cp target/classes PlaylistApp"
               },
               "scaffold": {
+                "projectRoot": "java-8",
+                "responsePath": "src/main/java/Song.java",
                 "files": [
                   {
-                    "path": "PlaylistApp.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>music-playlist</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/PlaylistApp.java",
                     "content": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class PlaylistApp {\n    public static void main(String[] args) {\n        List<Song> playlist = new ArrayList<>();\n        playlist.add(new Song(\"Respect\", \"Aretha Franklin\", \"Soul\", 7));\n        playlist.add(new Song(\"Clair de Lune\", \"Isata Kanneh-Mason\", \"Classical\", 3));\n        playlist.add(new Song(\"One More Time\", \"Daft Punk\", \"Electronic\", 10));\n        playlist.add(new Song(\"Circle of Life\", \"Elton John\", \"Soundtrack\", 8));\n\n        System.out.println(\"Playlist:\");\n        for (Song song : playlist) {\n            System.out.println(song);\n        }\n    }\n}\n"
                   }
                 ]
@@ -6798,12 +6804,32 @@
                   }
                 ],
                 "commentary": [
-                  "This defines the Song class, the building block for the playlist we will build throughout the chapter. Each Song object carries a title, artist, genre, and energy level, and knows how to describe itself as a line of text. The exercise also writes the book's PlaylistApp.java (Code Block 8-2), which adds four songs to a List and prints each one; running it gives the playlist output shown in the book."
+                  "This defines the Song class, the building block for the playlist we will build throughout the chapter. Each Song object carries a title, artist, genre, and energy level, and knows how to describe itself as a line of text. The exercise also writes the book's PlaylistApp.java (Code Block 8-2), which adds four songs to a List and prints each one; running it gives the playlist output shown in the book. As the prompt asks, it sits in a small Maven project in the java-8 folder, whose pom.xml includes JUnit; the later playlist exercises keep working in that same project."
                 ]
               },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
               "execution": {
                 "mode": "run",
-                "entrypoint": "PlaylistApp.java",
+                "commands": [
+                  [
+                    "mvn",
+                    "-q",
+                    "-DskipTests",
+                    "compile"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "PlaylistApp"
+                  ]
+                ],
                 "launch": {
                   "surface": "terminal"
                 }
@@ -6879,12 +6905,18 @@
                     "text": "Each sort call starts from whatever order the list is in at that moment, so this one takes the energy-sorted list and reorders it by artist; sorting is just a view for display and does not change which songs were added."
                   }
                 ],
-                "run": "javac -d out -sourcepath . PlaylistApp.java && java -cp out PlaylistApp"
+                "run": "mvn -q -DskipTests compile && java -cp target/classes PlaylistApp"
               },
               "scaffold": {
+                "projectRoot": "java-8",
+                "responsePath": "src/main/java/PlaylistApp.java",
                 "files": [
                   {
-                    "path": "Song.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>music-playlist</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/Song.java",
                     "fromExercise": "java-8-01"
                   }
                 ]
@@ -6907,6 +6939,33 @@
                 "commentary": [
                   "This program builds a playlist as a List of Song objects, prints it in the order the songs were added, and then reorders the same list three times with the sort method: alphabetically by title, by energy level from high to low, and alphabetically by artist."
                 ]
+              },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
+              "execution": {
+                "mode": "run",
+                "commands": [
+                  [
+                    "mvn",
+                    "-q",
+                    "-DskipTests",
+                    "compile"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "PlaylistApp"
+                  ]
+                ],
+                "launch": {
+                  "surface": "terminal"
+                }
               }
             },
             {
@@ -6980,12 +7039,18 @@
                     "text": "Passing the existing map to the TreeMap constructor copies all four entries across and sorts them by key as they go in, so no extra sorting step is needed."
                   }
                 ],
-                "run": "javac -d out -sourcepath . PlaylistApp.java && java -cp out PlaylistApp"
+                "run": "mvn -q -DskipTests compile && java -cp target/classes PlaylistApp"
               },
               "scaffold": {
+                "projectRoot": "java-8",
+                "responsePath": "src/main/java/PlaylistApp.java",
                 "files": [
                   {
-                    "path": "Song.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>music-playlist</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/Song.java",
                     "fromExercise": "java-8-01"
                   }
                 ]
@@ -7008,6 +7073,33 @@
                 "commentary": [
                   "This program builds a playlist of Song objects in a List, then stores the same songs in a HashMap keyed by title and prints them, and finally copies that map into a TreeMap so the same songs come out sorted alphabetically by title."
                 ]
+              },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
+              "execution": {
+                "mode": "run",
+                "commands": [
+                  [
+                    "mvn",
+                    "-q",
+                    "-DskipTests",
+                    "compile"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "PlaylistApp"
+                  ]
+                ],
+                "launch": {
+                  "surface": "terminal"
+                }
               }
             },
             {
@@ -7088,7 +7180,7 @@
                     "text": "removeAll strips out everything the friend has, leaving the songs that are yours alone. This operation is one-sided: swapping the two sets would give a different answer."
                   }
                 ],
-                "run": "java PlaylistApp.java"
+                "run": "mvn -q -DskipTests compile && java -cp target/classes PlaylistApp"
               },
               "replay": {
                 "prompt": "Could you write an example to compare my playlist and a friend's playlist sets and find the intersection, union, and difference?",
@@ -7108,6 +7200,43 @@
                 "commentary": [
                   "This program builds two sets of song titles — yours and a friend's — and uses Java's Set operations to find which songs you both have, the combined list of all songs, and the ones only you have."
                 ]
+              },
+              "scaffold": {
+                "projectRoot": "java-8",
+                "responsePath": "src/main/java/PlaylistApp.java",
+                "files": [
+                  {
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>music-playlist</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  }
+                ]
+              },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
+              "execution": {
+                "mode": "run",
+                "commands": [
+                  [
+                    "mvn",
+                    "-q",
+                    "-DskipTests",
+                    "compile"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "PlaylistApp"
+                  ]
+                ],
+                "launch": {
+                  "surface": "terminal"
+                }
               }
             },
             {
@@ -7308,12 +7437,18 @@
                     "text": "Because polling removes items as it processes them, the queue is empty at the end and prints as an empty pair of brackets."
                   }
                 ],
-                "run": "javac -d out -sourcepath . PlaylistApp.java && java -cp out PlaylistApp"
+                "run": "mvn -q -DskipTests compile && java -cp target/classes PlaylistApp"
               },
               "scaffold": {
+                "projectRoot": "java-8",
+                "responsePath": "src/main/java/PlaylistApp.java",
                 "files": [
                   {
-                    "path": "Song.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>music-playlist</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/Song.java",
                     "fromExercise": "java-8-01"
                   }
                 ]
@@ -7336,6 +7471,33 @@
                 "commentary": [
                   "This program stores a playlist in a Queue so songs are played strictly in the order they were added, then drains the queue one song at a time. It shows the three core queue operations: offer to add at the back, peek to look at the front, and poll to remove from the front."
                 ]
+              },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
+              "execution": {
+                "mode": "run",
+                "commands": [
+                  [
+                    "mvn",
+                    "-q",
+                    "-DskipTests",
+                    "compile"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "PlaylistApp"
+                  ]
+                ],
+                "launch": {
+                  "surface": "terminal"
+                }
               }
             },
             {
@@ -7511,12 +7673,18 @@
                     "text": "Printing the collection itself confirms the loop drained it; an empty deque prints as []."
                   }
                 ],
-                "run": "javac -d out -sourcepath . PlaylistApp.java && java -cp out PlaylistApp"
+                "run": "mvn -q -DskipTests compile && java -cp target/classes PlaylistApp"
               },
               "scaffold": {
+                "projectRoot": "java-8",
+                "responsePath": "src/main/java/PlaylistApp.java",
                 "files": [
                   {
-                    "path": "Song.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>music-playlist</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/Song.java",
                     "fromExercise": "java-8-01"
                   }
                 ]
@@ -7539,6 +7707,33 @@
                 "commentary": [
                   "This program stores a playlist in a Deque (a double-ended queue), adding songs at both the front and the back, peeking at each end, and then playing songs alternately from the front and the back until the playlist is empty."
                 ]
+              },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
+              "execution": {
+                "mode": "run",
+                "commands": [
+                  [
+                    "mvn",
+                    "-q",
+                    "-DskipTests",
+                    "compile"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "PlaylistApp"
+                  ]
+                ],
+                "launch": {
+                  "surface": "terminal"
+                }
               }
             },
             {
@@ -7695,7 +7890,7 @@
                     "text": "Only poll enforces the ordering: it removes and returns the element that best matches the rule, which here is the title earliest in the alphabet."
                   }
                 ],
-                "run": "java PlaylistApp.java"
+                "run": "mvn -q -DskipTests compile && java -cp target/classes PlaylistApp"
               },
               "replay": {
                 "prompt": "In the playlist app, please add code for the playlist as a PriorityQueue with only string titles. Process it with poll and display each one.",
@@ -7715,6 +7910,43 @@
                 "commentary": [
                   "This version of the playlist app stores song titles in a PriorityQueue, which keeps whichever title ranks best by its ordering rule at the front. Iterating over the queue prints the titles in no particular order, but polling them out one at a time plays them alphabetically."
                 ]
+              },
+              "scaffold": {
+                "projectRoot": "java-8",
+                "responsePath": "src/main/java/PlaylistApp.java",
+                "files": [
+                  {
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>music-playlist</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  }
+                ]
+              },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
+              "execution": {
+                "mode": "run",
+                "commands": [
+                  [
+                    "mvn",
+                    "-q",
+                    "-DskipTests",
+                    "compile"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "PlaylistApp"
+                  ]
+                ],
+                "launch": {
+                  "surface": "terminal"
+                }
               }
             },
             {
@@ -7783,16 +8015,22 @@
                     "text": "Concatenating a Song into a string calls its toString(), which is why the Song class defines one — without it you would see a class name and a hash code."
                   }
                 ],
-                "run": "javac -d out -sourcepath . EnergyPlaylistDemo.java && java -cp out EnergyPlaylistDemo"
+                "run": "javac -d target/classes -sourcepath src/main/java src/main/java/EnergyPlaylistDemo.java && java -cp target/classes EnergyPlaylistDemo"
               },
               "scaffold": {
+                "projectRoot": "java-8",
+                "responsePath": "src/main/java/PlaylistApp.java",
                 "files": [
                   {
-                    "path": "Song.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>music-playlist</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/Song.java",
                     "fromExercise": "java-8-01"
                   },
                   {
-                    "path": "EnergyPlaylistDemo.java",
+                    "path": "src/main/java/EnergyPlaylistDemo.java",
                     "content": "import java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.List;\nimport java.util.PriorityQueue;\n\n// Runnable harness for this exercise only. The printed PlaylistApp snippet\n// collapses the playlist it uses into a comment, so this class rebuilds the\n// book's playlist (Code Block 8-2) and then runs the printed code unchanged.\npublic class EnergyPlaylistDemo {\n    public static void main(String[] args) {\n        List<Song> playlist = new ArrayList<>();\n        playlist.add(new Song(\"Respect\", \"Aretha Franklin\", \"Soul\", 7));\n        playlist.add(new Song(\"Clair de Lune\", \"Isata Kanneh-Mason\", \"Classical\", 3));\n        playlist.add(new Song(\"One More Time\", \"Daft Punk\", \"Electronic\", 10));\n        playlist.add(new Song(\"Circle of Life\", \"Elton John\", \"Soundtrack\", 8));\n\n        // Example: Playlist as a PriorityQueue of Song objects by energy (High → Low)\n        System.out.println(\"\\n--- Priority Playlist (Songs by Energy, High → Low) ---\");\n        PriorityQueue<Song> energyQueue = new PriorityQueue<>(\n                Comparator.comparingInt(Song::getEnergyLevel).reversed());\n        // Add songs from the existing playlist\n        energyQueue.addAll(playlist);\n\n        System.out.println(\"Processing by energy with poll():\");\n        while (!energyQueue.isEmpty()) {\n            Song nextSong = energyQueue.poll(); // highest energy first\n            System.out.println(\"Playing: \" + nextSong);\n        }\n    }\n}\n"
                   }
                 ]
@@ -7816,9 +8054,31 @@
                   "This snippet swaps the playlist's PriorityQueue from plain strings to Song objects, ordering them by their energyLevel from highest to lowest. Draining the queue with poll() plays the most energetic song first, no matter what order the songs were added in. The printed PlaylistApp collapses the playlist it uses into comments, so it cannot run on its own; the run uses EnergyPlaylistDemo.java, a small harness that rebuilds the book's playlist from Code Block 8-2 and then runs this code unchanged."
                 ]
               },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
               "execution": {
                 "mode": "run",
-                "entrypoint": "EnergyPlaylistDemo.java",
+                "commands": [
+                  [
+                    "javac",
+                    "-d",
+                    "target/classes",
+                    "-sourcepath",
+                    "src/main/java",
+                    "src/main/java/EnergyPlaylistDemo.java"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "EnergyPlaylistDemo"
+                  ]
+                ],
                 "launch": {
                   "surface": "terminal"
                 }
@@ -8006,12 +8266,18 @@
                     "text": "Removing by index returns the song that was taken out, which is why it can be stored and printed; note that the index refers to the list as it stands now, after the insertion."
                   }
                 ],
-                "run": "javac -d out -sourcepath . PlaylistApp.java && java -cp out PlaylistApp"
+                "run": "mvn -q -DskipTests compile && java -cp target/classes PlaylistApp"
               },
               "scaffold": {
+                "projectRoot": "java-8",
+                "responsePath": "src/main/java/PlaylistApp.java",
                 "files": [
                   {
-                    "path": "Song.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>music-playlist</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/Song.java",
                     "fromExercise": "java-8-01"
                   }
                 ]
@@ -8034,6 +8300,33 @@
                 "commentary": [
                   "This version of the playlist app copies the sorted playlist into a LinkedList, then inserts a new song at a chosen position and removes another one by index, printing the playlist after each change so you can see the chain relink."
                 ]
+              },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
+              "execution": {
+                "mode": "run",
+                "commands": [
+                  [
+                    "mvn",
+                    "-q",
+                    "-DskipTests",
+                    "compile"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "PlaylistApp"
+                  ]
+                ],
+                "launch": {
+                  "surface": "terminal"
+                }
               }
             }
           ]
@@ -8103,7 +8396,7 @@
                 "}"
               ],
               "explanation": {
-                "summary": "This defines the MarketProduct class, the domain object for the farmers' market application: a single item on a vendor's table, described by its name, vendor, price, category, season, and whether it is organic. Every stream exercise in this chapter processes lists of these objects.",
+                "summary": "This defines the MarketProduct class, the domain object for the farmers' market application: a single item on a vendor's table, described by its name, vendor, price, category, season, and whether it is organic. Every stream exercise in this chapter processes lists of these objects. As the prompt asks, it sits in a small Maven project in the java-9 folder, whose pom.xml includes JUnit; the later farmers' market exercises keep working in that same project.",
                 "lines": [
                   {
                     "code": "    private final String name;",
@@ -8130,12 +8423,18 @@
                     "text": "The odd-looking `'\\''` is a single-quote character, escaped because a bare quote would end the character literal. It wraps the text values in quotes so printed output clearly shows where each String begins and ends."
                   }
                 ],
-                "run": "javac -d out MarketProduct.java"
+                "run": "mvn -q -DskipTests compile && java -cp target/classes FarmersMarketApp"
               },
               "scaffold": {
+                "projectRoot": "java-9",
+                "responsePath": "src/main/java/MarketProduct.java",
                 "files": [
                   {
-                    "path": "FarmersMarketApp.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>farmers-market-app</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/FarmersMarketApp.java",
                     "content": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class FarmersMarketApp {\n    public static void main(String[] args) {\n        List<MarketProduct> products = new ArrayList<>();\n\n        products.add(new MarketProduct(\"Heirloom Tomatoes\", \"Sunny Fields Farm\", 4.50, \"Produce\", \"Summer\", true));\n        products.add(new MarketProduct(\"Blueberry Jam\", \"Sweet Spoon Co.\", 6.99, \"Preserves\", \"Summer\", false));\n        products.add(new MarketProduct(\"Pasture Eggs (dozen)\", \"Happy Hens\", 5.25, \"Dairy/Eggs\", \"All\", true));\n        products.add(new MarketProduct(\"Sourdough Loaf\", \"Baker's Lane\", 7.00, \"Bakery\", \"All\", false));\n        products.add(new MarketProduct(\"Wildflower Honey\", \"Bee Kind Apiary\", 12.00, \"Honey\", \"Late Summer\", true));\n\n        System.out.println(\"Farmers Market Inventory (\" + products.size() + \"):\");\n        for (MarketProduct p : products) {\n            System.out.println(\" - \" + p);\n        }\n    }\n}\n"
                   }
                 ]
@@ -8156,12 +8455,32 @@
                   }
                 ],
                 "commentary": [
-                  "This defines the MarketProduct class, the domain object for the farmers' market application: a single item on a vendor's table, described by its name, vendor, price, category, season, and whether it is organic. Every stream exercise in this chapter processes lists of these objects."
+                  "This defines the MarketProduct class, the domain object for the farmers' market application: a single item on a vendor's table, described by its name, vendor, price, category, season, and whether it is organic. Every stream exercise in this chapter processes lists of these objects. As the prompt asks, it sits in a small Maven project in the java-9 folder, whose pom.xml includes JUnit; the later farmers' market exercises keep working in that same project."
                 ]
               },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
               "execution": {
                 "mode": "run",
-                "entrypoint": "FarmersMarketApp.java",
+                "commands": [
+                  [
+                    "mvn",
+                    "-q",
+                    "-DskipTests",
+                    "compile"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "FarmersMarketApp"
+                  ]
+                ],
                 "launch": {
                   "surface": "terminal"
                 }
@@ -8234,12 +8553,18 @@
                     "text": "collect is the terminal operation, and nothing above it actually ran until this line was reached. It gathers the surviving names into the List<String> the method returns."
                   }
                 ],
-                "run": "javac -d out -sourcepath . FarmersMarketApp.java && java -cp out FarmersMarketApp"
+                "run": "mvn -q -DskipTests compile && java -cp target/classes FarmersMarketApp"
               },
               "scaffold": {
+                "projectRoot": "java-9",
+                "responsePath": "src/main/java/FarmersMarketApp.java",
                 "files": [
                   {
-                    "path": "MarketProduct.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>farmers-market-app</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/MarketProduct.java",
                     "fromExercise": "java-9-01"
                   }
                 ]
@@ -8262,6 +8587,33 @@
                 "commentary": [
                   "This program builds a small list of farmers' market products, prints the whole inventory, then uses a stream pipeline to pull out the names of the organic summer items in price order. The result is a List<String> of just the names."
                 ]
+              },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
+              "execution": {
+                "mode": "run",
+                "commands": [
+                  [
+                    "mvn",
+                    "-q",
+                    "-DskipTests",
+                    "compile"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "FarmersMarketApp"
+                  ]
+                ],
+                "launch": {
+                  "surface": "terminal"
+                }
               }
             },
             {
@@ -8367,12 +8719,18 @@
                     "text": "This map calculates a new value from the old one, producing a stream of Double prices; Math.max guards against a negative result if a discount fraction greater than 1 is ever passed in."
                   }
                 ],
-                "run": "javac -d out -sourcepath . FarmersMarketApp.java && java -cp out FarmersMarketApp"
+                "run": "mvn -q -DskipTests compile && java -cp target/classes FarmersMarketApp"
               },
               "scaffold": {
+                "projectRoot": "java-9",
+                "responsePath": "src/main/java/FarmersMarketApp.java",
                 "files": [
                   {
-                    "path": "MarketProduct.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>farmers-market-app</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/MarketProduct.java",
                     "fromExercise": "java-9-01"
                   }
                 ]
@@ -8395,6 +8753,33 @@
                 "commentary": [
                   "This program builds a larger list of farmers' market products and then runs three separate stream pipelines over it: one that collects the distinct vendor names, one that formats a single vendor's products into a printable menu, and one that computes discounted prices for that vendor. Each pipeline lives in its own helper method so the transformations are easy to read."
                 ]
+              },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
+              "execution": {
+                "mode": "run",
+                "commands": [
+                  [
+                    "mvn",
+                    "-q",
+                    "-DskipTests",
+                    "compile"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "FarmersMarketApp"
+                  ]
+                ],
+                "launch": {
+                  "surface": "terminal"
+                }
               }
             },
             {
@@ -8466,20 +8851,26 @@
                     "text": "average() returns an OptionalDouble because an empty stream has no average to report, and orElse supplies 0.0 as the fallback so the method always hands back a usable number."
                   }
                 ],
-                "run": "javac -d out -sourcepath . FarmersMarketBookRun.java && java -cp out FarmersMarketBookRun"
+                "run": "javac -d target/classes -sourcepath src/main/java src/main/java/FarmersMarketBookRun.java && java -cp target/classes FarmersMarketBookRun"
               },
               "scaffold": {
+                "projectRoot": "java-9",
+                "responsePath": "src/main/java/FarmersMarketApp.java",
                 "files": [
                   {
-                    "path": "MarketProduct.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>farmers-market-app</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/MarketProduct.java",
                     "fromExercise": "java-9-01"
                   },
                   {
-                    "path": "MarketData.java",
+                    "path": "src/main/java/MarketData.java",
                     "content": "import java.util.ArrayList;\nimport java.util.List;\n\n// The farmers' market product list from Code Block 9-9. Later listings in\n// Chapter 9 trim it to a comment (\"// Add products to list\"), so the runner\n// for each of those exercises takes the book's products from here.\npublic class MarketData {\n    public static List<MarketProduct> products() {\n        List<MarketProduct> products = new ArrayList<>();\n\n        products.add(new MarketProduct(\"Heirloom Tomatoes\", \"Sunny Fields Farm\", 4.50, \"Produce\", \"Summer\", true));\n        products.add(new MarketProduct(\"Blueberry Jam\", \"Sweet Spoon Co.\", 6.99, \"Preserves\", \"Summer\", false));\n        products.add(new MarketProduct(\"Pasture Eggs (dozen)\", \"Happy Hens\", 5.25, \"Dairy/Eggs\", \"All\", true));\n        products.add(new MarketProduct(\"Sourdough Loaf\", \"Baker's Lane\", 7.00, \"Bakery\", \"All\", false));\n        products.add(new MarketProduct(\"Wildflower Honey\", \"Bee Kind Apiary\", 12.00, \"Honey\", \"Late Summer\", true));\n\n        products.add(new MarketProduct(\"Country Baguette\", \"Baker's Lane\", 4.25, \"Bakery\", \"All\", false));\n        products.add(new MarketProduct(\"Pumpkin Pie\", \"Baker's Lane\", 14.00, \"Bakery\", \"Fall\", false));\n        products.add(new MarketProduct(\"Strawberries\", \"Sunny Fields Farm\", 5.50, \"Produce\", \"Spring\", true));\n        products.add(new MarketProduct(\"Spinach Bunch\", \"Green Leaf Co.\", 2.50, \"Produce\", \"Spring\", true));\n        products.add(new MarketProduct(\"Goat Cheese\", \"Hilltop Dairy\", 8.75, \"Dairy\", \"Spring\", false));\n        products.add(new MarketProduct(\"Sweet Corn\", \"Sunny Fields Farm\", 3.00, \"Produce\", \"Summer\", true));\n        return products;\n    }\n}\n"
                   },
                   {
-                    "path": "FarmersMarketBookRun.java",
+                    "path": "src/main/java/FarmersMarketBookRun.java",
                     "content": "import java.util.List;\n\n// Runs Code Block 9-13 with the book's product list (MarketData, from\n// Code Block 9-9).\n// The printed listing trims the product declaration, so it does not\n// compile on its own; its main lines and two new methods are repeated here\n// verbatim.\npublic class FarmersMarketBookRun {\n    public static void main(String[] args) {\n        List<MarketProduct> products = MarketData.products();\n\n        // Extra streams: total sum of all prices and average organic price\n        double totalSum = getTotalPriceSum(products);\n        System.out.println(\"\\nTotal inventory value: $\" + String.format(\"%.2f\", totalSum));\n\n        double avgOrganic = getAverageOrganicPrice(products);\n        System.out.println(\"Average price (organic items): $\" + String.format(\"%.2f\", avgOrganic));\n    }\n\n    // 4) Sum all prices using mapToDouble\n    public static double getTotalPriceSum(List<MarketProduct> products) {\n        return products.stream()\n                .mapToDouble(MarketProduct::getPrice)\n                .sum();\n    }\n\n    // 5) Average price of organic items\n    public static double getAverageOrganicPrice(List<MarketProduct> products) {\n        return products.stream()\n                .filter(MarketProduct::isOrganic)\n                .mapToDouble(MarketProduct::getPrice)\n                .average()\n                .orElse(0.0);\n    }\n}\n"
                   }
                 ]
@@ -8503,9 +8894,31 @@
                   "This snippet adds two more stream calculations to the farmers' market app: one totals the price of every product, and one averages the price of only the organic ones. Both work by turning the stream of products into a stream of numbers so Java's built-in math operations can finish the job."
                 ]
               },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
               "execution": {
                 "mode": "run",
-                "entrypoint": "FarmersMarketBookRun.java",
+                "commands": [
+                  [
+                    "javac",
+                    "-d",
+                    "target/classes",
+                    "-sourcepath",
+                    "src/main/java",
+                    "src/main/java/FarmersMarketBookRun.java"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "FarmersMarketBookRun"
+                  ]
+                ],
                 "launch": {
                   "surface": "terminal"
                 }
@@ -8710,20 +9123,26 @@
                     "text": "limit is a short-circuiting operation: it stops the pipeline once three elements have passed, which is why Baker's Lane shows three of its items and no more."
                   }
                 ],
-                "run": "javac -d out -sourcepath . FarmersMarketBookRun.java && java -cp out FarmersMarketBookRun"
+                "run": "javac -d target/classes -sourcepath src/main/java src/main/java/FarmersMarketBookRun.java && java -cp target/classes FarmersMarketBookRun"
               },
               "scaffold": {
+                "projectRoot": "java-9",
+                "responsePath": "src/main/java/FarmersMarketApp.java",
                 "files": [
                   {
-                    "path": "MarketProduct.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>farmers-market-app</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/MarketProduct.java",
                     "fromExercise": "java-9-01"
                   },
                   {
-                    "path": "MarketData.java",
+                    "path": "src/main/java/MarketData.java",
                     "content": "import java.util.ArrayList;\nimport java.util.List;\n\n// The farmers' market product list from Code Block 9-9. Later listings in\n// Chapter 9 trim it to a comment (\"// Add products to list\"), so the runner\n// for each of those exercises takes the book's products from here.\npublic class MarketData {\n    public static List<MarketProduct> products() {\n        List<MarketProduct> products = new ArrayList<>();\n\n        products.add(new MarketProduct(\"Heirloom Tomatoes\", \"Sunny Fields Farm\", 4.50, \"Produce\", \"Summer\", true));\n        products.add(new MarketProduct(\"Blueberry Jam\", \"Sweet Spoon Co.\", 6.99, \"Preserves\", \"Summer\", false));\n        products.add(new MarketProduct(\"Pasture Eggs (dozen)\", \"Happy Hens\", 5.25, \"Dairy/Eggs\", \"All\", true));\n        products.add(new MarketProduct(\"Sourdough Loaf\", \"Baker's Lane\", 7.00, \"Bakery\", \"All\", false));\n        products.add(new MarketProduct(\"Wildflower Honey\", \"Bee Kind Apiary\", 12.00, \"Honey\", \"Late Summer\", true));\n\n        products.add(new MarketProduct(\"Country Baguette\", \"Baker's Lane\", 4.25, \"Bakery\", \"All\", false));\n        products.add(new MarketProduct(\"Pumpkin Pie\", \"Baker's Lane\", 14.00, \"Bakery\", \"Fall\", false));\n        products.add(new MarketProduct(\"Strawberries\", \"Sunny Fields Farm\", 5.50, \"Produce\", \"Spring\", true));\n        products.add(new MarketProduct(\"Spinach Bunch\", \"Green Leaf Co.\", 2.50, \"Produce\", \"Spring\", true));\n        products.add(new MarketProduct(\"Goat Cheese\", \"Hilltop Dairy\", 8.75, \"Dairy\", \"Spring\", false));\n        products.add(new MarketProduct(\"Sweet Corn\", \"Sunny Fields Farm\", 3.00, \"Produce\", \"Summer\", true));\n        return products;\n    }\n}\n"
                   },
                   {
-                    "path": "FarmersMarketBookRun.java",
+                    "path": "src/main/java/FarmersMarketBookRun.java",
                     "content": "import java.util.Comparator;\nimport java.util.List;\nimport java.util.stream.Collectors;\n\n// Runs Code Block 9-16 with the book's product list (MarketData, from\n// Code Block 9-9).\n// The printed listing trims getDiscountedPricesForVendor, so it does\n// not compile on its own; its main lines and methods are repeated here\n// verbatim, with that method taken from Code Block 9-9.\npublic class FarmersMarketBookRun {\n    public static void main(String[] args) {\n        List<MarketProduct> products = MarketData.products();\n\n        List<String> organicSummerNames = getOrganicSummerItemNamesSortedByPrice(products);\n        System.out.println(\"\\nOrganic summer items by price: \" + organicSummerNames);\n\n        // 1) Extract vendors to a sorted list\n        List<String> vendors = getVendorSet(products);\n        System.out.println(\"\\nVendors (sorted): \" + vendors);\n\n        // 2) Display one vendor's menu (Baker's Lane) of products and prices\n        String vendor = \"Baker's Lane\";\n        List<String> menu = getVendorMenu(products, vendor);\n        System.out.println(\"\\n\" + vendor + \" menu:\");\n        menu.forEach(System.out::println);\n\n        // 3) Apply 10% discount to Baker's Lane products and collect new prices\n        List<Double> discountedPrices = getDiscountedPricesForVendor(products, vendor, 0.10);\n        System.out.println(\"\\nDiscounted prices for \" + vendor + \": \" + discountedPrices);\n    }\n\n    public static List<String> getOrganicSummerItemNamesSortedByPrice(List<MarketProduct> products) {\n        return products.stream()\n                .filter(p -> p.isOrganic() && p.getSeason() != null && p.getSeason().toLowerCase().contains(\"summer\"))\n                .sorted(Comparator.comparingDouble(MarketProduct::getPrice))\n                .map(MarketProduct::getName)\n                .collect(Collectors.toList());\n    }\n\n    // 1) Extract vendors to a sorted list (unique, alphabetical)\n    public static List<String> getVendorSet(List<MarketProduct> products) {\n        return products.stream()\n                .map(MarketProduct::getVendor)\n                .filter(v -> v != null && !v.isBlank())\n                .distinct()\n                .sorted()\n                .collect(Collectors.toList());\n    }\n\n    // 2) Display one vendor's menu of products and prices\n    public static List<String> getVendorMenu(List<MarketProduct> products, String vendor) {\n        return products.stream()\n                .filter(p -> p.getVendor() != null && vendor != null && p.getVendor().equalsIgnoreCase(vendor))\n                // .sorted(Comparator.comparing(MarketProduct::getName))\n                .map(p -> p.getName() + \" - $\" + String.format(\"%.2f\", p.getPrice()))\n                .limit(3)\n                .collect(Collectors.toList());\n    }\n\n    // 3) Apply 10% discount to Baker's Lane products and collect new prices\n    public static List<Double> getDiscountedPricesForVendor(List<MarketProduct> products, String vendor, double discountFraction) {\n        double factor = 1.0 - discountFraction;\n        return products.stream()\n                .filter(p -> p.getVendor() != null && vendor != null && p.getVendor().equalsIgnoreCase(vendor))\n                .map(p -> Math.max(0.0, p.getPrice() * factor))\n                .collect(Collectors.toList());\n    }\n}\n"
                   }
                 ]
@@ -8747,9 +9166,31 @@
                   "This is the farmers' market app with two stream pipelines upgraded: the vendor list is now deduplicated and sorted alphabetically, and a vendor's menu is capped at three entries. Running it with the book's product data prints the organic summer items, the seven unique vendors in order, the first three Baker's Lane items with prices, and those prices with 10% off."
                 ]
               },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
               "execution": {
                 "mode": "run",
-                "entrypoint": "FarmersMarketBookRun.java",
+                "commands": [
+                  [
+                    "javac",
+                    "-d",
+                    "target/classes",
+                    "-sourcepath",
+                    "src/main/java",
+                    "src/main/java/FarmersMarketBookRun.java"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "FarmersMarketBookRun"
+                  ]
+                ],
                 "launch": {
                   "surface": "terminal"
                 }
@@ -8858,12 +9299,18 @@
                     "text": "min needs to know what \"smallest\" means, and Comparator.comparingDouble tells it to compare products by the double each one's getPrice returns."
                   }
                 ],
-                "run": "javac -d out -sourcepath . FarmersMarketApp.java && java -cp out FarmersMarketApp"
+                "run": "mvn -q -DskipTests compile && java -cp target/classes FarmersMarketApp"
               },
               "scaffold": {
+                "projectRoot": "java-9",
+                "responsePath": "src/main/java/FarmersMarketApp.java",
                 "files": [
                   {
-                    "path": "MarketProduct.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>farmers-market-app</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/MarketProduct.java",
                     "fromExercise": "java-9-01"
                   }
                 ]
@@ -8886,6 +9333,33 @@
                 "commentary": [
                   "This version of the farmers' market app finds the cheapest and most expensive product in the Craft category using the stream min and max methods, then shows three different ways to deal with the Optional those methods hand back."
                 ]
+              },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
+              "execution": {
+                "mode": "run",
+                "commands": [
+                  [
+                    "mvn",
+                    "-q",
+                    "-DskipTests",
+                    "compile"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "FarmersMarketApp"
+                  ]
+                ],
+                "launch": {
+                  "surface": "terminal"
+                }
               }
             },
             {
@@ -9016,20 +9490,26 @@
                     "text": "partitioningBy is grouping with exactly two buckets, keyed by true and false. Unlike groupingBy, it always creates both keys, so get(false) is a safe empty list rather than null when nothing matches."
                   }
                 ],
-                "run": "javac -d out -sourcepath . FarmersMarketBookRun.java && java -cp out FarmersMarketBookRun"
+                "run": "mvn -q -DskipTests compile && java -cp target/classes FarmersMarketBookRun"
               },
               "scaffold": {
+                "projectRoot": "java-9",
+                "responsePath": "src/main/java/FarmersMarketApp.java",
                 "files": [
                   {
-                    "path": "MarketProduct.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>farmers-market-app</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/MarketProduct.java",
                     "fromExercise": "java-9-01"
                   },
                   {
-                    "path": "MarketData.java",
+                    "path": "src/main/java/MarketData.java",
                     "content": "import java.util.ArrayList;\nimport java.util.List;\n\n// The farmers' market product list from Code Block 9-9. Later listings in\n// Chapter 9 trim it to a comment (\"// Add products to list\"), so the runner\n// for each of those exercises takes the book's products from here.\npublic class MarketData {\n    public static List<MarketProduct> products() {\n        List<MarketProduct> products = new ArrayList<>();\n\n        products.add(new MarketProduct(\"Heirloom Tomatoes\", \"Sunny Fields Farm\", 4.50, \"Produce\", \"Summer\", true));\n        products.add(new MarketProduct(\"Blueberry Jam\", \"Sweet Spoon Co.\", 6.99, \"Preserves\", \"Summer\", false));\n        products.add(new MarketProduct(\"Pasture Eggs (dozen)\", \"Happy Hens\", 5.25, \"Dairy/Eggs\", \"All\", true));\n        products.add(new MarketProduct(\"Sourdough Loaf\", \"Baker's Lane\", 7.00, \"Bakery\", \"All\", false));\n        products.add(new MarketProduct(\"Wildflower Honey\", \"Bee Kind Apiary\", 12.00, \"Honey\", \"Late Summer\", true));\n\n        products.add(new MarketProduct(\"Country Baguette\", \"Baker's Lane\", 4.25, \"Bakery\", \"All\", false));\n        products.add(new MarketProduct(\"Pumpkin Pie\", \"Baker's Lane\", 14.00, \"Bakery\", \"Fall\", false));\n        products.add(new MarketProduct(\"Strawberries\", \"Sunny Fields Farm\", 5.50, \"Produce\", \"Spring\", true));\n        products.add(new MarketProduct(\"Spinach Bunch\", \"Green Leaf Co.\", 2.50, \"Produce\", \"Spring\", true));\n        products.add(new MarketProduct(\"Goat Cheese\", \"Hilltop Dairy\", 8.75, \"Dairy\", \"Spring\", false));\n        products.add(new MarketProduct(\"Sweet Corn\", \"Sunny Fields Farm\", 3.00, \"Produce\", \"Summer\", true));\n        return products;\n    }\n}\n"
                   },
                   {
-                    "path": "FarmersMarketBookRun.java",
+                    "path": "src/main/java/FarmersMarketBookRun.java",
                     "content": "import java.util.List;\nimport java.util.Map;\n\n// Runs Code Block 9-21 with the book's product list (MarketData, from\n// Code Block 9-9).\n// The printed listing leaves the list empty; this runner calls the\n// listing's own methods and prints the results the same way.\npublic class FarmersMarketBookRun {\n    public static void main(String[] args) {\n        List<MarketProduct> products = MarketData.products();\n\n        Map<String, Double> nameToPrice = FarmersMarketApp.getNameToPriceMap(products);\n        System.out.println(\"\\nMap (name -> price): \" + nameToPrice.get(\"Strawberries\"));\n\n        Map<String, List<MarketProduct>> byCategory = FarmersMarketApp.groupByCategory(products);\n        System.out.println(\"\\nProducts by category: \");\n        byCategory.forEach((category, items) -> {\n            System.out.println(category + \":\");\n            items.forEach(item -> System.out.println(\"  \" + item.getName()));\n        });\n\n        String organicCsv = FarmersMarketApp.getCommaSeparatedOrganicNames(products);\n        System.out.println(\"\\nOrganic items: \" + organicCsv);\n\n        Map<String, Long> counts = FarmersMarketApp.countItemsPerCategory(products);\n        System.out.println(\"\\nCounts per category: \" + counts);\n\n        Map<Boolean, List<MarketProduct>> partitioned = FarmersMarketApp.partitionByOrganic(products);\n        System.out.println(\"\\nPartitioned by organic: \");\n        System.out.println(\"Organic: \" + partitioned.get(true).size());\n        System.out.println(\"Non-organic: \" + partitioned.get(false).size());\n    }\n}\n"
                   }
                 ]
@@ -9053,9 +9533,29 @@
                   "This listing adds five collector-based pipelines to the farmers' market app: one builds a name-to-price map, one groups products by category, one joins organic names into a single comma-separated string, one counts products per category, and one splits the list into organic and non-organic halves. Each pipeline ends with a Collectors call that gathers the streamed elements into a finished data structure."
                 ]
               },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
               "execution": {
                 "mode": "run",
-                "entrypoint": "FarmersMarketBookRun.java",
+                "commands": [
+                  [
+                    "mvn",
+                    "-q",
+                    "-DskipTests",
+                    "compile"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "FarmersMarketBookRun"
+                  ]
+                ],
                 "launch": {
                   "surface": "terminal"
                 }
@@ -9218,20 +9718,26 @@
                     "text": "This is the answer to the thread safety question: `collect` gives each thread its own container and combines them at the end, so nothing is shared. Had the pipeline instead added to an `ArrayList` from inside `forEach`, the parallel version would be a genuine race condition."
                   }
                 ],
-                "run": "javac -d out -sourcepath . FarmersMarketBookRun.java && java -cp out FarmersMarketBookRun"
+                "run": "mvn -q -DskipTests compile && java -cp target/classes FarmersMarketBookRun"
               },
               "scaffold": {
+                "projectRoot": "java-9",
+                "responsePath": "src/main/java/FarmersMarketApp.java",
                 "files": [
                   {
-                    "path": "MarketProduct.java",
+                    "path": "pom.xml",
+                    "content": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.aifirst</groupId>\n    <artifactId>farmers-market-app</artifactId>\n    <version>1.0-SNAPSHOT</version>\n    <properties>\n        <maven.compiler.source>17</maven.compiler.source>\n        <maven.compiler.target>17</maven.compiler.target>\n        <maven.compiler.release>17</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <junit.version>5.10.2</junit.version>\n    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.2.5</version>\n            </plugin>\n        </plugins>\n    </build>\n</project>"
+                  },
+                  {
+                    "path": "src/main/java/MarketProduct.java",
                     "fromExercise": "java-9-01"
                   },
                   {
-                    "path": "MarketData.java",
+                    "path": "src/main/java/MarketData.java",
                     "content": "import java.util.ArrayList;\nimport java.util.List;\n\n// The farmers' market product list from Code Block 9-9. Later listings in\n// Chapter 9 trim it to a comment (\"// Add products to list\"), so the runner\n// for each of those exercises takes the book's products from here.\npublic class MarketData {\n    public static List<MarketProduct> products() {\n        List<MarketProduct> products = new ArrayList<>();\n\n        products.add(new MarketProduct(\"Heirloom Tomatoes\", \"Sunny Fields Farm\", 4.50, \"Produce\", \"Summer\", true));\n        products.add(new MarketProduct(\"Blueberry Jam\", \"Sweet Spoon Co.\", 6.99, \"Preserves\", \"Summer\", false));\n        products.add(new MarketProduct(\"Pasture Eggs (dozen)\", \"Happy Hens\", 5.25, \"Dairy/Eggs\", \"All\", true));\n        products.add(new MarketProduct(\"Sourdough Loaf\", \"Baker's Lane\", 7.00, \"Bakery\", \"All\", false));\n        products.add(new MarketProduct(\"Wildflower Honey\", \"Bee Kind Apiary\", 12.00, \"Honey\", \"Late Summer\", true));\n\n        products.add(new MarketProduct(\"Country Baguette\", \"Baker's Lane\", 4.25, \"Bakery\", \"All\", false));\n        products.add(new MarketProduct(\"Pumpkin Pie\", \"Baker's Lane\", 14.00, \"Bakery\", \"Fall\", false));\n        products.add(new MarketProduct(\"Strawberries\", \"Sunny Fields Farm\", 5.50, \"Produce\", \"Spring\", true));\n        products.add(new MarketProduct(\"Spinach Bunch\", \"Green Leaf Co.\", 2.50, \"Produce\", \"Spring\", true));\n        products.add(new MarketProduct(\"Goat Cheese\", \"Hilltop Dairy\", 8.75, \"Dairy\", \"Spring\", false));\n        products.add(new MarketProduct(\"Sweet Corn\", \"Sunny Fields Farm\", 3.00, \"Produce\", \"Summer\", true));\n        return products;\n    }\n}\n"
                   },
                   {
-                    "path": "FarmersMarketBookRun.java",
+                    "path": "src/main/java/FarmersMarketBookRun.java",
                     "content": "import java.util.List;\n\n// Runs Code Block 9-29 with the book's product list (MarketData, from\n// Code Block 9-9).\n// The printed listing leaves the list empty; this runner calls the\n// listing's own method and prints the result the same way.\npublic class FarmersMarketBookRun {\n    public static void main(String[] args) {\n        List<MarketProduct> products = MarketData.products();\n\n        List<String> organicSummerNames = FarmersMarketApp.getOrganicSummerItemNamesSortedByPrice(products);\n        System.out.println(\"\\nOrganic summer items by price: \" + organicSummerNames);\n    }\n}\n"
                   }
                 ]
@@ -9255,9 +9761,29 @@
                   "This version of the farmers' market app swaps the sequential stream for a parallel one, so the filtering, sorting, and mapping work can be split across multiple threads. The result is the same ordered list of organic summer item names, priced low to high."
                 ]
               },
+              "dependencies": [
+                {
+                  "kind": "system-command",
+                  "package": "Maven",
+                  "command": "mvn"
+                }
+              ],
               "execution": {
                 "mode": "run",
-                "entrypoint": "FarmersMarketBookRun.java",
+                "commands": [
+                  [
+                    "mvn",
+                    "-q",
+                    "-DskipTests",
+                    "compile"
+                  ],
+                  [
+                    "java",
+                    "-cp",
+                    "target/classes",
+                    "FarmersMarketBookRun"
+                  ]
+                ],
                 "launch": {
                   "surface": "terminal"
                 }

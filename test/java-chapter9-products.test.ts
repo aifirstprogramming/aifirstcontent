@@ -12,7 +12,7 @@ function scaffoldFile(id: string, path: string): string | undefined {
 
 describe("Java chapter 9 farmers' market product list", () => {
   test("every trimmed listing runs on one identical copy of the book's products", () => {
-    const copies = RUNS_ON_BOOK_PRODUCTS.map((id) => scaffoldFile(id, "MarketData.java"));
+    const copies = RUNS_ON_BOOK_PRODUCTS.map((id) => scaffoldFile(id, "src/main/java/MarketData.java"));
     for (const [index, copy] of copies.entries())
       expect(copy, `${RUNS_ON_BOOK_PRODUCTS[index]} ships MarketData.java`).toBeString();
     expect(new Set(copies).size).toBe(1);
@@ -22,18 +22,19 @@ describe("Java chapter 9 farmers' market product list", () => {
     const listing = content.steps.find((step) => step.id === "java-9-03")!.response.split("\n");
     const bookProducts = listing.filter((line) => line.trim().startsWith("products.add("));
     expect(bookProducts).toHaveLength(11);
-    const copy = scaffoldFile("java-9-04", "MarketData.java")!.split("\n");
+    const copy = scaffoldFile("java-9-04", "src/main/java/MarketData.java")!.split("\n");
     expect(copy.filter((line) => line.trim().startsWith("products.add("))).toEqual(bookProducts);
   });
 
   test("each of those exercises runs the runner, not a stand-in", () => {
     for (const id of RUNS_ON_BOOK_PRODUCTS) {
       const step = content.steps.find((candidate) => candidate.id === id)!;
-      expect(step.execution.entrypoint, id).toBe("FarmersMarketBookRun.java");
+      expect(step.execution.commands?.at(-1), id).toEqual(["java", "-cp", "target/classes", "FarmersMarketBookRun"]);
       expect(step.scaffold?.files.map((file) => file.path).sort(), id).toEqual([
-        "FarmersMarketBookRun.java",
-        "MarketData.java",
-        "MarketProduct.java",
+        "pom.xml",
+        "src/main/java/FarmersMarketBookRun.java",
+        "src/main/java/MarketData.java",
+        "src/main/java/MarketProduct.java",
       ]);
     }
   });

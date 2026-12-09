@@ -155,6 +155,9 @@ describe("loading the real books", () => {
       ...["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "16", "11", "12", "13", "14", "15"].map((n) => `java-6-${n}`),
       // The chapter 7 library project (book order: Book, java-7-13, comes after java-7-02).
       ...["01", "02", "13", "03", "04", "05", "07", "08", "10", "11"].map((n) => `java-7-${n}`),
+      // The chapter 8 playlist and chapter 9 farmers' market projects (their prompts ask for a Maven subfolder).
+      ...["01", "02", "03", "04", "06", "08", "10", "11", "12"].map((n) => `java-8-${n}`),
+      ...["01", "02", "03", "04", "06", "07", "10", "09"].map((n) => `java-9-${n}`),
       "java-11-01",
       "java-11-02",
       "java-12-01",
