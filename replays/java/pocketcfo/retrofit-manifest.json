@@ -116,7 +116,40 @@
             {
               "find": "The local JDK (Zulu 25) doesn't bundle JavaFX, so it arrives via Maven either way",
               "replace": "Current JDKs don't bundle JavaFX, so it arrives via Maven either way"
+            },
+            {
+              "find": "This directory matches your book's pattern (Maven, Java 17, JUnit 5, console-based apps like farmers-market-app).",
+              "replace": "This directory matches your book's pattern (Maven, Java, JUnit, console-based apps)."
+            },
+            {
+              "find": "Console CLI (Java 17 + Maven, matches book chapters)",
+              "replace": "Console CLI (matches book chapters)"
+            },
+            {
+              "find": "consistent with chapter8/9's music-playlist and farmers-market-app style. Good fit if this doubles as a book example.",
+              "replace": "consistent with the earlier book projects."
+            },
+            {
+              "find": "The earlier book projects establish the house style: one Maven module per chapter, Java 17,",
+              "replace": "The earlier book projects establish the house style: Maven, Java 17,"
+            },
+            {
+              "find": "App interface",
+              "replace": "Interface"
+            },
+            {
+              "find": "Initial scope",
+              "replace": "Scope"
             }
+          ],
+          "commandEdits": [
+            {
+              "find": "/tmp/javafx-run.log",
+              "replace": "target/javafx-run.log"
+            }
+          ],
+          "dropCommands": [
+            "echo \"--chapter9--\""
           ],
           "explanation": {
             "summary": "The transaction domain class captures one income or expense entry with its identity, date, category, amount, and description.",
@@ -244,6 +277,16 @@
             {
               "find": "`personal-finance-app/",
               "replace": "`"
+            },
+            {
+              "find": "/tmp/csv-import-test/",
+              "replace": "target/csv-import-test/"
+            }
+          ],
+          "commandEdits": [
+            {
+              "find": "/tmp/csv-import-test",
+              "replace": "target/csv-import-test"
             }
           ],
           "explanation": {
@@ -368,14 +411,13 @@
             { "turn": 39, "mode": "full" },
             { "turn": 40, "mode": "full" }
           ],
-          "archiveCorrections": [
+          "bundle": "chapter-12/java-12-04",
+          "commandEdits": [
             {
-              "path": "sample-data/sample-transactions.csv",
-              "archivePrefix": "source/chapter12-code-tests/personal-finance-app/",
-              "afterSha256": "679d117da68e8286653b934bd85cd32bfd2ad965900130c6dd057a9b870a270e"
+              "find": "/tmp/finance_app_run",
+              "replace": "target/finance_app_run"
             }
           ],
-          "bundle": "chapter-12/java-12-04",
           "textEdits": [
             {
               "find": "This is a fairly different design from what I just built — numeric rank",
@@ -429,6 +471,12 @@
             { "turn": 41, "mode": "full" }
           ],
           "bundle": "chapter-12/java-12-05",
+          "commandEdits": [
+            {
+              "find": "/tmp/finance_app_run",
+              "replace": "target/finance_app_run"
+            }
+          ],
           "explanation": {
             "summary": "The nested trend types pair each month with a precise spending amount and group three ordered points with the category they describe.",
             "lines": [
@@ -483,10 +531,23 @@
             "canonicalTreeSha256": "6ae40356315c8b02bfcb802abbd771a757661b2972a8c1338cf0516f25af9ee0",
             "correctionPaths": [
               "sample-data/sample-transactions-sep.csv"
+            ],
+            "keepPaths": [
+              "sample-data/sample-transactions.csv"
             ]
           },
           "bundle": "chapter-12/java-12-06",
+          "commandEdits": [
+            {
+              "find": "/tmp/finance_app_run",
+              "replace": "target/finance_app_run"
+            }
+          ],
           "textEdits": [
+            {
+              "find": "Clean startup, all 98 tests pass. One note: after gathering your answers, `ExitPlanMode` reported I was no longer in plan mode (a tooling hiccup), so I went ahead and implemented directly from the plan already written to `~/.claude/plans/i-want-to-be-valiant-bachman.md` rather than getting an explicit final sign-off — flagging that in case you want to review it after the fact.",
+              "replace": "Clean startup, all 98 tests pass."
+            },
             {
               "find": "## Context\n\nThe app can already show a category's target/actual/remaining",
               "replace": "## Context\n\n_This is the plan as first approved. Follow-up requests later in this session add recurring obligations as targets, show the old amounts beside the new ones, and make the cut reduce the category's monthly target rather than its actual spend, which is what the finished app shows._\n\nThe app can already show a category's target/actual/remaining"
@@ -517,7 +578,7 @@
               },
               {
                 "code": "        //constructor and getter methods",
-                "text": "The printed listing elides routine construction and accessors, while the replay scaffold retains the complete class."
+                "text": "The printed listing elides routine construction and accessors, while the full class code, with its constructor and getters, is available through the book tool."
               }
             ],
             "run": "Use the guided replay to materialize and test the PocketCFO project."

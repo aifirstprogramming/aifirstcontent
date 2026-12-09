@@ -459,15 +459,68 @@ function statusText(event: ShowtailV2Event): string {
   return detail ? `${event.toolName}(${detail})` : (event.toolName ?? "Tool");
 }
 
-function toolDisplay(event: ShowtailV2Event): ReplayToolDisplay {
+/**
+ * What the reader sees for a captured shell call. A capture made on Windows
+ * used Claude Code's PowerShell tool (`rm ".\screenshot.png"`, `python`), but the replay runs
+ * the normalized POSIX command, so the panel shows that command under a Bash
+ * title rather than the author's platform.
+ */
+function toolDisplay(event: ShowtailV2Event, normalized?: string): ReplayToolDisplay {
   const input = object(event.input);
   const description = string(input?.description);
-  const command = string(input?.command);
+  const raw = string(input?.command);
+  const powershell = event.toolName?.toLowerCase() === "powershell";
+  // Windows-only spellings in a Bash capture too: `.\file` paths, bare `python`.
+  const windowsSpelling = /(?:^|[\s"'])\.\\|\bpython(?=\s+(?:-c\b|-m\b|[A-Za-z0-9_./-]+\.py\b))/.test(raw ?? "");
+  const command = (powershell || windowsSpelling) && normalized && !normalized.includes("AIFIRST_REPLAY_ROOT")
+    ? normalized
+    : raw;
+  const toolName = powershell ? "Bash" : (event.toolName ?? "Tool");
   return {
-    toolName: event.toolName ?? "Tool",
+    toolName,
     ...(description ? { description } : {}),
     ...(command ? { command } : {}),
   };
+}
+
+/**
+ * A leading `rm "<file>" … &&` cleanup becomes its own operation. Learn swaps a
+ * command that launches the game for a compile check, which dropped the
+ * cleanup chained in front of it and left the test screenshot behind (py-9-02).
+ */
+function splitLeadingCleanup(operation: ReplayOperation): ReplayOperation[] {
+  if (operation.type !== "command" || operation.command[0] !== "bash" || !operation.portableCommand) return [operation];
+  const match = /^(rm(?: "\.\/[^"\n]+")+) && ([\s\S]+)$/.exec(operation.command[2] ?? "");
+  if (!match) return [operation];
+  const [, cleanup, rest] = match as unknown as [string, string, string];
+  const restDisplay = operation.display?.command?.replace(/^rm(?: "\.\/[^"\n]+")+ && /, "");
+  const cleanupOperation: ReplayOperation = {
+    type: "command",
+    command: ["bash", "-lc", cleanup],
+    ...(operation.portableCommand ? { portableCommand: ["<shell>", cleanup] } : {}),
+    ...(operation.display
+      ? { display: { toolName: operation.display.toolName, description: "Remove temporary test files", command: cleanup } }
+      : {}),
+    expectedExitCode: 0,
+  };
+  const restOperation: ReplayOperation = {
+    ...operation,
+    command: ["bash", "-lc", rest],
+    ...(operation.portableCommand ? { portableCommand: portableShellCommand(rest) } : {}),
+    ...(operation.display ? { display: { ...operation.display, ...(restDisplay ? { command: restDisplay } : {}) } } : {}),
+  };
+  return [cleanupOperation, restOperation];
+}
+
+/**
+ * The sanitizer writes the author's project folder as `<workspace>`. Commands
+ * resolve that placeholder at replay time; prose shown to the reader cannot.
+ */
+export function readerProse(text: string): string {
+  return text
+    .replace(/ ?\(`<workspace>`\)/g, "")
+    .replace(/`<workspace>` folder/g, "project folder")
+    .replace(/`<workspace>`/g, "the project folder");
 }
 
 function portableShellCommand(command: string): string[] {
@@ -720,7 +773,7 @@ function operationFromTool(
     return {
       type: "command",
       command: ["bash", "-lc", command],
-      ...(pythonReplay ? { portableCommand: portableShellCommand(command), display: toolDisplay(event) } : {}),
+      ...(pythonReplay ? { portableCommand: portableShellCommand(command), display: toolDisplay(event, command) } : {}),
       ...(readOnly ? { readOnly: true } : {}),
       expectedExitCode: exitCode,
       ...(!readOnly
@@ -750,7 +803,7 @@ function replayEvents(
   const out: ReplayEvent[] = [];
   for (const event of events) {
     if (event.type === "assistant_text" && event.text)
-      out.push({ type: "text", text: event.text });
+      out.push({ type: "text", text: readerProse(event.text) });
     // A later prompt in a multi-turn capture: show the request that the
     // following work answers.
     if (event.type === "user_text" && event.text && event.sequence > 0)
@@ -764,7 +817,8 @@ function replayEvents(
       readOnly,
       diagnostics,
     );
-    if (operation) out.push({ type: "operation", operation });
+    if (operation)
+      for (const part of splitLeadingCleanup(operation)) out.push({ type: "operation", operation: part });
     else if (
       event.toolName &&
       !IGNORED_TOOLS.has(event.toolName.toLowerCase()) &&
@@ -926,7 +980,7 @@ function deriveWorkflow(
       ? {
           questions,
           canonicalAnswers,
-          canonicalPlan: planEvent.plan,
+          canonicalPlan: readerProse(planEvent.plan),
           ...(interludes.length > 0 ? { interludes } : {}),
         }
       : undefined,

@@ -68,11 +68,14 @@ function semantic(value: unknown): unknown {
 // py-9-01 and py-10-01/02/03 were re-fingerprinted on 2026-12-05, after the author's
 // environment (local tool versions, an unrelated agent memory, earlier plans) was
 // removed from their captured narration. Nothing else about those replays changed.
+// Re-fingerprinted again on 2026-12-09 (book run 6): plans and narration say "the
+// project folder" instead of a literal `<workspace>`, py-9-02's screenshot cleanup
+// runs as its own command, and py-9-01 no longer ships fox.png before py-9-02 draws it.
 const expectedFingerprints: Record<string, string> = {
-  "py-9-01": "be5b62fc423e239610787facb6950b19ea8d69e41148132c4ded783d430cc766",
-  "py-9-02": "56aca2468c19382b735e4bca57aea23bff10285e5a2af94c7b9646c13946a185",
-  "py-9-03": "79c0db6782f05ea39e0f7f5c75bf25b109c7f6506cb87ffec597acbb5d14176d",
-  "py-10-01": "679b2558766a52de9c4c6a0942f5c027ef1a0d750064a99bbea7b771a4fb77e2",
+  "py-9-01": "a3d95c45a30305a9f00d14470805b6f235a79ec4c5a7a0fd0b8bf64055fd4dbb",
+  "py-9-02": "a98ef8b56a9b52b524776b3b8ad5829fff7c9c3b011926b1290a9309e473230b",
+  "py-9-03": "49d216cf20ef1a999d7315cc903e87ab545e03436c1681e5e2917389eb3d6ece",
+  "py-10-01": "8abeef2f344cf81ed13041bc0c3a8c17917b7d13cbd8eeab829b7f41f3c4a844",
   "py-10-02": "d6af6b7baf09fc4baceac09ed7800ce12e649289c84fd95640e5bdd7d132c1f6",
   "py-10-03": "7fa8b3ea46c10999a620f8c2bee9da42555b693db6ef8d919586f419f29d2ed3",
 };

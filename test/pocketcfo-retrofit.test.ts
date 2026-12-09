@@ -207,7 +207,7 @@ describe("PocketCFO Java chapter retrofit", () => {
     }
   });
 
-  test("uses the final numeric-priority plan and audits the uncaptured CSV correction", () => {
+  test("uses the final numeric-priority plan and keeps the book's sample CSV", () => {
     const priorityExercise = exercises.find((exercise) => exercise.id === "java-12-04")!;
     expect(priorityExercise.segments.map((segment) => segment.turn)).toEqual([
       29, 30, 32, 33, 34, 36, 38, 39, 40,
@@ -223,16 +223,29 @@ describe("PocketCFO Java chapter retrofit", () => {
         "utf8",
       ),
     );
-    expect(audit.corrections).toEqual([
-      {
-        path: "sample-data/sample-transactions.csv",
-        beforeSha256: "435ce49dccacac0bfd38a4e7ee545301da88ba4e561e49a1d0a75bc01099d362",
-        afterSha256: "679d117da68e8286653b934bd85cd32bfd2ad965900130c6dd057a9b870a270e",
-      },
-    ]);
-    expect(audit.outputs.sourceTreeSha256).toBe(
-      "3ba9a1e38da62e7bbd3dd59adb618b0e727bfc14e563f294d02405bf943f29c1",
-    );
+    // The archive holds a later, uncaptured edit of the sample CSV by the author
+    // (different paychecks and categories). It is not replayed: the reader keeps
+    // java-12-02's file, which is Code Block 12-9 and gives Fig 12-5's totals.
+    expect(audit.corrections).toEqual([]);
+    const csv = (id: string) =>
+      readFileSync(join(dirname(manifestPath), exercises.find((exercise) => exercise.id === id)!.bundle, "bundle", "source", "sample-data", "sample-transactions.csv"), "utf8");
+    for (const id of ["java-12-04", "java-12-05", "java-12-06"]) expect(csv(id), id).toBe(csv("java-12-02"));
+    expect(csv("java-12-02")).toContain("2026-08-01,2500.00,August paycheck,Salary");
+  });
+
+  test("replays speak to the reader's workspace, not the author's", () => {
+    const authorOnly = /farmers-market-app|music-playlist|chapter ?[89]\b|chapter8\/9|--chapter|Maven module per chapter|book example|\.claude\/plans|tooling hiccup/i;
+    for (const exercise of exercises) expect(JSON.stringify(target(exercise.id).replay), exercise.id).not.toMatch(authorOnly);
+    for (const question of target("java-11-01").replay?.workflow?.questions ?? [])
+      expect(question.header, question.id).not.toMatch(/^(?:Initial scop|App interfac)$/);
+  });
+
+  test("replays write their logs and scratch files inside the project, not /tmp", () => {
+    for (const exercise of exercises) {
+      const commands = (target(exercise.id).replay?.events ?? []).flatMap((event) =>
+        event.type === "operation" && event.operation.type === "command" ? [event.operation.command.join(" ")] : []);
+      for (const command of commands) expect(command, exercise.id).not.toContain("/tmp/");
+    }
   });
 
   test("recovers the reallocation approval and verifies the new final checkpoint", () => {

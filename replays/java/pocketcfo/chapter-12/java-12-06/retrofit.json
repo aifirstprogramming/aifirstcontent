@@ -41,7 +41,10 @@
   },
   "checkpoint": {
     "label": "chapter-12-final",
-    "canonicalTreeSha256": "6ae40356315c8b02bfcb802abbd771a757661b2972a8c1338cf0516f25af9ee0"
+    "canonicalTreeSha256": "6ae40356315c8b02bfcb802abbd771a757661b2972a8c1338cf0516f25af9ee0",
+    "keptPaths": [
+      "sample-data/sample-transactions.csv"
+    ]
   },
   "corrections": [
     {
@@ -79,7 +82,7 @@
     "workspacePathsNormalized": true
   },
   "outputs": {
-    "reportSha256": "4cbd4a3e2d3c38ad5c4baa9bba3a55b06357de9003b61ca8ed2c066aaff53dd0",
-    "sourceTreeSha256": "9639501b0ac6015eaf8415f5854f0f6d3323b1e7110aec2db1f1c5d40cfc3f8e"
+    "reportSha256": "ffeb00efa382cb6d7f2ffd28f16241534b29a2ef58186dfdfa0ea6b439d3ccdc",
+    "sourceTreeSha256": "fe29fa615bbda91893a58f538827fa5adea8c2c19c80833f4ab94035ce248edd"
   }
 }

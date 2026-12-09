@@ -190,6 +190,12 @@ Two conventions make this possible, one per book:
   structure: a prompt always precedes the listing it generated, so the scraper
   anchors on listings and walks *back*.
 
+When our code differs from the book's on purpose, record that on the exercise or
+step as `bookCode: { "sha256": …, "reason": … }`, where `sha256` hashes the book's
+listing after the scraper's normalization (`bookCodeSha256` in
+`scripts/lib/classify.ts`). The scraper then reports it as `kept` instead of
+drift, until the book's listing changes.
+
 Some classes are reported and never applied, even with `--write`:
 `retired-in-book` (a retired exercise whose prompt the book still prints),
 `output?` (a shipped response that reads like program output rather than code),

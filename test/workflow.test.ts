@@ -61,8 +61,9 @@ describe("interactive replay workflows", () => {
   test("stores the fox follow-up as a direct deterministic replay", () => {
     expect(fox.prompt).toBe("The game currently has no enemies. Add a fox to the game.");
     expect(fox.replay!.workflow).toBeUndefined();
-    expect(fox.replay!.operations).toHaveLength(8);
-    expect(operationCounts(fox.replay!.events)).toEqual({ read: 8, edit: 16, command: 4 });
+    expect(fox.replay!.operations).toHaveLength(9);
+    // The test screenshot's cleanup runs on its own, ahead of the game launch it was chained to.
+    expect(operationCounts(fox.replay!.events)).toEqual({ read: 8, edit: 16, command: 5 });
     expect(fox.replay!.completionText).toContain("Added two foxes");
   });
 

@@ -51,13 +51,7 @@
     "responsePath": "src/main/java/com/example/finance/Category.java",
     "responseMatch": "excerpt"
   },
-  "corrections": [
-    {
-      "path": "sample-data/sample-transactions.csv",
-      "beforeSha256": "435ce49dccacac0bfd38a4e7ee545301da88ba4e561e49a1d0a75bc01099d362",
-      "afterSha256": "679d117da68e8286653b934bd85cd32bfd2ad965900130c6dd057a9b870a270e"
-    }
-  ],
+  "corrections": [],
   "normalizations": [
     {
       "id": "relocate-month-aware-goal-contribution-helper",
@@ -88,7 +82,7 @@
     "workspacePathsNormalized": true
   },
   "outputs": {
-    "reportSha256": "01e97046872a908435b734408c0b5a595b9562596507a9f94e26469f6a125a1f",
-    "sourceTreeSha256": "3ba9a1e38da62e7bbd3dd59adb618b0e727bfc14e563f294d02405bf943f29c1"
+    "reportSha256": "2e1b9131780d3f7b8667cefd512dbe1f966f319b2da0a747f700eb152be8ad5e",
+    "sourceTreeSha256": "b7cf759bdcb765fd0eb6266988b077694ea87f2f9d848cfd262f55d92ecebcac"
   }
 }

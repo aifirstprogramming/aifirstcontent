@@ -601,9 +601,10 @@ describe("Showtail v2 replay derivation", () => {
         type: "command",
         command: ["bash", "-lc", 'cd "." && python3 main.py'],
         portableCommand: ["<shell>", 'cd "." && <python> main.py'],
+        // The panel shows what runs, not the author's Windows spelling.
         display: {
           toolName: "Bash",
-          command: 'cd "C:\\Users\\author\\demo" && python main.py',
+          command: 'cd "." && python3 main.py',
         },
         expectedExitCode: 0,
         expectedStderr: "",

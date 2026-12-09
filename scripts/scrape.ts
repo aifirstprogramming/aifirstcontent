@@ -50,6 +50,7 @@ function shippedSteps(filename: string): ShippedStep[] {
             title: ex.title,
             status: ex.status,
             ...(ex.bookPrompt === false ? { bookPrompt: false as const } : {}),
+            ...(st.bookCode ? { bookCode: st.bookCode } : {}),
           });
         }
       }

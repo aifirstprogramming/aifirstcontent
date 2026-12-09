@@ -202,7 +202,9 @@ describe("Python chapter 10 Showtail retrofit", () => {
       const embedded = (target(id).scaffold?.files ?? [])
         .filter((file) => file.contentBase64 !== undefined)
         .sort((left, right) => left.path.localeCompare(right.path));
-      expect(embedded.map((file) => file.path)).toEqual(names.map((name) => `assets/${name}`));
+      // py-9-01's assets_gen.py draws no fox yet; py-9-02 adds fox.png.
+      const expected = names.filter((name) => id !== "py-9-01" || name !== "fox.png");
+      expect(embedded.map((file) => file.path), id).toEqual(expected.map((name) => `assets/${name}`));
       for (const file of embedded) {
         expect(Buffer.from(file.contentBase64!, "base64")).toEqual(
           readFileSync(join(assetRoot, file.path.replace(/^assets\//, ""))),

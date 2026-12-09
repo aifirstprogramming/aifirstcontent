@@ -1,0 +1,33 @@
+{
+  "summary": "This version of the farmers' market app adds stream steps that shape results: the vendor list is deduplicated and sorted alphabetically, and one vendor's menu is cut down to a short list of entries.",
+  "lines": [
+    {
+      "code": "                .sorted(Comparator.comparingDouble(MarketProduct::getPrice))",
+      "text": "This sorting step was already part of the original organic-summer stream, which is why its output is unchanged; it orders the matching products from cheapest to most expensive without touching the original list."
+    },
+    {
+      "code": "                .distinct()",
+      "text": "Several products share a vendor, so the mapped vendor names repeat. The distinct step keeps only the first occurrence of each name, which is how a plain list ends up holding unique values like a set would."
+    },
+    {
+      "code": "                .sorted()",
+      "text": "With no comparator supplied, sorted falls back to the natural order of the elements, which for strings is alphabetical. That is why the vendors print in A-to-Z order."
+    },
+    {
+      "code": "                .sorted(Comparator.comparing(MarketProduct::getName))",
+      "text": "Sorting happens while the elements are still MarketProduct objects, so the comparator can reach the name through a getter. Once the next step turns them into display strings, that structure is gone."
+    },
+    {
+      "code": "                .limit(2)",
+      "text": "The prompt asked for three results, but the generated code limits to two, so Baker's Lane shows only Country Baguette and Pumpkin Pie while Sourdough Loaf is dropped. Always read the number the AI wrote back against the number you asked for."
+    },
+    {
+      "code": "        List<Double> discountedPrices = getDiscountedPricesForVendor(products, vendor, 0.10);",
+      "text": "The discount stream is a separate pipeline, so it still sees all three Baker's Lane products; the limit applied to the menu does not change the underlying list."
+    }
+  ],
+  "scaffoldFiles": [],
+  "entrypoint": "src/main/java/FarmersMarketBookRun.java",
+  "stdin": "",
+  "expectsUncaughtException": false
+}
