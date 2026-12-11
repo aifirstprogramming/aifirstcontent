@@ -255,6 +255,13 @@ export interface ScaffoldFile {
   contentBase64?: string;
   /** Reuse another exercise's response, so the two cannot drift apart. */
   fromExercise?: string;
+  /**
+   * The book prints this file as a second listing for the same prompt (Java CB 8-17's
+   * EmergencyRoomApp after CB 8-16's Patient). The response stays the first listing;
+   * IDE surfaces offer this file alongside it, because the reader needs it to run the
+   * example. Only set on files with inline `content`.
+   */
+  printed?: boolean;
 }
 
 /** A package that must be importable before a Python exercise starts. */
