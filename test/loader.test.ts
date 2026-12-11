@@ -179,6 +179,26 @@ describe("loading the real books", () => {
     expect(content.examples.filter((example) => example.dependencies).map((example) => example.id))
       .toEqual([...mavenIds, ...pygameIds]);
   });
+
+  it("marks the app classes the book prints after a domain class as printed scaffold files", () => {
+    // One prompt, two printed listings: the response is the domain class and the
+    // app class lives in the scaffold. IDE surfaces show printed files to the reader.
+    const printed = content.steps.flatMap((step) =>
+      (step.scaffold?.files ?? []).filter((file) => file.printed).map((file) => `${step.id}:${file.path}`));
+    expect(printed).toEqual([
+      "java-8-13:EmergencyRoomApp.java",
+      "java-9-05:WeatherApp.java",
+      "java-9-08:SportsTeamStatsApp.java",
+    ]);
+    for (const step of content.steps) {
+      for (const file of step.scaffold?.files ?? []) {
+        if (file.printed) {
+          expect(typeof file.content).toBe("string");
+          expect(step.execution.entrypoint).toBe(file.path);
+        }
+      }
+    }
+  });
 });
 
 describe("strict mode", () => {

@@ -220,6 +220,9 @@ try {
       const sources = [file.content, file.contentBase64, file.fromExercise]
         .filter((value) => value !== undefined).length;
       if (sources !== 1) fail(`${step.id} scaffold file ${file.path} must have exactly one content source`);
+      if (file.printed && typeof file.content !== "string") {
+        fail(`${step.id} scaffold file ${file.path} is marked printed but has no inline content`);
+      }
       if (file.contentBase64 !== undefined) {
         const decoded = Buffer.from(file.contentBase64, "base64");
         if (decoded.length === 0 || decoded.toString("base64") !== file.contentBase64) {

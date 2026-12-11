@@ -668,6 +668,10 @@
               "fromExercise": {
                 "type": "string",
                 "description": "Reuse another exercise's response as this file's content, so the two cannot drift apart. Mutually exclusive with content and contentBase64."
+              },
+              "printed": {
+                "type": "boolean",
+                "description": "True when the book prints this file as a listing for the same prompt (Java CB 8-17's EmergencyRoomApp after CB 8-16's Patient). IDE surfaces offer it alongside the response, since the reader needs it to run the example. Only for files with inline content."
               }
             }
           }
