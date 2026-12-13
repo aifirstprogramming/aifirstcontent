@@ -4679,11 +4679,11 @@
                 "}"
               ],
               "explanation": {
-                "summary": "These JUnit tests for the TrafficLight class all pass, but each one is written badly on purpose, as Code Block 6-18 shows: one test checks the whole cycle at once, one only checks that a colour exists, and one copies the class's own logic to work out what it expects. The next prompt asks the AI to fix them.",
+                "summary": "These JUnit tests for the TrafficLight class all pass, but each one is written badly on purpose, as Code Block 6-18 shows: one test checks the whole cycle at once, one only checks that a color exists, and one copies the class's own logic to work out what it expects. The next prompt asks the AI to fix them.",
                 "lines": [
                   {
                     "code": "    void checksTooManyThingsAtOnce() {",
-                    "text": "This test checks the starting colour, the stop rule and two advances in one method, so when it fails you cannot tell which behaviour broke."
+                    "text": "This test checks the starting color, the stop rule and two advances in one method, so when it fails you cannot tell which behavior broke."
                   },
                   {
                     "code": "        assertTrue(!light.isStopRequired());",
@@ -4691,11 +4691,11 @@
                   },
                   {
                     "code": "        assertNotNull(light.getColor());",
-                    "text": "Checking only that the colour is not null passes for any colour at all, so this test would not notice if the light started on green."
+                    "text": "Checking only that the color is not null passes for any color at all, so this test would not notice if the light started on green."
                   },
                   {
                     "code": "            if (\"Red\".equals(expectedColor)) {",
-                    "text": "Rebuilding the colour cycle inside the test means any mistake in that logic is repeated here, so the test agrees with the class instead of checking it."
+                    "text": "Rebuilding the color cycle inside the test means any mistake in that logic is repeated here, so the test agrees with the class instead of checking it."
                   }
                 ],
                 "run": "mvn -q test"
@@ -5884,6 +5884,10 @@
                   {
                     "code": "        for (Book book : fantasyBooks) {",
                     "text": "A second loop prints the subset, and passing the Book straight to println works because the Book class defines a toString method that formats its own details."
+                  },
+                  {
+                    "code": "        // Display books, display count, get first book",
+                    "text": "The earlier work from this chapter is collapsed into comments here to keep the listing short, as in the book, so running this version prints only the Fantasy books."
                   }
                 ],
                 "run": "mvn -q -DskipTests compile && java -cp target/classes Library"
@@ -6103,6 +6107,10 @@
                   {
                     "code": "        for (String genre : genres) {",
                     "text": "The loop variable is declared as String here because that is what this list contains — using Book would not compile."
+                  },
+                  {
+                    "code": "        // Find all Fantasy books, print Fantasy books",
+                    "text": "The earlier work from this chapter is collapsed into comments here to keep the listing short, as in the book, so running this version prints only the genres. The book list and \"Total number of books\" lines in Code Block 7-19 come from the full program, with that earlier code still in place."
                   }
                 ],
                 "run": "mvn -q -DskipTests compile && java -cp target/classes Library"
@@ -6229,7 +6237,7 @@
                   },
                   {
                     "code": "        // Find all Fantasy books, print Fantasy books",
-                    "text": "The earlier work from this chapter is collapsed into comments here to keep the listing short; the point of this exercise is the genre collection above, not a rerun of the filtering code."
+                    "text": "The earlier work from this chapter is collapsed into comments here to keep the listing short; the point of this exercise is the genre collection above, not a rerun of the filtering code. Running this version prints only the genres; the book list and \"Total number of books\" lines in Code Block 7-21 come from the full program, with that earlier code still in place."
                   }
                 ],
                 "run": "mvn -q -DskipTests compile && java -cp target/classes Library"

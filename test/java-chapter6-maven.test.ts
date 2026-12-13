@@ -89,4 +89,9 @@ describe("AI First Java Chapter 6 Maven progression", () => {
     expect(failedOnlyAssertions("[ERROR] COMPILATION ERROR :\n[ERROR] /x/ThermostatApp.java:[3,33] constructor")).toBe(false);
     expect(failedOnlyAssertions("[ERROR] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0")).toBe(false);
   });
+
+  test("java-6-11's explanation uses the book's American spelling (book run 7, java 6.3)", () => {
+    const explanation = JSON.stringify(content.steps.find((step) => step.id === "java-6-11")!.explanation);
+    expect(explanation).not.toMatch(/colour|behaviour/i);
+  });
 });

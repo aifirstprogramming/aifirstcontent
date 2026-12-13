@@ -48,4 +48,14 @@ describe("AI First Java Chapter 7 library project", () => {
       }
     }
   });
+
+  test("explanations of collapsed listings say the earlier code is in comments (book run 7, java 7.1)", () => {
+    // CB 7-16/7-19/7-21 show output from the full program; the reader runs the
+    // collapsed listing, so the explanation has to say why less is printed.
+    for (const id of ["java-7-05", "java-7-07", "java-7-08"]) {
+      const text = content.steps.find((step) => step.id === id)!.explanation!.lines.map((line) => line.text).join(" ");
+      expect(text, id).toContain("collapsed into comments");
+      expect(text, id).toContain("prints only");
+    }
+  });
 });

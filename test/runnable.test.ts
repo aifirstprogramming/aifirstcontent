@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { join } from "node:path";
 import { loadFromDirectory } from "../src/loader";
+import { exercisePath } from "../src/filenames";
 
 /**
  * Invariants about how an exercise is run.
@@ -66,6 +67,19 @@ describe("how exercises are run", () => {
   it("gives every published step a run line", () => {
     for (const step of content.steps) {
       expect(step.explanation?.run, `${step.id} has no run line`).toBeTruthy();
+    }
+  });
+
+  it("runs py-4-12 and py-4-13 against the program the reader already has (book run 7, py 4.7)", () => {
+    // The book adds these lines to the earlier program, so the scaffold reuses
+    // that program's own file instead of writing an identical copy beside it.
+    for (const [id, from] of [["py-4-12", "py-4-11"], ["py-4-13", "py-4-06"]] as const) {
+      const step = content.steps.find((candidate) => candidate.id === id)!;
+      const earlier = content.steps.find((candidate) => candidate.id === from)!;
+      const reused = step.scaffold!.files.find((file) => file.fromExercise === from)!;
+      expect(reused.path, id).toBe(exercisePath(content.examples.find((example) => example.id === from)!, earlier));
+      const runner = step.scaffold!.files.find((file) => file.path === step.execution.entrypoint)!;
+      expect(runner.content, id).toContain(`runpy.run_path("${reused.path}")`);
     }
   });
 });
