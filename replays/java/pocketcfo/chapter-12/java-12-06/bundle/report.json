@@ -420,7 +420,7 @@
           "sequence": 26,
           "type": "assistant_text",
           "timestamp": "2026-09-04T15:26:16.941Z",
-          "text": "All 98 tests pass. Let's do a final launch check against real data."
+          "text": "All 98 tests pass. Let's do a final launch check."
         },
         {
           "sequence": 27,

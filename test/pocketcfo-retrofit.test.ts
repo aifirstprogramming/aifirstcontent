@@ -292,6 +292,14 @@ describe("PocketCFO Java chapter retrofit", () => {
       .toContain("savings goals, and obligations");
   });
 
+  test("replies don't claim checks on the reader's data or name the authors' month (book run 7, java 12.19)", () => {
+    // The replay never reads the reader's data files, and their transactions need not be in August 2026.
+    for (const exercise of exercises)
+      expect(JSON.stringify(target(exercise.id).replay), exercise.id).not.toMatch(
+        /against (your |the )?real data|your real data|real transaction data|August 2026 on the month selector/,
+      );
+  });
+
   test("recovers the reallocation approval and verifies the new final checkpoint", () => {
     const finalExercise = exercises.at(-1)!;
     expect(finalExercise.id).toBe("java-12-06");

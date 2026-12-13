@@ -221,6 +221,16 @@
           "dropCommands": [
             "~/.personal-finance-app/"
           ],
+          "textEdits": [
+            {
+              "find": "Now let's verify the migration against the real data file:",
+              "replace": "Now let's verify the migration with the app's data file:"
+            },
+            {
+              "find": ", and I verified directly against your real data file that it loads the old format without loss or corruption before relaunching.",
+              "replace": "."
+            }
+          ],
           "explanation": {
             "summary": "The repository replaces the transaction with the matching id and then persists the revised collection.",
             "lines": [
@@ -489,6 +499,26 @@
             {
               "find": "That makes sense — you want \"Spend Rank\" computed against *all* your categories",
               "replace": "The aim is a \"Spend Rank\" computed against *all* your categories"
+            },
+            {
+              "find": "Let's verify the app launches cleanly against your real data.",
+              "replace": "Let's verify the app launches cleanly."
+            },
+            {
+              "find": "clean startup against your real data.",
+              "replace": "clean startup."
+            },
+            {
+              "find": "One reminder from before still applies: to see non-zero, meaningful ranks against your real data, make sure you're viewing August 2026 on the month selector, since that's where your transactions live.",
+              "replace": "To see non-zero, meaningful ranks, choose a month that has transactions on the month selector."
+            },
+            {
+              "find": "Let's do a final launch check against real data.",
+              "replace": "Let's do a final launch check."
+            },
+            {
+              "find": "Same reminder as before: navigate to August 2026 on the month selector to see this against your real transaction data.",
+              "replace": "To see this with data, choose a month that has transactions on the month selector."
             }
           ],
           "explanation": {
@@ -534,6 +564,16 @@
             {
               "find": "/tmp/finance_app_run",
               "replace": "target/finance_app_run"
+            }
+          ],
+          "textEdits": [
+            {
+              "find": "Let's do a final launch check against real data.",
+              "replace": "Let's do a final launch check."
+            },
+            {
+              "find": "clean startup against real data.",
+              "replace": "clean startup."
             }
           ],
           "explanation": {
@@ -627,6 +667,10 @@
             {
               "find": "Clean startup, all 98 tests pass. One note: after gathering your answers, `ExitPlanMode` reported I was no longer in plan mode (a tooling hiccup), so I went ahead and implemented directly from the plan already written to `~/.claude/plans/i-want-to-be-valiant-bachman.md` rather than getting an explicit final sign-off — flagging that in case you want to review it after the fact.",
               "replace": "Clean startup, all 98 tests pass."
+            },
+            {
+              "find": "Let's do a final launch check against real data.",
+              "replace": "Let's do a final launch check."
             },
             {
               "find": "## Context\n\nThe app can already show a category's target/actual/remaining",

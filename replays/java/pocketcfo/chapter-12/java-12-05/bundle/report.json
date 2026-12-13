@@ -627,7 +627,7 @@
           "sequence": 35,
           "type": "assistant_text",
           "timestamp": "2026-09-02T16:41:10.289Z",
-          "text": "All 93 tests pass. Let's do a final launch check against real data."
+          "text": "All 93 tests pass. Let's do a final launch check."
         },
         {
           "sequence": 36,
@@ -660,7 +660,7 @@
           "sequence": 38,
           "type": "assistant_text",
           "timestamp": "2026-09-02T16:41:33.127Z",
-          "text": "Clean startup, all 93 tests pass. Implementation complete:\n\n**What was built:**\n- `CategoryTrendService` — computes each non-income category's actual spend across 3 months (the selected month and the two before it), reusing `BudgetService.categoryTotals()`.\n- **Categories tab**: new \"Category Trends (last 3 months)\" section with a multi-select list of categories next to a live-updating text panel. Selecting categories renders lines like `Groceries:  Jun $310.00  →  Jul $340.00 ^  →  Aug $290.00 v`, updating immediately as you (de)select, and shifting its 3-month window whenever you navigate months via the nav bar.\n\n**Verified:** `mvn test` — 93/93 pass (4 new tests covering ordering, zero-defaulting for months with no transactions, income-only exclusion, and year-boundary handling); `mvn javafx:run` — clean startup against real data."
+          "text": "Clean startup, all 93 tests pass. Implementation complete:\n\n**What was built:**\n- `CategoryTrendService` — computes each non-income category's actual spend across 3 months (the selected month and the two before it), reusing `BudgetService.categoryTotals()`.\n- **Categories tab**: new \"Category Trends (last 3 months)\" section with a multi-select list of categories next to a live-updating text panel. Selecting categories renders lines like `Groceries:  Jun $310.00  →  Jul $340.00 ^  →  Aug $290.00 v`, updating immediately as you (de)select, and shifting its 3-month window whenever you navigate months via the nav bar.\n\n**Verified:** `mvn test` — 93/93 pass (4 new tests covering ordering, zero-defaulting for months with no transactions, income-only exclusion, and year-boundary handling); `mvn javafx:run` — clean startup."
         }
       ],
       "aiOutputs": [],

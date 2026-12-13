@@ -8501,7 +8501,7 @@
           "sequence": 430,
           "type": "assistant_text",
           "timestamp": "2026-08-14T18:48:35.172Z",
-          "text": "All 35 tests pass. Now let's verify the migration against the real data file:"
+          "text": "All 35 tests pass. Now let's verify the migration with the app's data file:"
         },
         {
           "sequence": 431,
@@ -8541,7 +8541,7 @@
           "sequence": 434,
           "type": "assistant_text",
           "timestamp": "2026-08-14T18:49:16.105Z",
-          "text": "Done. Summary of what changed:\n\n- **`RecurringObligation`** no longer has a `categoryName` field — an obligation's own name *is* its category now, so there's nothing left to duplicate.\n- **Obligations tab** dropped the \"Category\" picker and column entirely — just name, amount, interval, dates, notes, and paid-to-date.\n- **Monthly-equivalent rollup** (the smoothed \"you're effectively spending $X/month on this\" number that feeds over-budget warnings) still works — it now keys off the obligation's own name instead of a separately-assigned category.\n- **Category delete guard** now correctly blocks deleting a category that's backing an obligation (checking the obligation's own name instead of the old field).\n- **Data migration**: your existing file still has the old 8-column format with `categoryName` — the loader now handles both the old and new formats, so nothing was lost. It'll get rewritten to the clean 7-column format automatically next time you touch either obligation.\n\n35/35 tests pass, and I verified directly against your real data file that it loads the old format without loss or corruption before relaunching."
+          "text": "Done. Summary of what changed:\n\n- **`RecurringObligation`** no longer has a `categoryName` field — an obligation's own name *is* its category now, so there's nothing left to duplicate.\n- **Obligations tab** dropped the \"Category\" picker and column entirely — just name, amount, interval, dates, notes, and paid-to-date.\n- **Monthly-equivalent rollup** (the smoothed \"you're effectively spending $X/month on this\" number that feeds over-budget warnings) still works — it now keys off the obligation's own name instead of a separately-assigned category.\n- **Category delete guard** now correctly blocks deleting a category that's backing an obligation (checking the obligation's own name instead of the old field).\n- **Data migration**: your existing file still has the old 8-column format with `categoryName` — the loader now handles both the old and new formats, so nothing was lost. It'll get rewritten to the clean 7-column format automatically next time you touch either obligation.\n\n35/35 tests pass."
         },
         {
           "sequence": 435,
