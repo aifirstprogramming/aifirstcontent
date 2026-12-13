@@ -1,4 +1,4 @@
-import type { Replay } from "../../src/types";
+import type { Replay, ReplayVerification } from "../../src/types";
 
 export interface ReplayPresentation {
   mode: "compact";
@@ -27,5 +27,14 @@ export function applyReplayPresentation(replay: Replay, presentation?: ReplayPre
       expectedExitCode: 0,
     });
   }
+  return replay;
+}
+
+/**
+ * Record the checks the self-contained build path runs after writing the final
+ * files (book run 7, java R.4). The captured path keeps its own test runs.
+ */
+export function applyReplayVerification(replay: Replay, verification?: ReplayVerification): Replay {
+  if (verification) replay.verification = verification;
   return replay;
 }

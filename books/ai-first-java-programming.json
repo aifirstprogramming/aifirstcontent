@@ -16426,6 +16426,16 @@
                   "generatedAt": "2026-09-01T20:35:12.438Z",
                   "turnIndex": 0,
                   "sessionId": "pocketcfo-java-12-03"
+                },
+                "verification": {
+                  "commands": [
+                    [
+                      "mvn",
+                      "-q",
+                      "clean",
+                      "test"
+                    ]
+                  ]
                 }
               },
               "dependencies": [
@@ -18983,6 +18993,16 @@
                   "generatedAt": "2026-09-01T20:35:12.438Z",
                   "turnIndex": 0,
                   "sessionId": "pocketcfo-java-12-04"
+                },
+                "verification": {
+                  "commands": [
+                    [
+                      "mvn",
+                      "-q",
+                      "clean",
+                      "test"
+                    ]
+                  ]
                 }
               },
               "dependencies": [
@@ -20914,6 +20934,16 @@
                   "generatedAt": "2026-09-04T18:48:26.586Z",
                   "turnIndex": 0,
                   "sessionId": "pocketcfo-java-12-06"
+                },
+                "verification": {
+                  "commands": [
+                    [
+                      "mvn",
+                      "-q",
+                      "clean",
+                      "test"
+                    ]
+                  ]
                 }
               },
               "dependencies": [

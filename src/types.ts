@@ -112,6 +112,17 @@ export interface PlanWorkflow {
   variants?: PlanVariant[];
 }
 
+/**
+ * Checks a self-contained (standalone) replay runs after writing the final
+ * files. The captured session's own test runs carry timing-dependent output
+ * and live only in its events, so without this the standalone path showed no
+ * test result at all (book run 7, java R.4). Each command must exit 0; its
+ * output is shown but not compared.
+ */
+export interface ReplayVerification {
+  commands: string[][];
+}
+
 export interface Replay {
   /** Captured Showtail prompt that starts this replay. */
   prompt?: string;
@@ -134,6 +145,8 @@ export interface Replay {
   };
   /** Interactive planning that must finish before replay operations begin. */
   workflow?: PlanWorkflow;
+  /** Verification the standalone replay runs after `operations`; absent in older packs. */
+  verification?: ReplayVerification;
   /** Authoring provenance used for safe, idempotent Showtail re-imports. */
   source?: {
     kind: "showtail";

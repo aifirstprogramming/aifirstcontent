@@ -450,6 +450,9 @@
             { "turn": 25, "mode": "full" }
           ],
           "bundle": "chapter-12/java-12-03",
+          "verification": {
+            "commands": [["mvn", "-q", "clean", "test"]]
+          },
           "textEdits": [
             {
               "find": "`personal-finance-app/",
@@ -513,6 +516,9 @@
             { "turn": 40, "mode": "full" }
           ],
           "bundle": "chapter-12/java-12-04",
+          "verification": {
+            "commands": [["mvn", "-q", "clean", "test"]]
+          },
           "commandEdits": [
             {
               "find": "/tmp/finance_app_run",
@@ -703,6 +709,9 @@
             }
           },
           "bundle": "chapter-12/java-12-06",
+          "verification": {
+            "commands": [["mvn", "-q", "clean", "test"]]
+          },
           "followUps": [
             {
               "find": "Could the user reallocate to either savings goals or obligations?",

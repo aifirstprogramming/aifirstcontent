@@ -12,7 +12,14 @@ import {
 } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { unzipSync } from "fflate";
-import type { Dependency, Explanation, RawBook, RawExample, RawResponse } from "../src/types";
+import type {
+  Dependency,
+  Explanation,
+  RawBook,
+  RawExample,
+  RawResponse,
+  ReplayVerification,
+} from "../src/types";
 import { reorder } from "./lib/apply";
 import {
   recoverPlanApproval,
@@ -28,7 +35,11 @@ import {
   sha256,
   stableJson,
 } from "./lib/retrofit-showtail";
-import { applyReplayPresentation, type ReplayPresentation } from "./lib/replay-presentation";
+import {
+  applyReplayPresentation,
+  applyReplayVerification,
+  type ReplayPresentation,
+} from "./lib/replay-presentation";
 import {
   parseShowtailReport,
   type ShowtailReport,
@@ -108,6 +119,12 @@ interface ExerciseInput {
   bundle: string;
   explanation: Explanation;
   presentation?: ReplayPresentation;
+  /**
+   * Checks the self-contained build path runs after writing the final files,
+   * since the captured session's test runs only live in its events (book run
+   * 7, java R.4).
+   */
+  verification?: ReplayVerification;
   /**
    * Literal edits to captured prose (assistant text, plans, questions) that
    * names the author's environment rather than the reader's workspace.
@@ -1037,6 +1054,7 @@ for (const chapterInput of config.chapters) {
       throw new Error(`${exercise.id} replay import failed:\n${errors.map((item) => `- ${item.field}: ${item.message}`).join("\n")}`);
     if (!derived.replay || !derived.scaffold) throw new Error(`${exercise.id} produced no replay scaffold`);
     applyReplayPresentation(derived.replay, exercise.presentation);
+    applyReplayVerification(derived.replay, exercise.verification);
 
     const created = reorder({
       id: exercise.id,
