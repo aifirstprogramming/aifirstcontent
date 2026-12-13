@@ -1,5 +1,7 @@
 import { describe, expect, it } from "bun:test";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import Ajv from "ajv";
 import {
   bookIdFromFilename,
   chapterNumberFromTitle,
@@ -260,5 +262,55 @@ describe("strict mode", () => {
   it("rejects a book that declares no language and whose filename reveals none", () => {
     const undeclared = { ...bookWithNoId, language: undefined } as unknown as RawBook;
     expect(() => loadFromRaw([{ filename: "mystery.json", book: undeclared }])).toThrow(/language/);
+  });
+});
+
+describe("replay verification (book run 7, java R.4)", () => {
+  const schema = JSON.parse(readFileSync(join(import.meta.dir, "..", "schema", "content.schema.json"), "utf8"));
+  const validate = new Ajv({ allErrors: true, strict: false }).compile(schema);
+  const bookWith = (verification: unknown): RawBook => ({
+    title: "T",
+    tag: "java",
+    language: "java",
+    sections: [
+      {
+        title: "S",
+        chapters: [
+          {
+            title: "Chapter 1: C",
+            examples: [
+              {
+                id: "java-1-01",
+                title: "t",
+                prompt: "p",
+                response: "r",
+                replay: {
+                  operations: [{ type: "write", path: "A.java", content: "class A {}" }],
+                  ...(verification === undefined ? {} : { verification }),
+                },
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  }) as RawBook;
+
+  it("is optional, and carries through the loader when present", () => {
+    expect(validate(bookWith(undefined))).toBe(true);
+    const verification = { commands: [["mvn", "-q", "clean", "test"]] };
+    expect(validate(bookWith(verification))).toBe(true);
+    const loaded = loadFromRaw([{ filename: "ai-first-java-programming.json", book: bookWith(verification) }]);
+    expect(loaded.steps[0].replay?.verification).toEqual(verification);
+  });
+
+  it("rejects empty or malformed command lists", () => {
+    for (const bad of [{}, { commands: [] }, { commands: [[]] }, { commands: [[""]] }, { commands: [["mvn"]], extra: 1 }])
+      expect(validate(bookWith(bad)), JSON.stringify(bad)).toBe(false);
+  });
+
+  it("is given to the Java steps whose self-contained path otherwise ran no tests", () => {
+    const withVerification = content.steps.filter((step) => step.replay?.verification).map((step) => step.id);
+    expect(withVerification).toEqual(["java-12-03", "java-12-04", "java-12-06"]);
   });
 });

@@ -276,6 +276,10 @@ try {
       }
     }
     if (step.replay.workflow) validateWorkflow(step.id, step.replay.workflow, step.language === "python");
+    // Standalone verification runs like any replay command (book run 7, java R.4).
+    for (const [index, command] of (step.replay.verification?.commands ?? []).entries()) {
+      validateOperation(step.id, `verification command ${index + 1}`, { type: "command", command }, step.language === "python");
+    }
   }
 } catch (e) {
   fail(`strict load failed: ${(e as Error).message}`);

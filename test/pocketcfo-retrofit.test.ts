@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
-import type { RawBook, RawExample, RawResponse } from "../src/types";
+import type { RawBook, RawExample, RawResponse, ReplayOperation, ReplayVerification } from "../src/types";
 import {
   deriveReplay,
   responseExcerptMatches,
@@ -9,7 +9,11 @@ import {
   type ResponseMatch,
 } from "../scripts/lib/import-showtail";
 import { canonicalTreeSha256, sha256 } from "../scripts/lib/retrofit-showtail";
-import { applyReplayPresentation, type ReplayPresentation } from "../scripts/lib/replay-presentation";
+import {
+  applyReplayPresentation,
+  applyReplayVerification,
+  type ReplayPresentation,
+} from "../scripts/lib/replay-presentation";
 import { parseShowtailReport } from "../scripts/lib/showtail";
 
 const root = join(import.meta.dir, "..");
@@ -30,6 +34,7 @@ const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as {
       bundle: string;
       segments: Array<{ turn: number; mode: string }>;
       presentation?: ReplayPresentation;
+      verification?: ReplayVerification;
     }>;
   }>;
 };
@@ -164,7 +169,10 @@ describe("PocketCFO Java chapter retrofit", () => {
         derived.diagnostics.filter((diagnostic) => diagnostic.severity === "error"),
         exercise.id,
       ).toEqual([]);
-      expect(applyReplayPresentation(derived.replay!, exercise.presentation), exercise.id).toEqual(example.replay!);
+      expect(
+        applyReplayVerification(applyReplayPresentation(derived.replay!, exercise.presentation), exercise.verification),
+        exercise.id,
+      ).toEqual(example.replay!);
       expect(derived.scaffold, exercise.id).toEqual(example.scaffold);
       initialFiles = files;
       initialExerciseId = exercise.id;
@@ -297,6 +305,51 @@ describe("PocketCFO Java chapter retrofit", () => {
     for (const exercise of exercises)
       expect(JSON.stringify(target(exercise.id).replay), exercise.id).not.toMatch(
         /against (your |the )?real data|your real data|real transaction data|August 2026 on the month selector/,
+      );
+  });
+
+  test("the self-contained build path runs the tests the captured session ran (book run 7, java R.4)", () => {
+    const runsTests = (command: string[]) => /\bmvn\b[^|]*\btest\b/.test(command.join(" "));
+    const capturedTests = (id: string) =>
+      (target(id).replay?.events ?? []).some((event) =>
+        event.type === "operation" && event.operation.type === "command" && runsTests(event.operation.command));
+    const standaloneTests = (id: string) => {
+      const replay = target(id).replay!;
+      const operations: ReplayOperation[] = replay.operations;
+      let lastWrite = -1;
+      operations.forEach((operation, index) => {
+        if (operation.type === "write" || operation.type === "edit") lastWrite = index;
+      });
+      return operations.slice(lastWrite + 1).some((operation) => operation.type === "command" && runsTests(operation.command))
+        || (replay.verification?.commands ?? []).some(runsTests);
+    };
+    const verified = exercises.filter((exercise) => target(exercise.id).replay?.verification).map((exercise) => exercise.id);
+    expect(verified).toEqual(["java-12-03", "java-12-04", "java-12-06"]);
+    for (const exercise of exercises)
+      if (capturedTests(exercise.id)) expect(standaloneTests(exercise.id), exercise.id).toBe(true);
+    // Steps that already end in a test command don't run the suite twice.
+    for (const id of verified) expect(target(id).replay!.operations.every((operation) => operation.type !== "command"), id).toBe(true);
+  });
+
+  test("a file the captured session wrote and then deleted is derivable from the pack (book run 7, java R.4)", () => {
+    // java-12-04 writes Priority.java and later removes it with `rm`; the CLI
+    // removes such leftovers on the self-contained path from these two lists.
+    const replay = target("java-12-04").replay!;
+    const finalPaths = new Set(replay.operations.flatMap((operation) => operation.type === "write" ? [operation.path] : []));
+    const written = new Set((replay.events ?? []).flatMap((event) =>
+      event.type === "operation" && (event.operation.type === "write" || event.operation.type === "edit") ? [event.operation.path] : []));
+    expect([...written].filter((path) => !finalPaths.has(path))).toEqual(["src/main/java/com/example/finance/Priority.java"]);
+  });
+
+  test("java-11-02 replies don't describe the authors' data file or its goals (book run 7, java 12.19 remainder)", () => {
+    // Only the narration is checked: the test sources legitimately name a "Vacation" goal.
+    const texts = (target("java-11-02").replay?.events ?? []).flatMap((event) =>
+      event.type === "text" ? [event.text] : [],
+    );
+    expect(texts.length).toBeGreaterThan(0);
+    for (const text of texts)
+      expect(text).not.toMatch(
+        /real data|real-world case|against your data file|`Vacation`|`Celebration`|"Celebration"|Improvement loan|Streaming service/,
       );
   });
 

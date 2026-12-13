@@ -315,6 +315,23 @@
         },
         "source": { "$ref": "#/definitions/replaySource" },
         "workflow": { "$ref": "#/definitions/planWorkflow" },
+        "verification": {
+          "type": "object",
+          "description": "Commands a self-contained replay runs after writing the final files. Each must exit 0; output is not compared.",
+          "required": ["commands"],
+          "additionalProperties": false,
+          "properties": {
+            "commands": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        },
         "operations": {
           "type": "array",
           "minItems": 1,
