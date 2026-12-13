@@ -201,6 +201,34 @@ describe("loading the real books", () => {
   });
 });
 
+describe("explanation wording in the real books", () => {
+  const text = (id: string) =>
+    content.steps.find((step) => step.id === id)!.explanation!.lines.map((line) => line.text).join(" ");
+
+  it("treats single-quoted f-string keys as a style choice on Python 3.12+ (book run 7, py 5.6)", () => {
+    for (const id of ["py-5-05", "py-5-10", "py-5-11"]) {
+      expect(text(id), id).not.toMatch(/have to use single quotes|are needed so they do not clash/);
+      expect(text(id), id).toContain("before Python 3.12");
+    }
+    expect(text("py-5-05")).not.toContain("something you can loop over");
+  });
+
+  it("keys the reduce start value to reduce and the muffin maths to the muffins line (book run 7, py 5.7)", () => {
+    const lines = content.steps.find((step) => step.id === "py-5-06")!.explanation!.lines;
+    expect(lines.find((line) => line.code.startsWith("total_eggs = reduce("))!.text).toContain("is where the count starts");
+    expect(lines.find((line) => line.code === "muffins = total_eggs * 6")!.text).toContain("Each egg makes 6 muffins");
+  });
+
+  it("says py-7-14's printed test file is a fragment, as py-7-11 does (book run 7, py 7.2)", () => {
+    expect(text("py-7-14")).not.toContain("tests run when you execute this file directly");
+    expect(text("py-7-14")).toContain("fragment rather than a program you can run");
+  });
+
+  it("calls the person typing input the user (book run 7, py 2.3)", () => {
+    expect(text("py-2-10")).toContain("If the user types");
+  });
+});
+
 describe("strict mode", () => {
   const bookWithNoId: RawBook = {
     title: "T",

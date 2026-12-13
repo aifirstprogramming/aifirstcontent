@@ -248,6 +248,50 @@ describe("PocketCFO Java chapter retrofit", () => {
     }
   });
 
+  test("replays never read the reader's own app data (book run 7, java 12.16)", () => {
+    // java-12-04 cat the reader's ~/.personal-finance-app files: a reader without
+    // savings goals or obligations got exit 1 and the lesson paused, and the step
+    // before printed their private transactions.
+    const commands = (value: unknown): string[] => {
+      if (Array.isArray(value)) return value.flatMap(commands);
+      if (!value || typeof value !== "object") return [];
+      const record = value as Record<string, unknown>;
+      const own = record.type === "command" && Array.isArray(record.command) ? [(record.command as string[]).join(" ")] : [];
+      return [...own, ...Object.values(record).flatMap(commands)];
+    };
+    for (const exercise of exercises) {
+      const all = commands(target(exercise.id).replay);
+      expect(all.length, exercise.id).toBeGreaterThan(0);
+      for (const command of all) expect(command, exercise.id).not.toMatch(/~\/|\$HOME|personal-finance-app\/data/);
+    }
+  });
+
+  test("ch12 plans fit their headers and speak to the reader, not the authoring session (book run 7, java 12.17-12.19)", () => {
+    const headers = (id: string) => (target(id).replay?.workflow?.questions ?? []).map((question) => question.header);
+    expect(headers("java-12-01")).toEqual(["CSV parsing", "Scope"]);
+    expect(headers("java-12-03")).toEqual(["Month nav", "YTD location"]);
+    // The "August 2026" test-bug question is the authors' aside; the fix is replayed anyway.
+    expect(headers("java-12-04")).toEqual(["Layout", "Numbering", "Required?"]);
+    for (const exercise of exercises.filter((candidate) => candidate.id.startsWith("java-12-"))) {
+      const replay = target(exercise.id).replay!;
+      for (const header of headers(exercise.id)) expect(header.length, `${exercise.id} ${header}`).toBeLessThanOrEqual(12);
+      // The book prints one prompt per exercise; the authors' follow-ups are narrated, not shown as prompts.
+      expect(replay.events?.some((event) => event.type === "status" && event.text.startsWith("Follow-up request")), exercise.id)
+        .toBe(false);
+      expect(JSON.stringify(replay), exercise.id).not.toMatch(
+        /authoritative project checkpoint|checkpoint remains deterministic|first-pass tier version|[Dd]esign agent|Follow-up requests later/,
+      );
+    }
+    const narration = (id: string) => (target(id).replay?.events ?? []).flatMap((event) => event.type === "text" ? [event.text] : []);
+    expect(narration("java-12-04").filter((text) => /^Refining|^Simplifying|^Removing/.test(text))).toHaveLength(4);
+    expect(narration("java-12-06").filter((text) => /^Extending|^Correcting|^Refining/.test(text))).toHaveLength(3);
+    expect(narration("java-12-06")).toContain(
+      "Adding a September sample file, sample-data/sample-transactions-sep.csv, so a second month of transactions is available when you try the month selector.",
+    );
+    expect(target("java-12-06").replay?.prePlanEvents?.map((event) => event.type === "text" ? event.text : "").join(" "))
+      .toContain("savings goals, and obligations");
+  });
+
   test("recovers the reallocation approval and verifies the new final checkpoint", () => {
     const finalExercise = exercises.at(-1)!;
     expect(finalExercise.id).toBe("java-12-06");

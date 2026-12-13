@@ -56,6 +56,7 @@
     {
       "id": "relocate-month-aware-goal-contribution-helper",
       "path": "src/main/java/com/example/finance/SavingsGoalService.java",
+      "message": "Dating each savings-goal contribution within the month it is allocated to, not today's date, so allocations and the tests that use August 2026 give the same result in any month.",
       "optional": true,
       "beforeSha256": "938426128d34fca6322ea26c49d387d6935acb49e65f6cc6ec3381cf14216b67",
       "afterSha256": "48220ebcc0ab08f65af62ef0935fa46fde9767bc38f7bd6f32cee7f8e7864823"
@@ -63,6 +64,7 @@
     {
       "id": "month-aware-goal-contribution-helper",
       "path": "src/main/java/com/example/finance/SavingsGoalService.java",
+      "message": "Dating each savings-goal contribution within the month it is allocated to, not today's date, so allocations and the tests that use August 2026 give the same result in any month.",
       "skipIfContains": "    private LocalDate dateWithinMonth(YearMonth month) {",
       "beforeSha256": "48220ebcc0ab08f65af62ef0935fa46fde9767bc38f7bd6f32cee7f8e7864823",
       "afterSha256": "05b2524b93d1d1f7fda6158d4c4f69aa9e1e3893bc2b7e0abf25b19d764e5da2"
@@ -82,7 +84,7 @@
     "workspacePathsNormalized": true
   },
   "outputs": {
-    "reportSha256": "2e1b9131780d3f7b8667cefd512dbe1f966f319b2da0a747f700eb152be8ad5e",
+    "reportSha256": "4ed53a18c27349b2e4ce4760773b87b9c5a7f5c84cafedcf29ba20ab6b512b3c",
     "sourceTreeSha256": "b7cf759bdcb765fd0eb6266988b077694ea87f2f9d848cfd262f55d92ecebcac"
   }
 }

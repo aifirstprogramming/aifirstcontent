@@ -75,6 +75,11 @@ interface CheckpointInput {
    * exercise's file instead. Each must actually differ from the checkpoint.
    */
   keepPaths?: string[];
+  /**
+   * Reader-facing narration for a correction path, in place of the generic
+   * checkpoint wording (book run 7, java 12.19).
+   */
+  correctionMessages?: Record<string, string>;
 }
 
 interface ArchiveCorrectionInput {
@@ -119,6 +124,25 @@ interface ExerciseInput {
    * workspace layout rather than the reader's; matched by literal substring.
    */
   dropCommands?: string[];
+  /**
+   * AskUserQuestion calls to leave out, matched by literal substring of a
+   * question: questions the author's session raised mid-build that the book
+   * never asks and the replay does not need (java-12-04's "August 2026" test
+   * bug, book run 7 java 12.18).
+   */
+  dropQuestions?: string[];
+  /**
+   * Later prompts in a multi-turn capture, matched by literal substring and
+   * replayed as narration instead of as a request: the book prints one prompt,
+   * so the reader must not see the authors' follow-ups as prompts of their
+   * own (book run 7, java 12.18). Every later prompt needs an entry.
+   */
+  followUps?: FollowUpInput[];
+}
+
+interface FollowUpInput {
+  find: string;
+  narration: string;
 }
 
 interface TextEditInput {
@@ -583,10 +607,19 @@ function sanitizeEvents(
   textEdits: TextEditInput[] = [],
   commandEdits: TextEditInput[] = [],
   dropCommands: string[] = [],
+  dropQuestions: string[] = [],
+  followUps: FollowUpInput[] = [],
 ): ShowtailV2Event[] {
   const successful = successfulEvents(events);
   const usedCommandEdits = new Set<TextEditInput>();
   const usedDrops = new Set<string>();
+  const usedQuestionDrops = new Set<string>();
+  const usedFollowUps = new Set<FollowUpInput>();
+  const questionTexts = (event: ShowtailV2Event): string[] => {
+    if (event.toolName?.toLowerCase() !== "askuserquestion") return [];
+    const input = event.input as { questions?: Array<{ question?: unknown }> } | undefined;
+    return (input?.questions ?? []).flatMap((item) => typeof item?.question === "string" ? [item.question] : []);
+  };
   const bashCommand = (event: ShowtailV2Event): string | undefined => {
     if (event.toolName?.toLowerCase() !== "bash") return undefined;
     const input = event.input;
@@ -600,10 +633,25 @@ function sanitizeEvents(
   ];
   for (const event of successful) {
     if (event.type === "user_text") {
-      if (event.text) provisional.push({ ...event, text: sanitizeString(event.text) });
+      if (!event.text) continue;
+      const followUp = followUps.find((candidate) => event.text!.includes(candidate.find));
+      if (followUp) {
+        usedFollowUps.add(followUp);
+        provisional.push({ sequence: event.sequence, type: "assistant_text", text: followUp.narration });
+      } else if (followUps.length > 0) {
+        throw new Error(`${exerciseId} follow-up prompt has no narration: ${event.text.slice(0, 60)}`);
+      } else {
+        provisional.push({ ...event, text: sanitizeString(event.text) });
+      }
       continue;
     }
     if (event.type === "tool_use") {
+      const questions = questionTexts(event);
+      const questionDrop = dropQuestions.find((probe) => questions.some((question) => question.includes(probe)));
+      if (questionDrop !== undefined) {
+        usedQuestionDrops.add(questionDrop);
+        continue;
+      }
       let cleaned = sanitizeToolUse(event);
       if (!cleaned) continue;
       const command = bashCommand(cleaned);
@@ -718,6 +766,17 @@ function sanitizeEvents(
       throw new Error(`${exerciseId} command edit no longer applies: ${commandEdit.find.slice(0, 60)}`);
   for (const drop of dropCommands)
     if (!usedDrops.has(drop)) throw new Error(`${exerciseId} dropped command no longer matches: ${drop.slice(0, 60)}`);
+  for (const drop of dropQuestions)
+    if (!usedQuestionDrops.has(drop)) throw new Error(`${exerciseId} dropped question no longer matches: ${drop.slice(0, 60)}`);
+  for (const followUp of followUps)
+    if (!usedFollowUps.has(followUp)) throw new Error(`${exerciseId} follow-up no longer matches: ${followUp.find.slice(0, 60)}`);
+  // The CLI shows at most 12 characters of a question header, so a longer one
+  // reached readers cut mid-word ("Feature scop", book run 7 java 12.17).
+  for (const event of provisional)
+    if (event.type === "tool_use" && event.toolName?.toLowerCase() === "askuserquestion")
+      for (const item of (event.input as { questions?: Array<{ header?: unknown }> }).questions ?? [])
+        if (typeof item?.header === "string" && item.header.length > 12)
+          throw new Error(`${exerciseId} question header is longer than 12 characters: ${item.header}`);
 
   const toolIds = new Map<string, string>();
   let nextTool = 0;
@@ -871,6 +930,8 @@ for (const chapterInput of config.chapters) {
         if (!allChanged.includes(path)) throw new Error(`${exercise.id} kept path no longer differs from the checkpoint: ${path}`);
       const changed = allChanged.filter((path) => !kept.has(path));
       const allowed = [...(exercise.checkpoint.correctionPaths ?? [])].sort();
+      for (const path of Object.keys(exercise.checkpoint.correctionMessages ?? {}))
+        if (!allowed.includes(path)) throw new Error(`${exercise.id} correction message names no correction path: ${path}`);
       if (changed.join("\0") !== allowed.join("\0"))
         throw new Error(`${exercise.id} checkpoint differs at unexpected paths: ${changed.join(", ") || "none"}`);
       for (const path of allowed) {
@@ -908,7 +969,9 @@ for (const chapterInput of config.chapters) {
       ...corrections.map((correction) => ({
         path: correction.path,
         content: correction.content,
-        message: `The authoritative project checkpoint contains an uncaptured update to ${correction.path}; applying that final source now.`,
+        message:
+          exercise.checkpoint?.correctionMessages?.[correction.path] ??
+          `The authoritative project checkpoint contains an uncaptured update to ${correction.path}; applying that final source now.`,
       })),
       ...[...finalNormalizationByPath.values()]
         .filter((normalization) => initialFiles?.get(normalization.path) !== normalization.content)
@@ -931,6 +994,8 @@ for (const chapterInput of config.chapters) {
       exercise.textEdits,
       exercise.commandEdits,
       exercise.dropCommands,
+      exercise.dropQuestions,
+      exercise.followUps,
     );
     const scopedReport = {
       schemaVersion: 2,

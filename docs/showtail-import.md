@@ -109,6 +109,17 @@ holds an uncaptured manual edit the reader should not receive (PocketCFO's
 sample CSV); the replay keeps the earlier exercise's file, and the audit lists
 the path under `keptPaths`.
 
+Three more keep the authoring session's conversation out of a replay, and also
+fail the run if they no longer match. `dropQuestions` leaves out an
+AskUserQuestion call the author's session raised mid-build that the book never
+asks, matched by a substring of its question. `followUps` turns each later
+prompt of a multi-turn capture into reader-facing narration (`find` matches the
+prompt, `narration` replaces it), because the book prints one prompt per
+exercise; once present, every later prompt needs an entry. A checkpoint's
+`correctionMessages` gives the narration for a correction path in place of the
+generic checkpoint wording. Every question header must fit in 12 characters,
+the most the CLI shows; shorten a longer one with a `textEdits` entry.
+
 When a supported integration's native transcript is unavailable but v1 retained
 timestamped assistant text and code-change paths, a manifest may explicitly use
 `capture.mode: "legacy-diff"`. The retrofit then verifies that those reported

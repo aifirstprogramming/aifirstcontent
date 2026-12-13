@@ -202,7 +202,7 @@
               },
               {
                 "question": "What's the scope of this feature — backend only, or also wired into the JavaFX UI?",
-                "header": "Feature scope",
+                "header": "Scope",
                 "multiSelect": false,
                 "options": [
                   {
@@ -241,7 +241,7 @@
           "sequence": 17,
           "type": "assistant_text",
           "timestamp": "2026-08-25T20:52:08.787Z",
-          "text": "A design agent is now working out the concrete implementation plan (file layout, header-mapping rules, sign/date logic, UI wiring, and tests). I'll write the final plan once it's back."
+          "text": "Next I'll work out the concrete implementation plan: file layout, header-mapping rules, sign/date logic, UI wiring, and tests."
         },
         {
           "sequence": 18,
