@@ -229,6 +229,70 @@
             {
               "find": ", and I verified directly against your real data file that it loads the old format without loss or corruption before relaunching.",
               "replace": "."
+            },
+            {
+              "find": "Now let's actually check whether the real data file has any goals missing categories, then relaunch:",
+              "replace": "A goal created before this feature existed has no matching category, and the startup reconciliation should backfill it:"
+            },
+            {
+              "find": "That confirms it exactly — you have two goals (`Vacation`, `Celebration`) with no matching categories at all. The startup reconciliation will fix this on next launch. Let's relaunch and verify:",
+              "replace": "Any goal without a matching category gets one from the startup reconciliation on the next launch."
+            },
+            {
+              "find": "Confirmed fixed — `Vacation` and `Celebration` are now in `categories.txt`. Relaunching for you:",
+              "replace": "Relaunching for you:"
+            },
+            {
+              "find": "your `Vacation` and `Celebration` goals were created before the auto-create-a-category feature existed, so they never got",
+              "replace": "goals created before the auto-create-a-category feature existed never got"
+            },
+            {
+              "find": " I confirmed it worked directly against your data file — both goals now appear in `categories.txt`. The app just relaunched; check the Categories tab and you should see them there now.",
+              "replace": " The app just relaunched; check the Categories tab, and any goal that was missing a category should now have one there."
+            },
+            {
+              "find": "Pick whichever you prefer for `Vacation` and `Celebration` in the running app.",
+              "replace": "Pick whichever you prefer for any goal that is missing its category in the running app."
+            },
+            {
+              "find": "Let's verify the real data file (7 old columns, no `amountPaid`) still loads correctly, then smoke-test the GUI:",
+              "replace": "Obligations saved before this change have 7 columns (no `amountPaid`), so let's check they still load, then smoke-test the GUI:"
+            },
+            {
+              "find": "Good, real-world case confirmed — both existing lines have exactly 7 columns (no `amountPaid`). Let's smoke-test that the app loads them without loss and writes the new column back out correctly:",
+              "replace": "Let's launch the app to check that it loads them without loss:"
+            },
+            {
+              "find": "Confirmed clean — the app didn't touch existing files just by launching",
+              "replace": "Launching the app alone doesn't rewrite existing files"
+            },
+            {
+              "find": "your two *existing* obligations (`Improvement loan`, `Streaming service`) won't",
+              "replace": "your *existing* obligations won't"
+            },
+            {
+              "find": "32/32 tests pass, and I verified directly against your data file that a plain launch doesn't touch anything — no unwanted mutation.",
+              "replace": "32/32 tests pass, and a plain launch doesn't modify existing data — no unwanted mutation."
+            },
+            {
+              "find": "Let me check the current state of the real data file first, since I need to handle the format migration carefully:",
+              "replace": "Let me check where the obligation's category is used first, since I need to handle the format migration carefully:"
+            },
+            {
+              "find": "Let's verify the real data migration doesn't break, then smoke-test the GUI:",
+              "replace": "Let's check that the id migration keeps existing allocations, then smoke-test the GUI:"
+            },
+            {
+              "find": "Clean — file untouched by a passive launch, no data loss. Relaunching:",
+              "replace": "A passive launch leaves the data file untouched. Relaunching:"
+            },
+            {
+              "find": "with your existing two allocations migrating automatically on first load — verified directly against your data file that nothing was lost.",
+              "replace": "with existing allocations migrating automatically on first load, without loss."
+            },
+            {
+              "find": "Looks like you've been trying things out in the app (renamed \"Celebration\" to \"Milestone celebration\", and the goal contribution file picked up the new id-based format from an actual edit). ",
+              "replace": ""
             }
           ],
           "explanation": {

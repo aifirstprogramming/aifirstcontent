@@ -300,6 +300,18 @@ describe("PocketCFO Java chapter retrofit", () => {
       );
   });
 
+  test("java-11-02 replies don't describe the authors' data file or its goals (book run 7, java 12.19 remainder)", () => {
+    // Only the narration is checked: the test sources legitimately name a "Vacation" goal.
+    const texts = (target("java-11-02").replay?.events ?? []).flatMap((event) =>
+      event.type === "text" ? [event.text] : [],
+    );
+    expect(texts.length).toBeGreaterThan(0);
+    for (const text of texts)
+      expect(text).not.toMatch(
+        /real data|real-world case|against your data file|`Vacation`|`Celebration`|"Celebration"|Improvement loan|Streaming service/,
+      );
+  });
+
   test("recovers the reallocation approval and verifies the new final checkpoint", () => {
     const finalExercise = exercises.at(-1)!;
     expect(finalExercise.id).toBe("java-12-06");
