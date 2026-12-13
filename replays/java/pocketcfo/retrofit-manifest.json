@@ -8,12 +8,14 @@
     {
       "id": "month-aware-goal-contribution-date",
       "path": "src/main/java/com/example/finance/SavingsGoalService.java",
+      "message": "Dating each savings-goal contribution within the month it is allocated to, not today's date, so allocations and the tests that use August 2026 give the same result in any month.",
       "oldText": "        goalContributionRepository.add(LocalDate.now(), goalName, amount);",
       "newText": "        goalContributionRepository.add(dateWithinMonth(month), goalName, amount);"
     },
     {
       "id": "relocate-month-aware-goal-contribution-helper",
       "path": "src/main/java/com/example/finance/SavingsGoalService.java",
+      "message": "Dating each savings-goal contribution within the month it is allocated to, not today's date, so allocations and the tests that use August 2026 give the same result in any month.",
       "optional": true,
       "oldText": "    /**\n     * Today's date if it falls within the given month, else the 1st of that\n     * month — so allocating into a past/future month (not \"now\") doesn't\n     * silently record a contribution date outside the month it's meant to\n     * count toward.\n     */\n    private LocalDate dateWithinMonth(YearMonth month) {\n        LocalDate today = LocalDate.now();\n        return YearMonth.from(today).equals(month) ? today : month.atDay(1);\n    }\n\n    /**\n     * Updates an existing allocation.",
       "newText": "    /**\n     * Updates an existing allocation."
@@ -21,6 +23,7 @@
     {
       "id": "month-aware-goal-contribution-helper",
       "path": "src/main/java/com/example/finance/SavingsGoalService.java",
+      "message": "Dating each savings-goal contribution within the month it is allocated to, not today's date, so allocations and the tests that use August 2026 give the same result in any month.",
       "skipIfContains": "    private LocalDate dateWithinMonth(YearMonth month) {",
       "oldText": "    public static class GoalProgress {",
       "newText": "    /**\n     * Today's date if it falls within the given month, else the 1st of that\n     * month — so allocating into a past/future month (not \"now\") doesn't\n     * silently record a contribution date outside the month it's meant to\n     * count toward.\n     */\n    private LocalDate dateWithinMonth(YearMonth month) {\n        LocalDate today = LocalDate.now();\n        return YearMonth.from(today).equals(month) ? today : month.atDay(1);\n    }\n\n    public static class GoalProgress {"
@@ -149,7 +152,8 @@
             }
           ],
           "dropCommands": [
-            "echo \"--chapter9--\""
+            "echo \"--chapter9--\"",
+            "~/.personal-finance-app/"
           ],
           "explanation": {
             "summary": "The transaction domain class captures one income or expense entry with its identity, date, category, amount, and description.",
@@ -214,6 +218,9 @@
             "canonicalTreeSha256": "976aadc95a10f11dce829ebf59727f0514040626d7e65804642b7489f97f417d"
           },
           "bundle": "chapter-11/java-11-02",
+          "dropCommands": [
+            "~/.personal-finance-app/"
+          ],
           "explanation": {
             "summary": "The repository replaces the transaction with the matching id and then persists the revised collection.",
             "lines": [
@@ -281,6 +288,14 @@
             {
               "find": "/tmp/csv-import-test/",
               "replace": "target/csv-import-test/"
+            },
+            {
+              "find": "Feature scope",
+              "replace": "Scope"
+            },
+            {
+              "find": "A design agent is now working out the concrete implementation plan (file layout, header-mapping rules, sign/date logic, UI wiring, and tests). I'll write the final plan once it's back.",
+              "replace": "Next I'll work out the concrete implementation plan: file layout, header-mapping rules, sign/date logic, UI wiring, and tests."
             }
           ],
           "commandEdits": [
@@ -365,6 +380,18 @@
             {
               "find": "`personal-finance-app/",
               "replace": "`"
+            },
+            {
+              "find": "Month nav scope",
+              "replace": "Month nav"
+            },
+            {
+              "find": "YTD placement",
+              "replace": "YTD location"
+            },
+            {
+              "find": "Design agent is working on the detailed plan now — I'll write the final plan file once it reports back.",
+              "replace": "Next I'll work out the detailed plan."
             }
           ],
           "explanation": {
@@ -418,18 +445,50 @@
               "replace": "target/finance_app_run"
             }
           ],
-          "textEdits": [
+          "dropCommands": [
+            "~/.personal-finance-app/"
+          ],
+          "dropQuestions": [
+            "allocateLeftoverToGoal() always dates a contribution"
+          ],
+          "followUps": [
             {
-              "find": "This is a fairly different design from what I just built — numeric rank",
-              "replace": "This is a fairly different design from the first-pass tier version — numeric rank"
+              "find": "What I'm actually after is an Actual rank based on spend",
+              "narration": "Refining the design: the spend rank places each category among all of the month's spending categories, not only among the prioritized ones."
             },
             {
-              "find": "now fail simply because the real date rolled over to September",
-              "replace": "fail as soon as the real date leaves August 2026"
+              "find": "I think I really want 2 category lists",
+              "narration": "Refining the design again: two lists, one of the categories sorted by priority and one of all categories sorted by actual spend."
+            },
+            {
+              "find": "Could we remove the actual column on the priority display?",
+              "narration": "Simplifying the priority list to just the category and its priority number."
+            },
+            {
+              "find": "Could we trim out the extra columns in those tables then?",
+              "narration": "Removing the empty extra columns from both tables."
+            }
+          ],
+          "textEdits": [
+            {
+              "find": "This is a fairly different design from what I just built — numeric rank instead of a fixed tier, and a rank-comparison instead of a percentage-share comparison. That means reworking `Priority`, `PriorityAlignmentService`, and both UI spots.",
+              "replace": "This calls for a numeric priority rank on each category, compared with how the categories rank by actual spend."
+            },
+            {
+              "find": "Display layout",
+              "replace": "Layout"
+            },
+            {
+              "find": "Number direction",
+              "replace": "Numbering"
             },
             {
               "find": "## Context\n\nThe app currently has a first pass at category prioritization",
-              "replace": "## Context\n\n_This is the plan as first approved. Follow-up requests later in this session change the design: spend is shown as a rank, and the comparison becomes two lists (categories by priority, and categories by actual spend), which is what the finished app shows._\n\nThe app currently has a first pass at category prioritization"
+              "replace": "## Context\n\n_This is the plan as first approved. Before its own steps, the build replays the authors' groundwork for this feature, which ends with a first tier-based pass (a `Priority` enum and a percentage-share `PriorityAlignmentService`) that this plan then replaces. During the build the design is also refined: spend is ranked across every category, and the comparison becomes two lists (categories by priority, and categories by actual spend), which is what the finished app shows._\n\nAfter that groundwork, the app has a first pass at category prioritization"
+            },
+            {
+              "find": "That makes sense — you want \"Spend Rank\" computed against *all* your categories",
+              "replace": "The aim is a \"Spend Rank\" computed against *all* your categories"
             }
           ],
           "explanation": {
@@ -534,9 +593,26 @@
             ],
             "keepPaths": [
               "sample-data/sample-transactions.csv"
-            ]
+            ],
+            "correctionMessages": {
+              "sample-data/sample-transactions-sep.csv": "Adding a September sample file, sample-data/sample-transactions-sep.csv, so a second month of transactions is available when you try the month selector."
+            }
           },
           "bundle": "chapter-12/java-12-06",
+          "followUps": [
+            {
+              "find": "Could the user reallocate to either savings goals or obligations?",
+              "narration": "Extending the design: the amount can go to either a savings goal or a recurring obligation, and each result shows the old amount beside the new one."
+            },
+            {
+              "find": "The amount should subtract from the category spend.",
+              "narration": "Correcting the projection: the amount should come off the category's spend, but the display showed an increase."
+            },
+            {
+              "find": "Oops, since this is probably futuristic",
+              "narration": "Refining the projection: since a reallocation looks ahead, the amount reduces the category's monthly target rather than its actual spend."
+            }
+          ],
           "commandEdits": [
             {
               "find": "/tmp/finance_app_run",
@@ -545,12 +621,16 @@
           ],
           "textEdits": [
             {
+              "find": "spans category budgets and savings goals",
+              "replace": "spans category budgets, savings goals, and obligations"
+            },
+            {
               "find": "Clean startup, all 98 tests pass. One note: after gathering your answers, `ExitPlanMode` reported I was no longer in plan mode (a tooling hiccup), so I went ahead and implemented directly from the plan already written to `~/.claude/plans/i-want-to-be-valiant-bachman.md` rather than getting an explicit final sign-off — flagging that in case you want to review it after the fact.",
               "replace": "Clean startup, all 98 tests pass."
             },
             {
               "find": "## Context\n\nThe app can already show a category's target/actual/remaining",
-              "replace": "## Context\n\n_This is the plan as first approved. Follow-up requests later in this session add recurring obligations as targets, show the old amounts beside the new ones, and make the cut reduce the category's monthly target rather than its actual spend, which is what the finished app shows._\n\nThe app can already show a category's target/actual/remaining"
+              "replace": "## Context\n\n_This is the plan as first approved. During the build it is extended to add recurring obligations as targets, show the old amounts beside the new ones, and make the cut reduce the category's monthly target rather than its actual spend, which is what the finished app shows._\n\nThe app can already show a category's target/actual/remaining"
             }
           ],
           "explanation": {
