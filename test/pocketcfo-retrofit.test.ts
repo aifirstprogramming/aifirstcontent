@@ -351,6 +351,12 @@ describe("PocketCFO Java chapter retrofit", () => {
       expect(text).not.toMatch(
         /real data|real-world case|against your data file|`Vacation`|`Celebration`|"Celebration"|Improvement loan|Streaming service/,
       );
+    // The reader's own data need not hold two goals, two obligations, an old-format file or a $1000 paycheck
+    // target (book run 7, java recheck 4).
+    for (const text of texts)
+      expect(text).not.toMatch(
+        /your two\b|two existing|either obligation|your existing file|\$1000 target/,
+      );
   });
 
   test("recovers the reallocation approval and verifies the new final checkpoint", () => {
