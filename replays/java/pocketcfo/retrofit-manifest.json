@@ -293,6 +293,22 @@
             {
               "find": "Looks like you've been trying things out in the app (renamed \"Celebration\" to \"Milestone celebration\", and the goal contribution file picked up the new id-based format from an actual edit). ",
               "replace": ""
+            },
+            {
+              "find": "you'll handle your two existing goals yourself via Update or Delete+re-add",
+              "replace": "any goal missing its category can be fixed via Update or Delete+re-add"
+            },
+            {
+              "find": "The moment you click Update on either obligation, it'll rewrite that line",
+              "replace": "The moment you click Update on an obligation, it'll rewrite that line"
+            },
+            {
+              "find": "your existing file still has the old 8-column format with `categoryName` — the loader now handles both the old and new formats, so nothing was lost. It'll get rewritten to the clean 7-column format automatically next time you touch either obligation.",
+              "replace": "a data file saved in the old 8-column format with `categoryName` still loads — the loader now handles both the old and new formats, so nothing is lost. Each line gets rewritten to the clean 7-column format automatically the next time you update that obligation."
+            },
+            {
+              "find": "if `Paycheck` earns *more* than its $1000 target in a month",
+              "replace": "if `Paycheck` earns *more* than its target in a month"
             }
           ],
           "explanation": {
